@@ -1,0 +1,239 @@
+{
+  "name": "@beehexa/workflow-designer-vscode",
+  "displayName": "Beehexa Workflow Designer",
+  "description": "Dedicated workspace extension for Beehexa Workflow Designer.",
+  "version": "2608.20.17",
+  "private": true,
+  "publisher": "beehexa-corp",
+  "license": "SEE LICENSE IN LICENSE",
+  "publishConfig": {
+    "access": "public"
+  },
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./dist/extension.node.js",
+  "browser": "./dist/extension.browser.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "workflowDesignerApiStability": {
+    ".": "stable"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "images/icon.png",
+    "assets/release-cohort.json",
+    "assets/intellisense",
+    "assets/playground",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "THIRD-PARTY-NOTICES",
+    "SOURCE-AVAILABILITY",
+    "third-party-sources/**"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:beehexa.workflowDesigner.startPlayground",
+    "onCommand:beehexa.workflowDesigner.stopPlayground",
+    "onCommand:beehexa.workflowDesigner.openPlayground",
+    "onCommand:beehexa.workflowDesigner.validateProfile",
+    "onCommand:beehexa.workflowDesigner.importProfile",
+    "onCommand:beehexa.workflowDesigner.exportProfile",
+    "onCommand:beehexa.workflowDesigner.reloadProfile",
+    "onCommand:beehexa.workflowDesigner.openProfileFolder",
+    "onCommand:beehexa.workflowDesigner.installIntellisensePack",
+    "onCommand:beehexa.workflowDesigner.installAiToolkit",
+    "onCommand:beehexa.workflowDesigner.registerMcp",
+    "onCommand:beehexa.workflowDesigner.runMcpDoctor",
+    "onCommand:beehexa.workflowDesigner.openGuidelines",
+    "onCommand:beehexa.workflowDesigner.showStatus"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Profile folders open read-only in Restricted Mode; saving requires a trusted workspace.",
+      "restrictedConfigurations": []
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Profile folders open read-only on virtual filesystems; the playground and MCP server require a local or remote filesystem."
+    }
+  },
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "beehexa.workflowDesignerMcp",
+        "label": "Beehexa Workflow Designer MCP Server"
+      }
+    ],
+    "commands": [
+      {
+        "command": "beehexa.workflowDesigner.startPlayground",
+        "title": "Beehexa Workflow Designer: Start Playground"
+      },
+      {
+        "command": "beehexa.workflowDesigner.stopPlayground",
+        "title": "Beehexa Workflow Designer: Stop Playground"
+      },
+      {
+        "command": "beehexa.workflowDesigner.openPlayground",
+        "title": "Beehexa Workflow Designer: Open Playground"
+      },
+      {
+        "command": "beehexa.workflowDesigner.validateProfile",
+        "title": "Beehexa Workflow Designer: Validate Profile"
+      },
+      {
+        "command": "beehexa.workflowDesigner.importProfile",
+        "title": "Beehexa Workflow Designer: Import Profile"
+      },
+      {
+        "command": "beehexa.workflowDesigner.exportProfile",
+        "title": "Beehexa Workflow Designer: Export Profile"
+      },
+      {
+        "command": "beehexa.workflowDesigner.reloadProfile",
+        "title": "Beehexa Workflow Designer: Reload Profile"
+      },
+      {
+        "command": "beehexa.workflowDesigner.openProfileFolder",
+        "title": "Beehexa Workflow Designer: Open Profile Folder"
+      },
+      {
+        "command": "beehexa.workflowDesigner.installIntellisensePack",
+        "title": "Beehexa Workflow Designer: Install IntelliSense Pack"
+      },
+      {
+        "command": "beehexa.workflowDesigner.installAiToolkit",
+        "title": "Beehexa Workflow Designer: Install AI Toolkit"
+      },
+      {
+        "command": "beehexa.workflowDesigner.registerMcp",
+        "title": "Beehexa Workflow Designer: Install MCP Knowledge Base"
+      },
+      {
+        "command": "beehexa.workflowDesigner.runMcpDoctor",
+        "title": "Beehexa Workflow Designer: Run MCP Doctor"
+      },
+      {
+        "command": "beehexa.workflowDesigner.openGuidelines",
+        "title": "Beehexa Workflow Designer: Open Guidelines"
+      },
+      {
+        "command": "beehexa.workflowDesigner.showStatus",
+        "title": "Beehexa Workflow Designer: Show Status"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "beehexa.workflowDesigner.startPlayground",
+          "when": "beehexa.workflowDesigner.canRunProcesses && !beehexa.workflowDesigner.playgroundRunning"
+        },
+        {
+          "command": "beehexa.workflowDesigner.stopPlayground",
+          "when": "beehexa.workflowDesigner.canRunProcesses && beehexa.workflowDesigner.playgroundRunning"
+        },
+        {
+          "command": "beehexa.workflowDesigner.openPlayground",
+          "when": "beehexa.workflowDesigner.canRunProcesses && beehexa.workflowDesigner.playgroundRunning"
+        },
+        {
+          "command": "beehexa.workflowDesigner.validateProfile",
+          "when": "beehexa.workflowDesigner.canUseWorkspaceFs"
+        },
+        {
+          "command": "beehexa.workflowDesigner.importProfile",
+          "when": "beehexa.workflowDesigner.canUseWorkspaceFs"
+        },
+        {
+          "command": "beehexa.workflowDesigner.exportProfile",
+          "when": "beehexa.workflowDesigner.canUseWorkspaceFs"
+        },
+        {
+          "command": "beehexa.workflowDesigner.reloadProfile",
+          "when": "beehexa.workflowDesigner.canUseWorkspaceFs"
+        },
+        {
+          "command": "beehexa.workflowDesigner.openProfileFolder",
+          "when": "beehexa.workflowDesigner.canUseWorkspaceFs"
+        },
+        {
+          "command": "beehexa.workflowDesigner.installIntellisensePack",
+          "when": "beehexa.workflowDesigner.canUseWorkspaceFs"
+        },
+        {
+          "command": "beehexa.workflowDesigner.installAiToolkit",
+          "when": "beehexa.workflowDesigner.canRunProcesses"
+        },
+        {
+          "command": "beehexa.workflowDesigner.registerMcp",
+          "when": "beehexa.workflowDesigner.canRunProcesses"
+        },
+        {
+          "command": "beehexa.workflowDesigner.runMcpDoctor",
+          "when": "beehexa.workflowDesigner.canRunProcesses"
+        },
+        {
+          "command": "beehexa.workflowDesigner.openGuidelines"
+        },
+        {
+          "command": "beehexa.workflowDesigner.showStatus"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "icon:write": "node ./scripts/generate-icon.mjs",
+    "icon:check": "node ./scripts/generate-icon.mjs --check",
+    "cohort:write": "node ./scripts/generate-release-cohort.mjs --write",
+    "cohort:check": "node ./scripts/generate-release-cohort.mjs --check",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/playgroundApp/tsconfig.json",
+    "build": "node ./scripts/build.mjs",
+    "package:vsix": "yarn run build && cd vsix-staging && vsce package --no-dependencies --out ../evidence/workflow-designer-vscode.vsix",
+    "install:vscode-server": "node ../../scripts/install-designer-extension.mjs",
+    "install:vscode": "node ../../scripts/install-designer-extension.mjs --desktop"
+  },
+  "dependencies": {
+    "@beehexa/workflow-designer-ai-toolkit": "workspace:*",
+    "@beehexa/workflow-designer-core": "workspace:*",
+    "@beehexa/workflow-designer-docs": "workspace:*",
+    "@beehexa/workflow-designer-intellisense": "workspace:*",
+    "@beehexa/workflow-designer-mcp": "workspace:*",
+    "@beehexa/workflow-designer-model": "workspace:*",
+    "@beehexa/workflow-designer-playground": "workspace:*",
+    "@beehexa/workflow-designer-profile": "workspace:*",
+    "@beehexa/workflow-designer-react": "workspace:*",
+    "@beehexa/workflow-designer-vanilla": "workspace:*",
+    "@beehexa/workflow-designer-vue": "workspace:*",
+    "@vue-flow/core": "^1.47.0",
+    "@xyflow/react": "^12.11.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@vscode/vsce": "4.0.0",
+    "esbuild": "0.28.1",
+    "jszip": "3.10.2",
+    "typescript": "7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hexasync-saas/graphkit.git"
+  },
+  "hexasync": {
+    "layer": "adapter"
+  }
+}

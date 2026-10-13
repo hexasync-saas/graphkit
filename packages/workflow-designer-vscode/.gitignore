@@ -1,0 +1,23 @@
+# Downloaded VS Code hosts for the packaged install/activate smokes. Hundreds of megabytes,
+# re-downloaded on demand by @vscode/test-electron and @vscode/test-web.
+.vscode-test/
+.vscode-test-web/
+
+# The VSIX staging tree, rebuilt on every package run (see scripts/build.mjs).
+vsix-staging/
+
+# Build artefacts. The retained evidence RECORD is committed; the binary it describes is not,
+# because the repository already refuses *.vsix everywhere else and a rebuilt VSIX differs byte
+# for byte from the one whose SHA-256 the record names.
+*.vsix
+
+# The IntelliSense schema assets, STAGED here by scripts/build.mjs from
+# packages/workflow-designer-intellisense/assets/intellisense (Story 4.5). The generated originals
+# are committed in that package and gated by its `schemas:check`; a second committed copy here would
+# be exactly the drift the generator exists to prevent.
+assets/intellisense/
+
+# The playground web application, BUILT here by scripts/build.mjs from src/playgroundApp (Story 4.2
+# v2). `app.js` is an esbuild output and `index.html` is a copy of the committed source beside it; a
+# second committed copy would be exactly the drift the build gate exists to prevent.
+assets/playground/

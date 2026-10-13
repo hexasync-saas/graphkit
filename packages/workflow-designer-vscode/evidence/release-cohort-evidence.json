@@ -1,0 +1,2133 @@
+{
+  "storyId": "4.7",
+  "mode": "release",
+  "generatedAt": "2026-10-09T04:13:05.154Z",
+  "extension": {
+    "id": "beehexa-corp.workflow-designer-vscode",
+    "version": "2608.20.17",
+    "engines": {
+      "vscode": "^1.90.0"
+    },
+    "extensionKind": [
+      "workspace"
+    ],
+    "commandCount": 13
+  },
+  "releaseCohort": {
+    "components": {
+      "profile": "2608.7.4",
+      "compiler": "2608.7.4",
+      "core": "2608.7.4",
+      "rendererVue": "2608.20.17",
+      "rendererReact": "2608.20.17",
+      "rendererVanilla": "2608.20.17",
+      "docs": "2608.20.17",
+      "mcp": "2608.20.17",
+      "intellisense": "2608.20.17",
+      "playground": "2608.20.17",
+      "extension": "2608.20.17",
+      "parityCorpus": "sha256:68c8727bbf1f6a16ca0aa0bdf57a7983db8f9007753ed78a8e2c09dceddfa30f"
+    },
+    "protocols": {
+      "profileSchema": "1",
+      "compiler": "1",
+      "diagnostics": "1",
+      "mcp": "2025-06-18"
+    },
+    "bomHash": "sha256:bb78ff3b1e8e8bfa1186630583ab7088fa02814f120f9188cc674dfba0212d3f"
+  },
+  "candidate": {
+    "artefactSha256": "sha256:85b9a6d50d885c44b4a16623fb1a2296ae26d20f2be33042891126a807d65dcb",
+    "dependencyLockSha256": "sha256:710decd4332c7101e452a41e60b345b00337fa94789dc1ba6c148fef2b8456eb",
+    "releaseCohort": {
+      "components": {
+        "profile": "2608.7.4",
+        "compiler": "2608.7.4",
+        "core": "2608.7.4",
+        "rendererVue": "2608.20.17",
+        "rendererReact": "2608.20.17",
+        "rendererVanilla": "2608.20.17",
+        "docs": "2608.20.17",
+        "mcp": "2608.20.17",
+        "intellisense": "2608.20.17",
+        "playground": "2608.20.17",
+        "extension": "2608.20.17",
+        "parityCorpus": "sha256:68c8727bbf1f6a16ca0aa0bdf57a7983db8f9007753ed78a8e2c09dceddfa30f"
+      },
+      "protocols": {
+        "profileSchema": "1",
+        "compiler": "1",
+        "diagnostics": "1",
+        "mcp": "2025-06-18"
+      },
+      "bomHash": "sha256:bb78ff3b1e8e8bfa1186630583ab7088fa02814f120f9188cc674dfba0212d3f"
+    }
+  },
+  "intellisensePack": {
+    "schemaPaths": [
+      {
+        "path": ".beehexa/workflow-designer/intellisense/designer-profile.schema.json",
+        "globs": [
+          "**/designer.yaml"
+        ],
+        "describes": "The Designer Profile document — the whole DesignerProfile/v1 contract, including its theme, shape, node-rule, connectivity, canvas and token SECTIONS."
+      },
+      {
+        "path": ".beehexa/workflow-designer/intellisense/sample-workflow.schema.json",
+        "globs": [
+          "**/samples/*.yaml",
+          "**/samples/*.yml"
+        ],
+        "describes": "A sample workflow document, as carried by the profile’s sampleWorkflows items."
+      }
+    ],
+    "familyCoverage": [
+      {
+        "family": "Designer Profile",
+        "coverage": "own-document",
+        "via": "designer-profile.schema.json on **/designer.yaml — the whole DesignerProfile/v1 contract."
+      },
+      {
+        "family": "theme",
+        "coverage": "profile-section",
+        "via": "designer.yaml#/properties/themes, whose values are $defs.themeDeclaration. themes/*.yaml is an admitted path shape with no producer, parser or declared root shape."
+      },
+      {
+        "family": "layout",
+        "coverage": "profile-section",
+        "via": "designer.yaml#/properties/canvas ($defs.jsonObject) — the portable canvas layout. There is no layout document and no layout directory; \"layout\" is otherwise only a diagnostic phase name (designerProfile.ts:184)."
+      },
+      {
+        "family": "node rule",
+        "coverage": "profile-section",
+        "via": "designer.yaml#/properties/nodeRules, items $defs.nodeRule (the two-branch oneOf). rules/*.yaml is an admitted path shape with no producer, parser or declared root shape."
+      },
+      {
+        "family": "connectivity",
+        "coverage": "profile-section",
+        "via": "designer.yaml#/properties/connectivityRules, items $defs.connectivityRule."
+      },
+      {
+        "family": "content",
+        "coverage": "profile-section",
+        "via": "designer.yaml#/$defs/shapeDeclaration/properties/contentKey, plus the contentKey result field of a node rule. A content key is a field, never a file."
+      },
+      {
+        "family": "template",
+        "coverage": "absent-from-contract",
+        "via": "No property, $def, directory, producer or consumer anywhere in the DesignerProfile contract. Nothing exists to describe; a schema here would describe an invented file."
+      },
+      {
+        "family": "sample workflow",
+        "coverage": "own-document",
+        "via": "sample-workflow.schema.json on **/samples/*.{yaml,yml} — the sampleWorkflows item shape."
+      }
+    ]
+  },
+  "artefact": {
+    "path": "packages/workflow-designer-vscode/evidence/workflow-designer-vscode.vsix",
+    "sha256": "sha256:85b9a6d50d885c44b4a16623fb1a2296ae26d20f2be33042891126a807d65dcb",
+    "compressedBytes": 910947,
+    "unpackedBytes": 3187907,
+    "caps": {
+      "compressedBytes": 5242880,
+      "unpackedBytes": 15728640
+    },
+    "withinCaps": true,
+    "mcpTree": {
+      "fileCount": 3,
+      "unpackedBytes": 1397218,
+      "compressedBytes": 388534,
+      "caps": {
+        "compressedBytes": 1048576,
+        "unpackedBytes": 4194304
+      },
+      "withinCaps": true
+    }
+  },
+  "dependencyLock": {
+    "path": "yarn.lock",
+    "sha256": "sha256:710decd4332c7101e452a41e60b345b00337fa94789dc1ba6c148fef2b8456eb"
+  },
+  "environment": {
+    "node": "v22.23.1",
+    "platform": "linux",
+    "arch": "x64",
+    "os": "Linux 5.15.0-164-generic",
+    "vsce": "3.9.2"
+  },
+  "packagedNodeHost": {
+    "compatible": {
+      "status": "compatible",
+      "registeredCommands": 13,
+      "playgroundBridge": {
+        "boundHost": "127.0.0.1",
+        "ephemeralPort": true,
+        "forwardedAuthorityIsOpaque": true,
+        "rejectionRows": [
+          "host-invalid",
+          "origin-invalid",
+          "session-missing",
+          "token-reused",
+          "token-unknown",
+          "path-invalid"
+        ],
+        "childReaped": true
+      },
+      "playgroundWorkspace": {
+        "unsessionedManifest": 403,
+        "noFolderManifest": 409,
+        "pushedRevision": 11,
+        "memberBytesExact": true,
+        "traversal": 404
+      }
+    },
+    "stagedMismatch": {
+      "status": "incompatible",
+      "diagnostic": "DESIGNER_RELEASE_COHORT_INCOMPATIBLE",
+      "capabilities": {
+        "beehexa.workflowDesigner.canRunProcesses": false,
+        "beehexa.workflowDesigner.canUseWorkspaceFs": false,
+        "beehexa.workflowDesigner.playgroundRunning": false
+      },
+      "unavailableReason": "release-cohort-incompatible"
+    },
+    "artefact": {
+      "mcpStaged": true,
+      "stagedManifestDeclaresDependencies": false,
+      "runtimeFetchReferences": 0,
+      "stagedFileCount": 79
+    },
+    "moduleLoadMilliseconds": {
+      "sampleCount": 20,
+      "moduleLoadP95": 61.533,
+      "warmModuleLoadP95": 0.338,
+      "enforcedBudget": null
+    }
+  },
+  "hosts": {
+    "desktop-1.90.0": {
+      "environment": "localDesktop",
+      "facts": {
+        "startup": true,
+        "forwarding": true,
+        "folderAccess": true,
+        "intellisense": true,
+        "mcpKnowledgeBase": true,
+        "playgroundReload": true,
+        "conflictHandling": true,
+        "mcp": true,
+        "shutdown": true
+      },
+      "playgroundAssets": "packaged",
+      "playgroundAppScriptStatus": 200,
+      "playgroundAppScriptUnsessionedStatus": 403,
+      "playgroundWorkspace": {
+        "unsessionedManifestStatus": 403,
+        "noFolderManifestStatus": 409,
+        "noFolderManifestReason": "workspace-unavailable"
+      },
+      "activationMilliseconds": {
+        "cold": {
+          "measured": true,
+          "sampleCount": 9,
+          "usableSampleCount": 9,
+          "minimumSampleCount": 5,
+          "p95": 145.302,
+          "enforces": "marginalMilliseconds.p95",
+          "capMilliseconds": 300,
+          "rawMilliseconds": {
+            "min": 151.392,
+            "median": 206.985,
+            "p95": 294.593,
+            "max": 299.016
+          },
+          "baselineMilliseconds": {
+            "min": 85.591,
+            "median": 118.695,
+            "p95": 190.931,
+            "max": 207.178
+          },
+          "marginalMilliseconds": {
+            "min": 38.283,
+            "median": 80.78,
+            "p95": 145.302,
+            "max": 165.61
+          },
+          "samples": [
+            {
+              "run": 1,
+              "measured": true,
+              "coldMilliseconds": 176.676,
+              "baselineMilliseconds": 118.695,
+              "marginalMilliseconds": 57.981,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 2,
+              "measured": true,
+              "coldMilliseconds": 299.016,
+              "baselineMilliseconds": 133.406,
+              "marginalMilliseconds": 165.61,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 3,
+              "measured": true,
+              "coldMilliseconds": 206.985,
+              "baselineMilliseconds": 99.161,
+              "marginalMilliseconds": 107.824,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 4,
+              "measured": true,
+              "coldMilliseconds": 287.958,
+              "baselineMilliseconds": 207.178,
+              "marginalMilliseconds": 80.78,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 5,
+              "measured": true,
+              "coldMilliseconds": 154.632,
+              "baselineMilliseconds": 85.591,
+              "marginalMilliseconds": 69.041,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 6,
+              "measured": true,
+              "coldMilliseconds": 151.392,
+              "baselineMilliseconds": 113.109,
+              "marginalMilliseconds": 38.283,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 7,
+              "measured": true,
+              "coldMilliseconds": 281.401,
+              "baselineMilliseconds": 166.561,
+              "marginalMilliseconds": 114.84,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 8,
+              "measured": true,
+              "coldMilliseconds": 162.779,
+              "baselineMilliseconds": 110.67,
+              "marginalMilliseconds": 52.109,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 9,
+              "measured": true,
+              "coldMilliseconds": 209.732,
+              "baselineMilliseconds": 118.811,
+              "marginalMilliseconds": 90.921,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            }
+          ],
+          "unmeasuredReasons": []
+        },
+        "warm": {
+          "measured": true,
+          "sampleCount": 20,
+          "p95": 0.041,
+          "capMilliseconds": 150,
+          "fromRun": 9
+        }
+      },
+      "vscodeVersion": "1.90.0",
+      "extensionId": "beehexa-corp.workflow-designer-vscode",
+      "extensionVersion": "2608.20.17",
+      "registeredCommands": 13,
+      "releaseStatus": "compatible",
+      "capabilities": {
+        "beehexa.workflowDesigner.canRunProcesses": true,
+        "beehexa.workflowDesigner.canUseWorkspaceFs": true,
+        "beehexa.workflowDesigner.playgroundRunning": false
+      },
+      "playgroundBridge": {
+        "port": 37929,
+        "pid": 1104420,
+        "stopped": 1
+      },
+      "profileFolder": {
+        "bound": true,
+        "ok": true,
+        "writable": true,
+        "adapter": "workspace-fs",
+        "members": 4,
+        "revision": 1,
+        "diagnostics": [],
+        "degraded": null
+      },
+      "profileCommands": {
+        "bound": true,
+        "degraded": "harness-fixture-profile",
+        "commands": {
+          "beehexa.workflowDesigner.validateProfile": {
+            "ok": false,
+            "diagnostics": [
+              "DESIGNER_PROFILE_MISSING_FIELD"
+            ]
+          },
+          "beehexa.workflowDesigner.importProfile": {
+            "ok": false,
+            "diagnostics": [
+              "DESIGNER_PROFILE_MISSING_FIELD"
+            ]
+          },
+          "beehexa.workflowDesigner.exportProfile": {
+            "ok": false,
+            "diagnostics": [
+              "DESIGNER_PROFILE_MISSING_FIELD"
+            ]
+          },
+          "beehexa.workflowDesigner.reloadProfile": {
+            "ok": true,
+            "diagnostics": []
+          }
+        }
+      },
+      "mcpCommands": {
+        "bound": true,
+        "degraded": "harness-matrix-has-no-client-evidence",
+        "commands": {
+          "beehexa.workflowDesigner.registerMcp": {
+            "ok": true,
+            "status": "manual",
+            "diagnostics": [
+              "DESIGNER_MCP_CLIENT_MANUAL_CONFIGURATION_REQUIRED"
+            ]
+          },
+          "beehexa.workflowDesigner.runMcpDoctor": {
+            "ok": false,
+            "status": "manual",
+            "reportStatus": "unhealthy",
+            "checks": [
+              "client-compatibility:fail",
+              "config-registration:fail",
+              "executable-resolution:could-not-measure",
+              "version-cohort:could-not-measure",
+              "protocol-negotiation:could-not-measure",
+              "docs-resources:could-not-measure",
+              "prompt-recipes:could-not-measure",
+              "example-catalog:could-not-measure",
+              "profile-validation:could-not-measure",
+              "trace-baseline:could-not-measure",
+              "workspace-access:could-not-measure",
+              "baseline-tool-call:could-not-measure",
+              "clean-shutdown:could-not-measure"
+            ],
+            "executableResolution": {
+              "status": "could-not-measure",
+              "entrypoint": null,
+              "insideExtension": false
+            },
+            "diagnostics": [
+              "DESIGNER_MCP_CLIENT_CONFIG_INVALID",
+              "DESIGNER_MCP_CLIENT_VERSION_UNTESTED"
+            ]
+          }
+        },
+        "stagedPackageVersion": "2608.20.17",
+        "doctorEntrypoint": null
+      },
+      "guidelines": {
+        "bound": true,
+        "canonicalHash": "fnv1a32:ab3f06bb",
+        "contentBytes": 41360,
+        "topicIds": 9,
+        "topic": {
+          "id": "onboarding",
+          "relatedTopicIds": 2,
+          "relatedDiagnosticCodes": 6
+        },
+        "unknownDiagnostics": [
+          "DESIGNER_GUIDELINE_TOPIC_NOT_FOUND"
+        ],
+        "degraded": null
+      },
+      "intellisense": {
+        "installed": true,
+        "limit": null,
+        "status": "installed",
+        "schemas": 2,
+        "schemaPaths": [
+          ".beehexa/workflow-designer/intellisense/designer-profile.schema.json",
+          ".beehexa/workflow-designer/intellisense/sample-workflow.schema.json"
+        ],
+        "languageAssociations": [
+          "**/designer.yaml",
+          "**/samples/*.yaml",
+          "**/samples/*.yml"
+        ],
+        "staleLanguageAssociations": [],
+        "familyCoverage": [
+          {
+            "family": "Designer Profile",
+            "coverage": "own-document"
+          },
+          {
+            "family": "theme",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "layout",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "node rule",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "connectivity",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "content",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "template",
+            "coverage": "absent-from-contract"
+          },
+          {
+            "family": "sample workflow",
+            "coverage": "own-document"
+          }
+        ],
+        "active": true,
+        "dependency": "ok",
+        "yamlLanguageService": {
+          "id": "redhat.vscode-yaml",
+          "version": "1.24.0",
+          "extensionKind": 1
+        },
+        "diagnostics": [],
+        "packagedSchemas": [
+          {
+            "name": "designer-profile.schema.json",
+            "bytes": 122895
+          },
+          {
+            "name": "sample-workflow.schema.json",
+            "bytes": 1100
+          }
+        ],
+        "schemaAssociations": {
+          ".beehexa/workflow-designer/intellisense/designer-profile.schema.json": [
+            "**/designer.yaml"
+          ],
+          ".beehexa/workflow-designer/intellisense/sample-workflow.schema.json": [
+            "**/samples/*.yaml",
+            "**/samples/*.yml"
+          ]
+        },
+        "degraded": null
+      },
+      "mcpKnowledgeBase": {
+        "bound": true,
+        "entrypointInsideExtension": true,
+        "protocolVersion": "2025-06-18",
+        "serverVersion": "2608.20.17",
+        "resources": 7,
+        "documentationBytes": 1196576,
+        "diagnosticsCatalogBytes": 18434,
+        "guidelinesBytes": 41360,
+        "examples": 10,
+        "prompts": 8,
+        "tools": 11,
+        "exitCode": 0,
+        "degraded": null
+      },
+      "playgroundReload": {
+        "proven": true,
+        "limit": null,
+        "beforeState": "2:snapshot:1b1c3350e188a213",
+        "afterState": "2:snapshot:7ca3992714b133dc",
+        "stateMoves": 1,
+        "beforeRevision": 2,
+        "afterRevision": 2,
+        "reloadedMemberBytes": 76,
+        "watch": "watcher",
+        "members": 4,
+        "degraded": null
+      },
+      "conflict": {
+        "proven": true,
+        "limit": null,
+        "baseRevision": 1,
+        "conflictStatus": "conflict",
+        "conflictActions": [
+          "reload",
+          "overwrite"
+        ],
+        "conflictDiagnostics": [
+          "DESIGNER_PROFILE_FOLDER_SNAPSHOT_STALE"
+        ],
+        "confirmationIssued": true,
+        "overwriteAttempts": 1,
+        "recoveryResolutions": 0,
+        "overwrittenRevision": 2,
+        "replayStatus": "conflict",
+        "replayDiagnostics": [
+          "DESIGNER_PROFILE_FOLDER_CONFIRMATION_INVALID"
+        ],
+        "degraded": null
+      },
+      "hostBaselineMilliseconds": {
+        "measured": true,
+        "isolated": true,
+        "extensionId": "beehexa-corp.beehexa-workflow-designer-host-baseline",
+        "milliseconds": 118.695,
+        "sampleCount": 9,
+        "samples": [
+          {
+            "run": 1,
+            "milliseconds": 118.695
+          },
+          {
+            "run": 2,
+            "milliseconds": 133.406
+          },
+          {
+            "run": 3,
+            "milliseconds": 99.161
+          },
+          {
+            "run": 4,
+            "milliseconds": 207.178
+          },
+          {
+            "run": 5,
+            "milliseconds": 85.591
+          },
+          {
+            "run": 6,
+            "milliseconds": 113.109
+          },
+          {
+            "run": 7,
+            "milliseconds": 166.561
+          },
+          {
+            "run": 8,
+            "milliseconds": 110.67
+          },
+          {
+            "run": 9,
+            "milliseconds": 118.811
+          }
+        ],
+        "distribution": {
+          "min": 85.591,
+          "median": 118.695,
+          "p95": 190.931,
+          "max": 207.178
+        },
+        "vscodeVersion": "1.90.0",
+        "reason": null
+      },
+      "candidate": {
+        "artefactSha256": "sha256:85b9a6d50d885c44b4a16623fb1a2296ae26d20f2be33042891126a807d65dcb",
+        "dependencyLockSha256": "sha256:710decd4332c7101e452a41e60b345b00337fa94789dc1ba6c148fef2b8456eb",
+        "releaseCohort": {
+          "components": {
+            "profile": "2608.7.4",
+            "compiler": "2608.7.4",
+            "core": "2608.7.4",
+            "rendererVue": "2608.20.17",
+            "rendererReact": "2608.20.17",
+            "rendererVanilla": "2608.20.17",
+            "docs": "2608.20.17",
+            "mcp": "2608.20.17",
+            "intellisense": "2608.20.17",
+            "playground": "2608.20.17",
+            "extension": "2608.20.17",
+            "parityCorpus": "sha256:68c8727bbf1f6a16ca0aa0bdf57a7983db8f9007753ed78a8e2c09dceddfa30f"
+          },
+          "protocols": {
+            "profileSchema": "1",
+            "compiler": "1",
+            "diagnostics": "1",
+            "mcp": "2025-06-18"
+          },
+          "bomHash": "sha256:bb78ff3b1e8e8bfa1186630583ab7088fa02814f120f9188cc674dfba0212d3f"
+        }
+      },
+      "coldSampling": {
+        "runs": 9,
+        "hostProcessesPerRun": 2,
+        "wallClockSeconds": 151.3
+      },
+      "recordedAt": "2026-10-09T03:21:46.157Z"
+    },
+    "desktop-stable": {
+      "environment": "localDesktop",
+      "facts": {
+        "startup": true,
+        "forwarding": true,
+        "folderAccess": true,
+        "intellisense": true,
+        "mcpKnowledgeBase": true,
+        "playgroundReload": true,
+        "conflictHandling": true,
+        "mcp": true,
+        "shutdown": true
+      },
+      "playgroundAssets": "packaged",
+      "playgroundAppScriptStatus": 200,
+      "playgroundAppScriptUnsessionedStatus": 403,
+      "playgroundWorkspace": {
+        "unsessionedManifestStatus": 403,
+        "noFolderManifestStatus": 409,
+        "noFolderManifestReason": "workspace-unavailable"
+      },
+      "activationMilliseconds": {
+        "cold": {
+          "measured": true,
+          "sampleCount": 9,
+          "usableSampleCount": 9,
+          "minimumSampleCount": 5,
+          "p95": 77.006,
+          "enforces": "marginalMilliseconds.p95",
+          "capMilliseconds": 300,
+          "rawMilliseconds": {
+            "min": 159.596,
+            "median": 183.22,
+            "p95": 288.022,
+            "max": 340.277
+          },
+          "baselineMilliseconds": {
+            "min": 113.103,
+            "median": 152.584,
+            "p95": 353.531,
+            "max": 379.977
+          },
+          "marginalMilliseconds": {
+            "min": -170.337,
+            "median": 26.416,
+            "p95": 77.006,
+            "max": 81.917
+          },
+          "samples": [
+            {
+              "run": 1,
+              "measured": true,
+              "coldMilliseconds": 196.848,
+              "baselineMilliseconds": 114.931,
+              "marginalMilliseconds": 81.917,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 2,
+              "measured": true,
+              "coldMilliseconds": 209.64,
+              "baselineMilliseconds": 379.977,
+              "marginalMilliseconds": -170.337,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 3,
+              "measured": true,
+              "coldMilliseconds": 340.277,
+              "baselineMilliseconds": 313.861,
+              "marginalMilliseconds": 26.416,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 4,
+              "measured": true,
+              "coldMilliseconds": 167.145,
+              "baselineMilliseconds": 152.584,
+              "marginalMilliseconds": 14.561,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 5,
+              "measured": true,
+              "coldMilliseconds": 159.596,
+              "baselineMilliseconds": 132.853,
+              "marginalMilliseconds": 26.743,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 6,
+              "measured": true,
+              "coldMilliseconds": 175.046,
+              "baselineMilliseconds": 129.743,
+              "marginalMilliseconds": 45.303,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 7,
+              "measured": true,
+              "coldMilliseconds": 182.742,
+              "baselineMilliseconds": 113.103,
+              "marginalMilliseconds": 69.639,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 8,
+              "measured": true,
+              "coldMilliseconds": 183.22,
+              "baselineMilliseconds": 213.694,
+              "marginalMilliseconds": -30.474,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 9,
+              "measured": true,
+              "coldMilliseconds": 186.599,
+              "baselineMilliseconds": 181.408,
+              "marginalMilliseconds": 5.191,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            }
+          ],
+          "unmeasuredReasons": []
+        },
+        "warm": {
+          "measured": true,
+          "sampleCount": 20,
+          "p95": 0.036,
+          "capMilliseconds": 150,
+          "fromRun": 9
+        }
+      },
+      "vscodeVersion": "1.140.0",
+      "extensionId": "beehexa-corp.workflow-designer-vscode",
+      "extensionVersion": "2608.20.17",
+      "registeredCommands": 13,
+      "releaseStatus": "compatible",
+      "capabilities": {
+        "beehexa.workflowDesigner.canRunProcesses": true,
+        "beehexa.workflowDesigner.canUseWorkspaceFs": true,
+        "beehexa.workflowDesigner.playgroundRunning": false
+      },
+      "playgroundBridge": {
+        "port": 42201,
+        "pid": 618513,
+        "stopped": 1
+      },
+      "profileFolder": {
+        "bound": true,
+        "ok": true,
+        "writable": true,
+        "adapter": "workspace-fs",
+        "members": 4,
+        "revision": 1,
+        "diagnostics": [],
+        "degraded": null
+      },
+      "profileCommands": {
+        "bound": true,
+        "degraded": "harness-fixture-profile",
+        "commands": {
+          "beehexa.workflowDesigner.validateProfile": {
+            "ok": false,
+            "diagnostics": [
+              "DESIGNER_PROFILE_MISSING_FIELD"
+            ]
+          },
+          "beehexa.workflowDesigner.importProfile": {
+            "ok": false,
+            "diagnostics": [
+              "DESIGNER_PROFILE_MISSING_FIELD"
+            ]
+          },
+          "beehexa.workflowDesigner.exportProfile": {
+            "ok": false,
+            "diagnostics": [
+              "DESIGNER_PROFILE_MISSING_FIELD"
+            ]
+          },
+          "beehexa.workflowDesigner.reloadProfile": {
+            "ok": true,
+            "diagnostics": []
+          }
+        }
+      },
+      "mcpCommands": {
+        "bound": true,
+        "degraded": "harness-matrix-has-no-client-evidence",
+        "commands": {
+          "beehexa.workflowDesigner.registerMcp": {
+            "ok": true,
+            "status": "manual",
+            "diagnostics": [
+              "DESIGNER_MCP_CLIENT_MANUAL_CONFIGURATION_REQUIRED"
+            ]
+          },
+          "beehexa.workflowDesigner.runMcpDoctor": {
+            "ok": false,
+            "status": "manual",
+            "reportStatus": "unhealthy",
+            "checks": [
+              "client-compatibility:fail",
+              "config-registration:fail",
+              "executable-resolution:could-not-measure",
+              "version-cohort:could-not-measure",
+              "protocol-negotiation:could-not-measure",
+              "docs-resources:could-not-measure",
+              "prompt-recipes:could-not-measure",
+              "example-catalog:could-not-measure",
+              "profile-validation:could-not-measure",
+              "trace-baseline:could-not-measure",
+              "workspace-access:could-not-measure",
+              "baseline-tool-call:could-not-measure",
+              "clean-shutdown:could-not-measure"
+            ],
+            "executableResolution": {
+              "status": "could-not-measure",
+              "entrypoint": null,
+              "insideExtension": false
+            },
+            "diagnostics": [
+              "DESIGNER_MCP_CLIENT_CONFIG_INVALID",
+              "DESIGNER_MCP_CLIENT_VERSION_UNTESTED"
+            ]
+          }
+        },
+        "stagedPackageVersion": "2608.20.17",
+        "doctorEntrypoint": null
+      },
+      "guidelines": {
+        "bound": true,
+        "canonicalHash": "fnv1a32:ab3f06bb",
+        "contentBytes": 41360,
+        "topicIds": 9,
+        "topic": {
+          "id": "onboarding",
+          "relatedTopicIds": 2,
+          "relatedDiagnosticCodes": 6
+        },
+        "unknownDiagnostics": [
+          "DESIGNER_GUIDELINE_TOPIC_NOT_FOUND"
+        ],
+        "degraded": null
+      },
+      "intellisense": {
+        "installed": true,
+        "limit": null,
+        "status": "installed",
+        "schemas": 2,
+        "schemaPaths": [
+          ".beehexa/workflow-designer/intellisense/designer-profile.schema.json",
+          ".beehexa/workflow-designer/intellisense/sample-workflow.schema.json"
+        ],
+        "languageAssociations": [
+          "**/designer.yaml",
+          "**/samples/*.yaml",
+          "**/samples/*.yml"
+        ],
+        "staleLanguageAssociations": [],
+        "familyCoverage": [
+          {
+            "family": "Designer Profile",
+            "coverage": "own-document"
+          },
+          {
+            "family": "theme",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "layout",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "node rule",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "connectivity",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "content",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "template",
+            "coverage": "absent-from-contract"
+          },
+          {
+            "family": "sample workflow",
+            "coverage": "own-document"
+          }
+        ],
+        "active": true,
+        "dependency": "ok",
+        "yamlLanguageService": {
+          "id": "redhat.vscode-yaml",
+          "version": "1.24.0",
+          "extensionKind": 1
+        },
+        "diagnostics": [],
+        "packagedSchemas": [
+          {
+            "name": "designer-profile.schema.json",
+            "bytes": 122895
+          },
+          {
+            "name": "sample-workflow.schema.json",
+            "bytes": 1100
+          }
+        ],
+        "schemaAssociations": {
+          ".beehexa/workflow-designer/intellisense/designer-profile.schema.json": [
+            "**/designer.yaml"
+          ],
+          ".beehexa/workflow-designer/intellisense/sample-workflow.schema.json": [
+            "**/samples/*.yaml",
+            "**/samples/*.yml"
+          ]
+        },
+        "degraded": null
+      },
+      "mcpKnowledgeBase": {
+        "bound": true,
+        "entrypointInsideExtension": true,
+        "protocolVersion": "2025-06-18",
+        "serverVersion": "2608.20.17",
+        "resources": 7,
+        "documentationBytes": 1196576,
+        "diagnosticsCatalogBytes": 18434,
+        "guidelinesBytes": 41360,
+        "examples": 10,
+        "prompts": 8,
+        "tools": 11,
+        "exitCode": 0,
+        "degraded": null
+      },
+      "playgroundReload": {
+        "proven": true,
+        "limit": null,
+        "beforeState": "2:snapshot:1b1c3350e188a213",
+        "afterState": "2:snapshot:6be320ced3b0fc77",
+        "stateMoves": 1,
+        "beforeRevision": 2,
+        "afterRevision": 2,
+        "reloadedMemberBytes": 76,
+        "watch": "watcher",
+        "members": 4,
+        "degraded": null
+      },
+      "conflict": {
+        "proven": true,
+        "limit": null,
+        "baseRevision": 1,
+        "conflictStatus": "conflict",
+        "conflictActions": [
+          "reload",
+          "overwrite"
+        ],
+        "conflictDiagnostics": [
+          "DESIGNER_PROFILE_FOLDER_SNAPSHOT_STALE"
+        ],
+        "confirmationIssued": true,
+        "overwriteAttempts": 1,
+        "recoveryResolutions": 0,
+        "overwrittenRevision": 2,
+        "replayStatus": "conflict",
+        "replayDiagnostics": [
+          "DESIGNER_PROFILE_FOLDER_CONFIRMATION_INVALID"
+        ],
+        "degraded": null
+      },
+      "hostBaselineMilliseconds": {
+        "measured": true,
+        "isolated": true,
+        "extensionId": "beehexa-corp.beehexa-workflow-designer-host-baseline",
+        "milliseconds": 152.584,
+        "sampleCount": 9,
+        "samples": [
+          {
+            "run": 1,
+            "milliseconds": 114.931
+          },
+          {
+            "run": 2,
+            "milliseconds": 379.977
+          },
+          {
+            "run": 3,
+            "milliseconds": 313.861
+          },
+          {
+            "run": 4,
+            "milliseconds": 152.584
+          },
+          {
+            "run": 5,
+            "milliseconds": 132.853
+          },
+          {
+            "run": 6,
+            "milliseconds": 129.743
+          },
+          {
+            "run": 7,
+            "milliseconds": 113.103
+          },
+          {
+            "run": 8,
+            "milliseconds": 213.694
+          },
+          {
+            "run": 9,
+            "milliseconds": 181.408
+          }
+        ],
+        "distribution": {
+          "min": 113.103,
+          "median": 152.584,
+          "p95": 353.531,
+          "max": 379.977
+        },
+        "vscodeVersion": "1.140.0",
+        "reason": null
+      },
+      "candidate": {
+        "artefactSha256": "sha256:85b9a6d50d885c44b4a16623fb1a2296ae26d20f2be33042891126a807d65dcb",
+        "dependencyLockSha256": "sha256:710decd4332c7101e452a41e60b345b00337fa94789dc1ba6c148fef2b8456eb",
+        "releaseCohort": {
+          "components": {
+            "profile": "2608.7.4",
+            "compiler": "2608.7.4",
+            "core": "2608.7.4",
+            "rendererVue": "2608.20.17",
+            "rendererReact": "2608.20.17",
+            "rendererVanilla": "2608.20.17",
+            "docs": "2608.20.17",
+            "mcp": "2608.20.17",
+            "intellisense": "2608.20.17",
+            "playground": "2608.20.17",
+            "extension": "2608.20.17",
+            "parityCorpus": "sha256:68c8727bbf1f6a16ca0aa0bdf57a7983db8f9007753ed78a8e2c09dceddfa30f"
+          },
+          "protocols": {
+            "profileSchema": "1",
+            "compiler": "1",
+            "diagnostics": "1",
+            "mcp": "2025-06-18"
+          },
+          "bomHash": "sha256:bb78ff3b1e8e8bfa1186630583ab7088fa02814f120f9188cc674dfba0212d3f"
+        }
+      },
+      "coldSampling": {
+        "runs": 9,
+        "hostProcessesPerRun": 2,
+        "wallClockSeconds": 168
+      },
+      "recordedAt": "2026-10-05T23:16:59.853Z"
+    },
+    "remote-serve-web": {
+      "environment": "remoteDesktop",
+      "facts": {
+        "startup": true,
+        "forwarding": true,
+        "folderAccess": true,
+        "intellisense": true,
+        "mcpKnowledgeBase": true,
+        "playgroundReload": true,
+        "conflictHandling": true,
+        "mcp": true,
+        "shutdown": true
+      },
+      "playgroundAssets": "packaged",
+      "playgroundAppScriptStatus": 200,
+      "playgroundAppScriptUnsessionedStatus": 403,
+      "playgroundWorkspace": {
+        "unsessionedManifestStatus": 403,
+        "noFolderManifestStatus": 409,
+        "noFolderManifestReason": "workspace-unavailable"
+      },
+      "activationMilliseconds": {
+        "cold": {
+          "measured": true,
+          "sampleCount": 9,
+          "usableSampleCount": 9,
+          "minimumSampleCount": 5,
+          "p95": 202.289,
+          "enforces": "marginalMilliseconds.p95",
+          "capMilliseconds": 300,
+          "rawMilliseconds": {
+            "min": 184.926,
+            "median": 296.978,
+            "p95": 380.508,
+            "max": 384.151
+          },
+          "baselineMilliseconds": {
+            "min": 117.965,
+            "median": 178.248,
+            "p95": 273.922,
+            "max": 317.226
+          },
+          "marginalMilliseconds": {
+            "min": -27.711,
+            "median": 121.668,
+            "p95": 202.289,
+            "max": 214.375
+          },
+          "samples": [
+            {
+              "run": 1,
+              "measured": true,
+              "coldMilliseconds": 384.151,
+              "baselineMilliseconds": 169.776,
+              "marginalMilliseconds": 214.375,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 2,
+              "measured": true,
+              "coldMilliseconds": 300.363,
+              "baselineMilliseconds": 157.558,
+              "marginalMilliseconds": 142.805,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 3,
+              "measured": true,
+              "coldMilliseconds": 296.978,
+              "baselineMilliseconds": 175.31,
+              "marginalMilliseconds": 121.668,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 4,
+              "measured": true,
+              "coldMilliseconds": 333.087,
+              "baselineMilliseconds": 208.966,
+              "marginalMilliseconds": 124.121,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 5,
+              "measured": true,
+              "coldMilliseconds": 289.515,
+              "baselineMilliseconds": 317.226,
+              "marginalMilliseconds": -27.711,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 6,
+              "measured": true,
+              "coldMilliseconds": 184.926,
+              "baselineMilliseconds": 117.965,
+              "marginalMilliseconds": 66.961,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 7,
+              "measured": true,
+              "coldMilliseconds": 282.567,
+              "baselineMilliseconds": 208.049,
+              "marginalMilliseconds": 74.518,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 8,
+              "measured": true,
+              "coldMilliseconds": 188.16,
+              "baselineMilliseconds": 178.248,
+              "marginalMilliseconds": 9.912,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 9,
+              "measured": true,
+              "coldMilliseconds": 375.044,
+              "baselineMilliseconds": 190.883,
+              "marginalMilliseconds": 184.161,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            }
+          ],
+          "unmeasuredReasons": []
+        },
+        "warm": {
+          "measured": true,
+          "sampleCount": 20,
+          "p95": 0.034,
+          "capMilliseconds": 150,
+          "fromRun": 9
+        }
+      },
+      "vscodeVersion": "1.140.0",
+      "remoteExtensionHost": {
+        "remoteName": "127.0.0.1:43709",
+        "uiKind": 2,
+        "appHost": "server-distro",
+        "nodeVersion": "v24.21.0",
+        "extensionPath": "/tmp/bwd-vscode-remote-6CU5M1/measurement-extensions/beehexa-corp.workflow-designer-vscode-2608.20.17",
+        "extensionKind": 2,
+        "loadedFromInstall": true
+      },
+      "extensionId": "beehexa-corp.workflow-designer-vscode",
+      "extensionVersion": "2608.20.17",
+      "registeredCommands": 13,
+      "releaseStatus": "compatible",
+      "capabilities": {
+        "beehexa.workflowDesigner.canRunProcesses": true,
+        "beehexa.workflowDesigner.canUseWorkspaceFs": true,
+        "beehexa.workflowDesigner.playgroundRunning": false
+      },
+      "playgroundBridge": {
+        "port": 42047,
+        "pid": 639404,
+        "stopped": 1
+      },
+      "profileFolder": {
+        "bound": true,
+        "ok": true,
+        "writable": true,
+        "adapter": "workspace-fs",
+        "members": 4,
+        "revision": 1,
+        "diagnostics": [],
+        "degraded": null
+      },
+      "profileCommands": {
+        "bound": true,
+        "degraded": "harness-fixture-profile",
+        "commands": {
+          "beehexa.workflowDesigner.validateProfile": {
+            "ok": false,
+            "diagnostics": [
+              "DESIGNER_PROFILE_MISSING_FIELD"
+            ]
+          },
+          "beehexa.workflowDesigner.importProfile": {
+            "ok": false,
+            "diagnostics": [
+              "DESIGNER_PROFILE_MISSING_FIELD"
+            ]
+          },
+          "beehexa.workflowDesigner.exportProfile": {
+            "ok": false,
+            "diagnostics": [
+              "DESIGNER_PROFILE_MISSING_FIELD"
+            ]
+          },
+          "beehexa.workflowDesigner.reloadProfile": {
+            "ok": true,
+            "diagnostics": []
+          }
+        }
+      },
+      "mcpCommands": {
+        "bound": true,
+        "degraded": "harness-matrix-has-no-client-evidence",
+        "commands": {
+          "beehexa.workflowDesigner.registerMcp": {
+            "ok": true,
+            "status": "manual",
+            "diagnostics": [
+              "DESIGNER_MCP_CLIENT_MANUAL_CONFIGURATION_REQUIRED"
+            ]
+          },
+          "beehexa.workflowDesigner.runMcpDoctor": {
+            "ok": false,
+            "status": "manual",
+            "reportStatus": "unhealthy",
+            "checks": [
+              "client-compatibility:fail",
+              "config-registration:fail",
+              "executable-resolution:could-not-measure",
+              "version-cohort:could-not-measure",
+              "protocol-negotiation:could-not-measure",
+              "docs-resources:could-not-measure",
+              "prompt-recipes:could-not-measure",
+              "example-catalog:could-not-measure",
+              "profile-validation:could-not-measure",
+              "trace-baseline:could-not-measure",
+              "workspace-access:could-not-measure",
+              "baseline-tool-call:could-not-measure",
+              "clean-shutdown:could-not-measure"
+            ],
+            "executableResolution": {
+              "status": "could-not-measure",
+              "entrypoint": null,
+              "insideExtension": false
+            },
+            "diagnostics": [
+              "DESIGNER_MCP_CLIENT_CONFIG_INVALID",
+              "DESIGNER_MCP_CLIENT_VERSION_UNTESTED"
+            ]
+          }
+        },
+        "stagedPackageVersion": "2608.20.17",
+        "doctorEntrypoint": null
+      },
+      "guidelines": {
+        "bound": true,
+        "canonicalHash": "fnv1a32:ab3f06bb",
+        "contentBytes": 41360,
+        "topicIds": 9,
+        "topic": {
+          "id": "onboarding",
+          "relatedTopicIds": 2,
+          "relatedDiagnosticCodes": 6
+        },
+        "unknownDiagnostics": [
+          "DESIGNER_GUIDELINE_TOPIC_NOT_FOUND"
+        ],
+        "degraded": null
+      },
+      "intellisense": {
+        "installed": true,
+        "limit": null,
+        "status": "installed",
+        "schemas": 2,
+        "schemaPaths": [
+          ".beehexa/workflow-designer/intellisense/designer-profile.schema.json",
+          ".beehexa/workflow-designer/intellisense/sample-workflow.schema.json"
+        ],
+        "languageAssociations": [
+          "**/designer.yaml",
+          "**/samples/*.yaml",
+          "**/samples/*.yml"
+        ],
+        "staleLanguageAssociations": [],
+        "familyCoverage": [
+          {
+            "family": "Designer Profile",
+            "coverage": "own-document"
+          },
+          {
+            "family": "theme",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "layout",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "node rule",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "connectivity",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "content",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "template",
+            "coverage": "absent-from-contract"
+          },
+          {
+            "family": "sample workflow",
+            "coverage": "own-document"
+          }
+        ],
+        "active": true,
+        "dependency": "ok",
+        "yamlLanguageService": {
+          "id": "redhat.vscode-yaml",
+          "version": "1.24.0",
+          "extensionKind": 2
+        },
+        "diagnostics": [],
+        "packagedSchemas": [
+          {
+            "name": "designer-profile.schema.json",
+            "bytes": 122895
+          },
+          {
+            "name": "sample-workflow.schema.json",
+            "bytes": 1100
+          }
+        ],
+        "schemaAssociations": {
+          ".beehexa/workflow-designer/intellisense/designer-profile.schema.json": [
+            "**/designer.yaml"
+          ],
+          ".beehexa/workflow-designer/intellisense/sample-workflow.schema.json": [
+            "**/samples/*.yaml",
+            "**/samples/*.yml"
+          ]
+        },
+        "degraded": null
+      },
+      "mcpKnowledgeBase": {
+        "bound": true,
+        "entrypointInsideExtension": true,
+        "protocolVersion": "2025-06-18",
+        "serverVersion": "2608.20.17",
+        "resources": 7,
+        "documentationBytes": 1196576,
+        "diagnosticsCatalogBytes": 18434,
+        "guidelinesBytes": 41360,
+        "examples": 10,
+        "prompts": 8,
+        "tools": 11,
+        "exitCode": 0,
+        "degraded": null
+      },
+      "playgroundReload": {
+        "proven": true,
+        "limit": null,
+        "beforeState": "2:snapshot:1b1c3350e188a213",
+        "afterState": "2:snapshot:28206d3b15d53580",
+        "stateMoves": 1,
+        "beforeRevision": 2,
+        "afterRevision": 2,
+        "reloadedMemberBytes": 76,
+        "watch": "watcher",
+        "members": 4,
+        "degraded": null
+      },
+      "conflict": {
+        "proven": true,
+        "limit": null,
+        "baseRevision": 1,
+        "conflictStatus": "conflict",
+        "conflictActions": [
+          "reload",
+          "overwrite"
+        ],
+        "conflictDiagnostics": [
+          "DESIGNER_PROFILE_FOLDER_SNAPSHOT_STALE"
+        ],
+        "confirmationIssued": true,
+        "overwriteAttempts": 1,
+        "recoveryResolutions": 0,
+        "overwrittenRevision": 2,
+        "replayStatus": "conflict",
+        "replayDiagnostics": [
+          "DESIGNER_PROFILE_FOLDER_CONFIRMATION_INVALID"
+        ],
+        "degraded": null
+      },
+      "remoteServer": {
+        "kind": "vscode-serve-web",
+        "root": "/config/.vscode/cli/serve-web/07f806f999227108933c2e30515b26eecc1fda74",
+        "commit": "07f806f999227108933c2e30515b26eecc1fda74",
+        "version": "1.140.0",
+        "extensionsDirectory": "/tmp/bwd-vscode-remote-6CU5M1/measurement-extensions",
+        "installedFromVsix": "packages/workflow-designer-vscode/evidence/workflow-designer-vscode.vsix",
+        "uiClient": "playwright-chromium chromium"
+      },
+      "hostBaselineMilliseconds": {
+        "measured": true,
+        "isolated": true,
+        "extensionId": "beehexa-corp.beehexa-workflow-designer-host-baseline",
+        "milliseconds": 178.248,
+        "sampleCount": 9,
+        "samples": [
+          {
+            "run": 1,
+            "milliseconds": 169.776
+          },
+          {
+            "run": 2,
+            "milliseconds": 157.558
+          },
+          {
+            "run": 3,
+            "milliseconds": 175.31
+          },
+          {
+            "run": 4,
+            "milliseconds": 208.966
+          },
+          {
+            "run": 5,
+            "milliseconds": 317.226
+          },
+          {
+            "run": 6,
+            "milliseconds": 117.965
+          },
+          {
+            "run": 7,
+            "milliseconds": 208.049
+          },
+          {
+            "run": 8,
+            "milliseconds": 178.248
+          },
+          {
+            "run": 9,
+            "milliseconds": 190.883
+          }
+        ],
+        "distribution": {
+          "min": 117.965,
+          "median": 178.248,
+          "p95": 273.922,
+          "max": 317.226
+        },
+        "vscodeVersion": "1.140.0",
+        "reason": null
+      },
+      "candidate": {
+        "artefactSha256": "sha256:85b9a6d50d885c44b4a16623fb1a2296ae26d20f2be33042891126a807d65dcb",
+        "dependencyLockSha256": "sha256:710decd4332c7101e452a41e60b345b00337fa94789dc1ba6c148fef2b8456eb",
+        "releaseCohort": {
+          "components": {
+            "profile": "2608.7.4",
+            "compiler": "2608.7.4",
+            "core": "2608.7.4",
+            "rendererVue": "2608.20.17",
+            "rendererReact": "2608.20.17",
+            "rendererVanilla": "2608.20.17",
+            "docs": "2608.20.17",
+            "mcp": "2608.20.17",
+            "intellisense": "2608.20.17",
+            "playground": "2608.20.17",
+            "extension": "2608.20.17",
+            "parityCorpus": "sha256:68c8727bbf1f6a16ca0aa0bdf57a7983db8f9007753ed78a8e2c09dceddfa30f"
+          },
+          "protocols": {
+            "profileSchema": "1",
+            "compiler": "1",
+            "diagnostics": "1",
+            "mcp": "2025-06-18"
+          },
+          "bomHash": "sha256:bb78ff3b1e8e8bfa1186630583ab7088fa02814f120f9188cc674dfba0212d3f"
+        }
+      },
+      "coldSampling": {
+        "runs": 9,
+        "hostProcessesPerRun": 2,
+        "wallClockSeconds": 195.4
+      },
+      "recordedAt": "2026-10-05T23:22:03.340Z"
+    },
+    "web-stable-chromium": {
+      "environment": "browserClient",
+      "facts": {
+        "startup": "capability-unavailable",
+        "forwarding": "capability-unavailable",
+        "folderAccess": true,
+        "intellisense": true,
+        "mcpKnowledgeBase": "capability-unavailable",
+        "playgroundReload": "capability-unavailable",
+        "conflictHandling": "capability-unavailable",
+        "mcp": "capability-unavailable",
+        "shutdown": "capability-unavailable"
+      },
+      "playgroundAssets": "packaged-host-cannot-run-bridge",
+      "activationMilliseconds": {
+        "cold": {
+          "measured": true,
+          "sampleCount": 9,
+          "usableSampleCount": 9,
+          "minimumSampleCount": 5,
+          "p95": 150.64,
+          "enforces": "marginalMilliseconds.p95",
+          "capMilliseconds": 300,
+          "rawMilliseconds": {
+            "min": 69.2,
+            "median": 161.6,
+            "p95": 190.14,
+            "max": 191.9
+          },
+          "baselineMilliseconds": {
+            "min": 11.9,
+            "median": 68.7,
+            "p95": 186.1,
+            "max": 192.3
+          },
+          "marginalMilliseconds": {
+            "min": -21.6,
+            "median": 26.5,
+            "p95": 150.64,
+            "max": 180
+          },
+          "samples": [
+            {
+              "run": 1,
+              "measured": true,
+              "coldMilliseconds": 191.9,
+              "baselineMilliseconds": 11.9,
+              "marginalMilliseconds": 180,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 2,
+              "measured": true,
+              "coldMilliseconds": 187.5,
+              "baselineMilliseconds": 161,
+              "marginalMilliseconds": 26.5,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 3,
+              "measured": true,
+              "coldMilliseconds": 69.2,
+              "baselineMilliseconds": 63.2,
+              "marginalMilliseconds": 6,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 4,
+              "measured": true,
+              "coldMilliseconds": 86.3,
+              "baselineMilliseconds": 50.1,
+              "marginalMilliseconds": 36.2,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 5,
+              "measured": true,
+              "coldMilliseconds": 93.5,
+              "baselineMilliseconds": 68.7,
+              "marginalMilliseconds": 24.8,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 6,
+              "measured": true,
+              "coldMilliseconds": 149.9,
+              "baselineMilliseconds": 71.5,
+              "marginalMilliseconds": 78.4,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 7,
+              "measured": true,
+              "coldMilliseconds": 170.7,
+              "baselineMilliseconds": 192.3,
+              "marginalMilliseconds": -21.6,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 8,
+              "measured": true,
+              "coldMilliseconds": 161.6,
+              "baselineMilliseconds": 55,
+              "marginalMilliseconds": 106.6,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            },
+            {
+              "run": 9,
+              "measured": true,
+              "coldMilliseconds": 174.8,
+              "baselineMilliseconds": 176.8,
+              "marginalMilliseconds": -2,
+              "baselineIsolated": true,
+              "baselineReason": null,
+              "coldReason": null
+            }
+          ],
+          "unmeasuredReasons": []
+        },
+        "warm": {
+          "measured": true,
+          "sampleCount": 20,
+          "p95": 0.1,
+          "capMilliseconds": 150,
+          "fromRun": 9
+        }
+      },
+      "vscodeVersion": "1.140.0",
+      "extensionId": "beehexa-corp.workflow-designer-vscode",
+      "extensionVersion": "2608.20.17",
+      "registeredCommands": 13,
+      "releaseStatus": "compatible",
+      "capabilities": {
+        "beehexa.workflowDesigner.canRunProcesses": false,
+        "beehexa.workflowDesigner.canUseWorkspaceFs": true,
+        "beehexa.workflowDesigner.playgroundRunning": false
+      },
+      "unavailableReason": "capability-unavailable",
+      "profileFolder": {
+        "bound": true,
+        "ok": true,
+        "writable": true,
+        "adapter": "workspace-fs",
+        "members": 4,
+        "revision": null,
+        "diagnostics": [],
+        "degraded": null
+      },
+      "profileCommands": {
+        "bound": true,
+        "degraded": "harness-fixture-profile",
+        "commands": {
+          "beehexa.workflowDesigner.validateProfile": {
+            "ok": false,
+            "diagnostics": [
+              "DESIGNER_PROFILE_MISSING_FIELD"
+            ]
+          },
+          "beehexa.workflowDesigner.importProfile": {
+            "ok": false,
+            "diagnostics": [
+              "DESIGNER_PROFILE_MISSING_FIELD"
+            ]
+          },
+          "beehexa.workflowDesigner.exportProfile": {
+            "ok": false,
+            "diagnostics": [
+              "DESIGNER_PROFILE_MISSING_FIELD"
+            ]
+          },
+          "beehexa.workflowDesigner.reloadProfile": {
+            "ok": true,
+            "diagnostics": []
+          }
+        }
+      },
+      "mcpCommands": {
+        "bound": false,
+        "degraded": "host-cannot-run-processes",
+        "commands": {
+          "beehexa.workflowDesigner.registerMcp": {
+            "ok": false,
+            "reason": "capability-unavailable"
+          },
+          "beehexa.workflowDesigner.runMcpDoctor": {
+            "ok": false,
+            "reason": "capability-unavailable"
+          }
+        }
+      },
+      "guidelines": {
+        "bound": true,
+        "canonicalHash": "fnv1a32:ab3f06bb",
+        "contentBytes": 41360,
+        "topicIds": 9,
+        "topic": {
+          "id": "onboarding",
+          "relatedTopicIds": 2,
+          "relatedDiagnosticCodes": 6
+        },
+        "unknownDiagnostics": [
+          "DESIGNER_GUIDELINE_TOPIC_NOT_FOUND"
+        ],
+        "degraded": null
+      },
+      "intellisense": {
+        "installed": true,
+        "limit": null,
+        "status": "installed",
+        "schemas": 2,
+        "schemaPaths": [
+          ".beehexa/workflow-designer/intellisense/designer-profile.schema.json",
+          ".beehexa/workflow-designer/intellisense/sample-workflow.schema.json"
+        ],
+        "languageAssociations": [
+          "**/designer.yaml",
+          "**/samples/*.yaml",
+          "**/samples/*.yml"
+        ],
+        "staleLanguageAssociations": [],
+        "familyCoverage": [
+          {
+            "family": "Designer Profile",
+            "coverage": "own-document"
+          },
+          {
+            "family": "theme",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "layout",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "node rule",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "connectivity",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "content",
+            "coverage": "profile-section"
+          },
+          {
+            "family": "template",
+            "coverage": "absent-from-contract"
+          },
+          {
+            "family": "sample workflow",
+            "coverage": "own-document"
+          }
+        ],
+        "active": true,
+        "dependency": "ok",
+        "yamlLanguageService": {
+          "id": "redhat.vscode-yaml",
+          "version": "1.24.0",
+          "extensionKind": 1
+        },
+        "diagnostics": [],
+        "packagedSchemas": null,
+        "schemaAssociations": {
+          ".beehexa/workflow-designer/intellisense/designer-profile.schema.json": [
+            "**/designer.yaml"
+          ],
+          ".beehexa/workflow-designer/intellisense/sample-workflow.schema.json": [
+            "**/samples/*.yaml",
+            "**/samples/*.yml"
+          ]
+        },
+        "degraded": null
+      },
+      "conflict": {
+        "proven": false,
+        "limit": "capability-unavailable",
+        "baseRevision": null,
+        "conflictStatus": "conflict",
+        "conflictActions": [
+          "reload",
+          "overwrite"
+        ],
+        "conflictDiagnostics": [
+          "DESIGNER_PROFILE_FOLDER_SNAPSHOT_STALE"
+        ],
+        "confirmationIssued": true,
+        "overwriteAttempts": 5,
+        "recoveryResolutions": 0,
+        "overwriteStatus": "conflict",
+        "stalemateDetails": "[{\"adapter\":\"atomic-publication\",\"action\":\"reload-or-confirm-overwrite\",\"expectedRevision\":null,\"currentRevision\":null}]",
+        "degraded": "host-filesystem-publication-cannot-be-inspected-consistently"
+      },
+      "hostBaselineMilliseconds": {
+        "measured": true,
+        "isolated": true,
+        "extensionId": "beehexa-corp.beehexa-workflow-designer-host-baseline",
+        "milliseconds": 68.7,
+        "sampleCount": 9,
+        "samples": [
+          {
+            "run": 1,
+            "milliseconds": 11.9
+          },
+          {
+            "run": 2,
+            "milliseconds": 161
+          },
+          {
+            "run": 3,
+            "milliseconds": 63.2
+          },
+          {
+            "run": 4,
+            "milliseconds": 50.1
+          },
+          {
+            "run": 5,
+            "milliseconds": 68.7
+          },
+          {
+            "run": 6,
+            "milliseconds": 71.5
+          },
+          {
+            "run": 7,
+            "milliseconds": 192.3
+          },
+          {
+            "run": 8,
+            "milliseconds": 55
+          },
+          {
+            "run": 9,
+            "milliseconds": 176.8
+          }
+        ],
+        "distribution": {
+          "min": 11.9,
+          "median": 68.7,
+          "p95": 186.1,
+          "max": 192.3
+        },
+        "vscodeVersion": "1.140.0",
+        "reason": null
+      },
+      "candidate": {
+        "artefactSha256": "sha256:85b9a6d50d885c44b4a16623fb1a2296ae26d20f2be33042891126a807d65dcb",
+        "dependencyLockSha256": "sha256:710decd4332c7101e452a41e60b345b00337fa94789dc1ba6c148fef2b8456eb",
+        "releaseCohort": {
+          "components": {
+            "profile": "2608.7.4",
+            "compiler": "2608.7.4",
+            "core": "2608.7.4",
+            "rendererVue": "2608.20.17",
+            "rendererReact": "2608.20.17",
+            "rendererVanilla": "2608.20.17",
+            "docs": "2608.20.17",
+            "mcp": "2608.20.17",
+            "intellisense": "2608.20.17",
+            "playground": "2608.20.17",
+            "extension": "2608.20.17",
+            "parityCorpus": "sha256:68c8727bbf1f6a16ca0aa0bdf57a7983db8f9007753ed78a8e2c09dceddfa30f"
+          },
+          "protocols": {
+            "profileSchema": "1",
+            "compiler": "1",
+            "diagnostics": "1",
+            "mcp": "2025-06-18"
+          },
+          "bomHash": "sha256:bb78ff3b1e8e8bfa1186630583ab7088fa02814f120f9188cc674dfba0212d3f"
+        }
+      },
+      "coldSampling": {
+        "runs": 9,
+        "hostProcessesPerRun": 2,
+        "wallClockSeconds": 103
+      },
+      "recordedAt": "2026-10-05T23:18:45.663Z"
+    }
+  },
+  "requiredEnvironments": [
+    "localDesktop",
+    "remoteDesktop",
+    "browserClient"
+  ],
+  "environments": {
+    "localDesktop": {
+      "state": "exercised",
+      "hosts": [
+        "desktop-1.90.0",
+        "desktop-stable"
+      ],
+      "facts": {
+        "startup": true,
+        "forwarding": true,
+        "folderAccess": true,
+        "intellisense": true,
+        "mcpKnowledgeBase": true,
+        "playgroundReload": true,
+        "conflictHandling": true,
+        "mcp": true,
+        "shutdown": true
+      },
+      "playgroundAssets": "packaged"
+    },
+    "remoteDesktop": {
+      "state": "exercised",
+      "hosts": [
+        "remote-serve-web"
+      ],
+      "facts": {
+        "startup": true,
+        "forwarding": true,
+        "folderAccess": true,
+        "intellisense": true,
+        "mcpKnowledgeBase": true,
+        "playgroundReload": true,
+        "conflictHandling": true,
+        "mcp": true,
+        "shutdown": true
+      },
+      "playgroundAssets": "packaged"
+    },
+    "browserClient": {
+      "state": "exercised",
+      "hosts": [
+        "web-stable-chromium"
+      ],
+      "facts": {
+        "startup": "capability-unavailable",
+        "forwarding": "capability-unavailable",
+        "folderAccess": true,
+        "intellisense": true,
+        "mcpKnowledgeBase": "capability-unavailable",
+        "playgroundReload": "capability-unavailable",
+        "conflictHandling": "capability-unavailable",
+        "mcp": "capability-unavailable",
+        "shutdown": "capability-unavailable"
+      },
+      "playgroundAssets": "packaged-host-cannot-run-bridge"
+    }
+  },
+  "notExercised": [
+    {
+      "environment": "Windows and macOS desktop hosts",
+      "reason": "This development host is Linux only.",
+      "owner": "Story 4.6 release qualification (AD-38)"
+    },
+    {
+      "environment": "browser-plus-remote combined host",
+      "reason": "Requires both a browser host and a remote authority; neither combination was run.",
+      "owner": "Story 4.6 release qualification (AD-38)"
+    }
+  ],
+  "qualification": {
+    "passed": true,
+    "failures": []
+  }
+}

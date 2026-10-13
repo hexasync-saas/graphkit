@@ -1,0 +1,19 @@
+{
+  "name": "beehexa-workflow-designer-host-baseline",
+  "displayName": "Beehexa Workflow Designer — host bootstrap baseline probe",
+  "description": "Test harness only. An empty extension whose activation cost IS the extension host's bootstrap cost.",
+  "publisher": "beehexa-corp",
+  "version": "0.0.0",
+  "private": true,
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./main.js",
+  "browser": "./browser.js",
+  "activationEvents": [],
+  "contributes": {}
+}

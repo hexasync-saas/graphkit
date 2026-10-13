@@ -1,0 +1,63 @@
+{
+  "name": "@beehexa/workflow-designer-core",
+  "version": "2608.7.4",
+  "description": "Supported framework-neutral workflow designer entrypoint.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./internal/release-identity": {
+      "types": "./dist/releaseIdentity.d.ts",
+      "default": "./dist/releaseIdentity.js"
+    },
+    "./internal/renderer-node-geometry": {
+      "types": "./dist/rendererNodeGeometry.d.ts",
+      "default": "./dist/rendererNodeGeometry.js"
+    },
+    "./internal/renderer-projection-snapshot": {
+      "types": "./dist/rendererProjectionSnapshot.d.ts",
+      "default": "./dist/rendererProjectionSnapshot.js"
+    }
+  },
+  "workflowDesignerApiStability": {
+    ".": "stable",
+    "./internal/release-identity": "internal",
+    "./internal/renderer-node-geometry": "internal",
+    "./internal/renderer-projection-snapshot": "internal"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "README.md",
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES",
+    "SOURCE-AVAILABILITY",
+    "third-party-sources/**"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "prepack": "node ../../scripts/build-designer-package.mjs",
+    "postpack": "node ../../scripts/restore-designer-package-manifest.mjs",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@beehexa/workflow-designer-model": "workspace:*",
+    "@beehexa/workflow-designer-profile": "workspace:*",
+    "jsonata": "2.2.2"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "hexasync": {
+    "layer": "core"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "bin": "npx",
+  "args": [
+    "-y",
+    "file:/tmp/story86-mcp.tgz"
+  ],
+  "code": 1,
+  "signal": null,
+  "stdout": "",
+  "stderr": "npm error code E404\nnpm error 404 Not Found - GET https://registry.npmjs.org/@beehexa%2fworkflow-designer-core - Not found\nnpm error 404\nnpm error 404  '@beehexa/workflow-designer-core@2608.7.4' is not in this registry.\nnpm error 404\nnpm error 404 Note that you can also install from a\nnpm error 404 tarball, folder, http url, or git url.\nnpm error A complete log of this run can be found in: /tmp/designer-mcp-launch-hIWfso/cache/_logs/2026-10-12T17_23_34_477Z-debug-0.log\n"
+}

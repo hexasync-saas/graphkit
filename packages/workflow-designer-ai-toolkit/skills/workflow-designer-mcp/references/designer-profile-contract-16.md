@@ -1,0 +1,9 @@
+<!-- Canonical source: bwd://docs/designer-profile-contract; section 16 -->
+## Canvas data and initial layout
+
+`DesignerProfile.canvas` is required and accepts a bounded canonical JSON object, not a defined layout-options schema. `compileDesignerProfile` validates JSON value types and the published depth, item, and string limits; it rejects accessors and other non-plain or non-JSON values. Compilation reads own data properties without invoking accessors, detaches the result from the input, sorts every captured object's keys lexicographically, and deeply freezes the compiled value. Profile preserves this data but does not interpret its layout semantics. In particular, there is no published Profile canvas direction schema or exported direction-values constant, and a `canvas.direction` property does not configure Core.
+
+The sole public initial-layout engine is Model's `computeInitialLayout`. Its `InitialLayoutDirection` type admits exactly `right` and `down`; these provide horizontal and vertical baseline layer placement respectively. Saved presentation positions are restored unless the request sets `relayout`, so direction does not override retained author placement by default. Any other runtime value produces an `InitialLayoutError` carrying `INVALID_LAYOUT_OPTIONS`. `InitialLayoutRequest` takes explicit options including horizontal and vertical gaps, workflow and group padding, and an operation limit.
+
+Current Core does not pass the compiled profile's `canvas` into that API or copy it to `WorkflowRendererScene`. Core invokes the same layout engine with `direction: 'right'`, `horizontalGap: 96`, `verticalGap: 56`, `workflowPadding: 32`, `groupPadding: 20`, and `maxOperations: 250000`. The React, Vue, and Vanilla adapters receive the renderer scene, which has no canvas field; they therefore do not receive or read `DesignerProfile.canvas`, and changing it does not alter the initial layout in the current implementation.
+

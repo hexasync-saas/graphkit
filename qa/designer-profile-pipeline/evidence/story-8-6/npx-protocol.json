@@ -1,0 +1,81 @@
+{
+  "launch": {
+    "executable": "npx",
+    "args": [
+      "-y",
+      "/config/feats/workflow-designer/hexasync-templates-vscode-ext/qa/designer-profile-pipeline/evidence/story-8-6/workflow-designer-mcp.tgz"
+    ],
+    "cwd": "/tmp/designer-mcp-launch-wtiVfd"
+  },
+  "input": {
+    "profileYaml": "{\"schemaVersion\":1,\"metadata\":{\"id\":\"packed-worker\",\"name\":\"Packed worker\"},\"activeThemeId\":\"light\",\"themes\":{},\"tokens\":{},\"shapes\":{\"default\":{\"geometry\":\"rectangle\",\"sizing\":{\"mode\":\"fixed\",\"width\":260,\"height\":76}},\"unknown\":{\"geometry\":\"rectangle\",\"sizing\":{\"mode\":\"fixed\",\"width\":260,\"height\":76}},\"action\":{\"geometry\":\"hexagon\",\"sizing\":{\"mode\":\"fixed\",\"width\":260,\"height\":76}}},\"nodeRules\":[{\"id\":\"packed-jsonata\",\"enabled\":true,\"priority\":1,\"classifier\":{\"language\":\"jsonata\",\"expression\":\"{'shapeId': 'action'}\"}}],\"connectivityRules\":[],\"canvas\":{},\"sampleWorkflows\":[]}",
+    "workflow": {
+      "id": "packed-worker",
+      "steps": [
+        {
+          "id": "task",
+          "type": "task",
+          "rootStep": true
+        }
+      ],
+      "subWorkflows": [
+        {
+          "id": "depth-2",
+          "steps": [
+            {
+              "id": "tier-marker",
+              "rootStep": true
+            }
+          ],
+          "subWorkflows": [
+            {
+              "id": "depth-3",
+              "steps": [
+                {
+                  "id": "tier-marker",
+                  "rootStep": true
+                }
+              ],
+              "subWorkflows": [
+                {
+                  "id": "depth-4",
+                  "steps": [
+                    {
+                      "id": "tier-marker",
+                      "rootStep": true
+                    }
+                  ],
+                  "subWorkflows": [
+                    {
+                      "id": "depth-5",
+                      "steps": [
+                        {
+                          "id": "tier-marker",
+                          "rootStep": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "step": {
+      "workflowPath": [
+        "packed-worker"
+      ],
+      "stepIdentity": "task"
+    }
+  },
+  "environment": {
+    "NODE_PATH": null,
+    "NODE_OPTIONS": "--require=/tmp/designer-mcp-launch-wtiVfd/runtime-identity.cjs"
+  },
+  "error": "MCP exited 126 before answering",
+  "classified": false,
+  "stdout": "",
+  "stderr": "sh: line 1: /config/feats/workflow-designer/hexasync-templates-vscode-ext/qa/designer-profile-pipeline/evidence/story-8-6/workflow-designer-mcp.tgz: Permission denied\n"
+}

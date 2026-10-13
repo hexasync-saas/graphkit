@@ -1,0 +1,30 @@
+{
+  // ⛔ A SEPARATE PROGRAM, because this directory is the only BROWSER-DOM code in the package.
+  //
+  // `tsconfig.packages.json` sets `lib: ["ESNext"]` for every package in the repository, deliberately:
+  // a core package that could name `document` is a core package that will eventually reach for one.
+  // The playground app is the exception that proves it — it is a web page, it is never imported by an
+  // extension entry (`test/webHostPurity.spec.ts` asserts that), and it is bundled to
+  // `assets/playground/app.js` by esbuild rather than emitted by `tsc`.
+  //
+  // So the DOM lib is granted HERE and nowhere else, and the package's own two configs exclude this
+  // directory. Widening `lib` on the package instead would have made `document` resolvable inside
+  // `extension.browser.ts`, which runs in a web WORKER and has none.
+  "extends": "../../../../tsconfig.packages.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": [],
+    "noEmit": true,
+    // `src/`, not this directory: the program now also roots the app's spec one folder up. Inert —
+    // `noEmit` is on and nothing is written — but `tsconfig.packages.json` sets `outDir`, so without
+    // it `tsc` infers a `rootDir` of `src/playgroundApp` and refuses the spec with TS6059.
+    "rootDir": "../",
+    "emitDeclarationOnly": false,
+    "declaration": false
+  },
+  // The app, and the one spec that mounts it. `src/__tests__/playgroundApp.atdd.spec.ts` runs under
+  // `@vitest-environment jsdom` and asserts on `innerHTML`, `textContent` and `click()`, so it is DOM
+  // code and belongs in the DOM program. Checking it from the package's own config instead would drag
+  // this whole directory back into a program with no DOM — see the note in `../../tsconfig.json`.
+  "include": ["./**/*.ts", "../__tests__/playgroundApp.atdd.spec.ts"]
+}

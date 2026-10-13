@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.packages.json",
+  "compilerOptions": {
+    "types": ["node", "vscode"]
+  },
+  "include": ["src/**/*.ts"],
+  // The browser playground app has its own program — see `src/playgroundApp/tsconfig.json`.
+  //
+  // ⚠️ ITS SPEC GOES WITH IT, and leaving it out was a hole rather than a nicety. `exclude` only
+  // drops a file from the program's ROOTS; a file the program still IMPORTS comes back in. So
+  // `src/__tests__/playgroundApp.atdd.spec.ts` — which imports `../playgroundApp/index.js` — pulled
+  // the whole DOM app into THIS DOM-free program, and the two of them reported 37 errors
+  // (`document`, `querySelector`, `addEventListener`, `RequestInit.cache`) against code that its own
+  // program has always typechecked cleanly. The spec is `@vitest-environment jsdom` and is DOM code
+  // itself; it is checked by `src/playgroundApp/tsconfig.json`, which grants the DOM lib.
+  "exclude": ["src/playgroundApp/**", "src/__tests__/playgroundApp.atdd.spec.ts"]
+}

@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.packages.json",
+  // Model regressions import shared repository QA fixtures; production emits use tsconfig.build.json.
+  "compilerOptions": { "rootDir": "../..", "noEmit": true },
+  "include": ["src/**/*.ts"]
+}

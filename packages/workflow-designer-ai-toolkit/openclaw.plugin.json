@@ -1,0 +1,14 @@
+{
+  "id": "workflow-designer",
+  "name": "Workflow Designer",
+  "description": "Workflow Designer canonical profile, rendering, embedding and troubleshooting skills with an optional independent MCP server.",
+  "version": "2608.20.17",
+  "skills": [
+    "./skills"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

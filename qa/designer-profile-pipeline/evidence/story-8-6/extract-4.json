@@ -1,0 +1,12 @@
+{
+  "executable": "tar",
+  "args": [
+    "-xzf",
+    "/config/feats/workflow-designer/hexasync-templates-vscode-ext/qa/designer-profile-pipeline/evidence/story-8-6/workflow-designer-docs.tgz",
+    "-C",
+    "/tmp/designer-mcp-launch-wtiVfd/archive-4"
+  ],
+  "code": 0,
+  "stdout": "",
+  "stderr": ""
+}

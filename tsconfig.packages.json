@@ -1,0 +1,90 @@
+{
+  // Shared by every package under `packages/*` — the TYPECHECK config.
+  //
+  // Carried over from the donating repo's `tsconfig.base.json` when Epic 2 batch 1 moved
+  // `model`, `ports` and `schema` here (Story 2.1). The reasoning came with it rather than being
+  // re-derived: these settings are deliberately stricter than the extension's own `tsconfig.json`,
+  // because a package is new surface and has no reason to start out lenient — and, more to the point,
+  // a package is consumed by four hosts across two operating systems while the extension is the only
+  // thing that has to obey `tsconfig.json`.
+  //
+  // ⚠️ This file is NOT `tsconfig.json`'s base and must not become it. The extension is `noEmit`;
+  // a package emits declarations (and, through `tsconfig.packages.build.json`, real JS).
+  //
+  // ⚠️ `include`/`exclude` and `rootDir`/`outDir` deliberately live in each package's own tsconfig,
+  // never here. Paths in an extended config resolve against the file that DECLARES them, so putting
+  // them here would point every package at the repository root. That is measured history from the
+  // donating repo, not caution.
+  //
+  // ⚠️ `typeRoots`/`types` are here because THIS repository is on TypeScript 7 and the donating repo is on
+  // 5.9 (Epic 2 batch 2a, measured). Under 5.9 a package's `tsc` auto-included every `@types/*` package it
+  // could find by walking `node_modules/@types` up to the monorepo root; under 7.0.2 it does not, and a
+  // package directory has no `node_modules/@types` of its own. `hexasync-template-assets` is the first
+  // arrival to notice: `TextDecoder`/`TextEncoder` are declared by `@types/node`, so `build` failed with
+  // five `TS2304: Cannot find name` while `typecheck` PASSED — the specs import `vitest`, whose own type
+  // references drag `@types/node` in, and `tsconfig.build.json` excludes the specs. A config that only
+  // typechecks because a test file happens to be in scope is not a config, so both halves are declared.
+  //
+  // ⚠️ `paths` maps `@beehexa/*` to each package's BUILT `dist`, and its absence broke CI: a package resolved
+  // a sibling from `node_modules` — the PUBLISHED version — so `composeNodeLabel`, added to the model and used
+  // by both flow packages in one change, failed with `has no exported member` while the root `typecheck` was
+  // green. Under AD-42 all 14 publish together under one tag, so a symbol shared between two of them exists
+  // in both by the time either is consumable; requiring one to ship first is an accident, not a policy.
+  //
+  // `dist`, NOT `src`, and that distinction is the whole reason this took two attempts. Mapping to `src`
+  // pulls a SIBLING'S SOURCE into this package's program, and with `declaration`/`outDir` set that is
+  // `TS6059: File … is not under rootDir` — a package cannot emit declarations for files it does not own. A
+  // `dist/*.d.ts` is a declaration file, subject to no `rootDir`, which is exactly what a sibling should look
+  // like from here.
+  //
+  // ⚠️ It therefore requires `build:packages` to have run — which is why `pr-checks.yml` builds BEFORE it
+  // typechecks. `build:packages` is `--topological` and every package declares its sibling dependencies, so
+  // it satisfies its own ordering from a clean checkout.
+  //
+  // This does not weaken the published-resolution check, which is a different question with its own owners:
+  // `build:prod` and `shippedSet.spec.ts` compile the EXTENSION against `node_modules`, and that is where
+  // AD-47 bites — `src/` must not reach for a symbol its pinned packages lack.
+  //
+  // The paths resolve against THIS file (the repository root), which is where `@types` actually lives; a
+  // package's own `tsconfig.json` cannot express it, for the same reason `include`/`rootDir` cannot live
+  // here. `types: ["node"]` rather than the whole directory: an ambient `@types/vscode` in a core package
+  // would make `vscode` resolvable in the one layer that must never reach an editor. Node globals are what
+  // the arriving code was written against, and `check:web-bundle` plus `webHostPurity.spec.ts` remain the
+  // gates on `node:` IMPORTS — this changes what typechecks, never what may be imported.
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ESNext"],
+    "typeRoots": ["./node_modules/@types"],
+    "paths": {
+      // A narrow export subpath needs its own entry: the wildcard captures everything after the scope,
+      // so `@beehexa/workflow-designer-mcp/protocol` would otherwise resolve to `.../protocol/dist`.
+      // A specific key wins over the wildcard.
+      "@beehexa/workflow-designer-mcp/protocolVersion": ["./packages/workflow-designer-mcp/dist/protocolVersion"],
+      "@beehexa/workflow-designer-sources/hexasync": ["./packages/workflow-designer-sources/dist/hexasync"],
+      "@beehexa/workflow-designer-intellisense/packageVersion": ["./packages/workflow-designer-intellisense/dist/packageVersion"],
+      "@beehexa/workflow-designer-model/internal/release-identity": ["./packages/workflow-designer-model/dist/releaseIdentity"],
+      "@beehexa/workflow-designer-profile/internal/release-identity": ["./packages/workflow-designer-profile/dist/releaseIdentity"],
+      "@beehexa/workflow-designer-core/internal/release-identity": ["./packages/workflow-designer-core/dist/releaseIdentity"],
+      "@beehexa/workflow-designer-model/internal/scoped-routing": ["./packages/workflow-designer-model/dist/edgeRouting"],
+      "@beehexa/workflow-designer-model/internal/edge-readability": ["./packages/workflow-designer-model/dist/ownedEdgeReadability"],
+      "@beehexa/workflow-designer-model/internal/initial-layout": ["./packages/workflow-designer-model/dist/ownedInitialLayout"],
+      "@beehexa/workflow-designer-model/internal/renderer-point": ["./packages/workflow-designer-model/dist/ownedRendererPoint"],
+      "@beehexa/workflow-designer-model/internal/workflow-design": ["./packages/workflow-designer-model/dist/workflowDesign"],
+      "@beehexa/workflow-designer-model/internal/renderer-design-commit": ["./packages/workflow-designer-model/dist/workflowDesignerFacade"],
+      "@beehexa/workflow-designer-core/internal/renderer-node-geometry": ["./packages/workflow-designer-core/dist/rendererNodeGeometry"],
+      "@beehexa/workflow-designer-core/internal/renderer-projection-snapshot": ["./packages/workflow-designer-core/dist/rendererProjectionSnapshot"],
+      "@beehexa/*": ["./packages/*/dist"]
+    },
+    "types": ["node"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "./dist",
+    "skipLibCheck": true
+  }
+}

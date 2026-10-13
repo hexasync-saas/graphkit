@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "hexasync-template-ide": {
+      "command": "/config/.vscode/cli/serve-web/04c0d99f4fb0d8afe6ce4f0c58e31e183ac3e4b1/node",
+      "args": [
+        "/config/.vscode-server/extensions/beehexa-corp.hexasync-templates-2609.28.3/dist/mcp/server.js",
+        "--root",
+        "/config/feats/workflow-designer"
+      ]
+    }
+  }
+}

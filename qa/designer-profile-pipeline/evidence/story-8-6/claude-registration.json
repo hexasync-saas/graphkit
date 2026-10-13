@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "beehexa-workflow-designer": {
+      "type": "stdio",
+      "command": "workflow-designer-mcp",
+      "args": [],
+      "env": {}
+    }
+  }
+}

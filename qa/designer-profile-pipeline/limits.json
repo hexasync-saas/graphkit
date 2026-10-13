@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "policyVersion": 3,
+  "requiredChecks": [
+    "compile",
+    "unit",
+    "typecheck",
+    "capacity-boundaries",
+    "jsonata-security",
+    "unit-serial",
+    "pipeline-typecheck",
+    "extension-functional"
+  ],
+  "requiredArtifacts": [
+    "artifact.core.gzip",
+    "artifact.vue.owned.gzip",
+    "artifact.react.owned.gzip",
+    "artifact.vanilla.owned.gzip",
+    "artifact.representative.gzip",
+    "artifact.playground.initial.gzip",
+    "artifact.docs.initial.gzip",
+    "artifact.mcp.compressed",
+    "artifact.mcp.unpacked",
+    "artifact.vsix.compressed",
+    "artifact.vsix.unpacked",
+    "artifact.jsonata.node.runtime.gzip"
+  ],
+  "artifactConsumers": [
+    "packed-exports",
+    "core-node",
+    "core-browser",
+    "vue-browser",
+    "react-browser",
+    "vanilla-browser",
+    "mcp-node",
+    "vscode-assets"
+  ],
+  "profileCeilings": {
+    "maxYamlBytes": 2097152,
+    "maxDepth": 32,
+    "maxItems": 50000,
+    "maxStringLength": 16384,
+    "maxThemes": 64,
+    "maxShapes": 256,
+    "maxNodeRules": 2048,
+    "maxConnectivityRules": 2048,
+    "maxJsonataRules": 256,
+    "maxExpressionBytes": 16384,
+    "maxTotalExpressionBytes": 262144,
+    "maxRuleInputSnapshotBytes": 262144,
+    "maxRuleInputSnapshotDepth": 16,
+    "maxRuleInputSnapshotItems": 4096,
+    "maxClassificationOperations": 65536,
+    "maxClassificationAllocations": 65536,
+    "maxConnectivityOperations": 65536,
+    "maxConnectivityTraceAllocations": 32768,
+    "maxDiagnosticDetailReferences": 16384,
+    "maxSampleWorkflows": 50000,
+    "maxDiagnostics": 4096
+  }
+}

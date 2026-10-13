@@ -1,0 +1,17 @@
+html { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #172033; background: #f4f6fa; }
+body { margin: 0; }
+body > header { padding: 16px 24px; background: #fff; border-bottom: 1px solid #cbd5e1; }
+h1 { font-size: 1.5rem; margin: 0; }
+header p { margin: 8px 0 0; }
+main { padding: 16px 24px; }
+button, input, select, textarea { font: inherit; }
+button { padding: 6px 12px; margin: 4px; cursor: pointer; }
+button:disabled { cursor: default; }
+input, select, textarea { padding: 4px; margin: 4px; max-width: 100%; box-sizing: border-box; }
+label { display: inline-block; margin: 4px; }
+fieldset { border: 1px solid #cbd5e1; margin: 12px 0; padding: 12px; background: #fff; }
+[role="toolbar"], [role="navigation"] { display: flex; flex-wrap: wrap; gap: 4px; }
+[role="region"] { margin: 12px 0; }
+[aria-label="Workflow canvas"] { min-height: 420px; overflow: auto; background: #fff; border: 1px solid #cbd5e1; }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+@media (max-width: 640px) { main, body > header { padding: 12px; } }

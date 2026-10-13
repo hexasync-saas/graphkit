@@ -1,0 +1,23 @@
+{
+  // Emitting JS as well as declarations, for the packages `packages/*` publishes.
+  //
+  // `tsconfig.packages.json` is the TYPECHECK config: `emitDeclarationOnly` with
+  // `moduleResolution: bundler`, which is right when a bundler is doing the resolving and nothing is
+  // written. A published package has to run under plain Node with no bundler in sight — the donating
+  // repo consumes these through `dist/`, and so does npm — so this one emits real JS beside the
+  // declarations.
+  //
+  // The relative imports already carry `.js` extensions throughout, which is what makes
+  // `module: ESNext` output loadable as Node ESM without a rewrite step.
+  "extends": "./tsconfig.packages.json",
+  "compilerOptions": {
+    "emitDeclarationOnly": false,
+    "declarationMap": true,
+    "sourceMap": true
+    // `rootDir`/`outDir` also resolve against THIS file, so they live in each package too. Only the
+    // compiler behaviour is shared from here.
+  }
+  // NOTE: `include`/`exclude` live in each package's own `tsconfig.build.json`. Paths in an extended
+  // config resolve relative to the file that DECLARES them, so putting them here pointed every
+  // package at the monorepo root.
+}

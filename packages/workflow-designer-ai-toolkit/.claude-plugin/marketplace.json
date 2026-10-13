@@ -1,0 +1,24 @@
+{
+  "name": "beehexa-workflow-designer",
+  "owner": {
+    "name": "BeeHexa"
+  },
+  "plugins": [
+    {
+      "name": "workflow-designer",
+      "source": "./",
+      "version": "2608.20.17",
+      "description": "Workflow Designer canonical profile, rendering, embedding and troubleshooting skills with an optional independent MCP server.",
+      "author": {
+        "name": "BeeHexa"
+      },
+      "license": "SEE LICENSE IN LICENSE",
+      "keywords": [
+        "workflow-designer",
+        "profiles",
+        "mcp",
+        "agent-skills"
+      ]
+    }
+  ]
+}

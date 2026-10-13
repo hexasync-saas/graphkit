@@ -1,0 +1,2171 @@
+{
+  "schemaVersion": 1,
+  "snapshots": [
+    {
+      "version": "1.7.0",
+      "entries": [
+        {
+          "code": "DESIGNER_PROFILE_INVALID_INPUT",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_MISSING_FIELD",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_UNKNOWN_FIELD",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_VERSION_UNSUPPORTED",
+          "topicId": "onboarding"
+        },
+        {
+          "code": "DESIGNER_GUIDELINE_TOPIC_NOT_FOUND",
+          "topicId": "onboarding"
+        },
+        {
+          "code": "DESIGNER_DOCUMENTATION_LOOKUP_NOT_FOUND",
+          "topicId": "onboarding"
+        },
+        {
+          "code": "DESIGNER_PROFILE_EXAMPLE_NOT_FOUND",
+          "topicId": "onboarding"
+        },
+        {
+          "code": "DESIGNER_MCP_CLIENT_UNSUPPORTED",
+          "topicId": "onboarding"
+        },
+        {
+          "code": "DESIGNER_MCP_CLIENT_VERSION_UNTESTED",
+          "topicId": "onboarding"
+        },
+        {
+          "code": "DESIGNER_MCP_CLIENT_CONFIG_INVALID",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_CLIENT_CONFIG_STALE",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_CLIENT_CONFIG_WRITE_FAILED",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_DOCTOR_EXECUTABLE_NOT_FOUND",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_DOCTOR_VERSION_MISMATCH",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_DOCTOR_PROTOCOL_NEGOTIATION_FAILED",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_DOCTOR_WORKSPACE_INACCESSIBLE",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_DOCTOR_BASELINE_CALL_FAILED",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_DOCTOR_UNCLEAN_SHUTDOWN",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_PROFILE_ACCESSOR_VALUE",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_NON_PLAIN_VALUE",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_NON_JSON_VALUE",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_CYCLIC_VALUE",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_DEPTH_LIMIT_EXCEEDED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_ITEM_LIMIT_EXCEEDED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_STRING_LIMIT_EXCEEDED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_COLLECTION_LIMIT_EXCEEDED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_REFLECTION_FAILED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_SHAPE_GEOMETRY_UNSUPPORTED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_SHAPE_BOUNDS_CONTRADICTORY",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_STYLE_PROPERTY_UNSUPPORTED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_THEME_UNSUPPORTED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_THEME_PARENT_MISSING",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_THEME_PARENT_MULTIPLE",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_THEME_INHERITANCE_CYCLE",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_THEME_STYLE_NOT_PROJECTED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_PORTABLE_FIELD_FORBIDDEN",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_PROFILE_YAML_MALFORMED",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_PROFILE_YAML_ALIAS_FORBIDDEN",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_PROFILE_YAML_TAG_FORBIDDEN",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_PROFILE_YAML_SIZE_LIMIT_EXCEEDED",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_PROFILE_IMPORT_PREVIEW_INVALID",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_PROTOCOL_VERSION_UNSUPPORTED",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_RELEASE_COHORT_INCOMPATIBLE",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_HOST_REGISTRATION_INVALID",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_HOST_REGISTRATION_MISSING",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_HOST_REGISTRATION_DUPLICATE",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_HOST_REGISTRATION_PROTOCOL_INCOMPATIBLE",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_HOST_REGISTRATION_HANDSHAKE_FAILED",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_HOST_REGISTRATION_INACTIVE",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_WORKFLOW_DEPTH_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_WORKFLOW_ITEM_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_WORKFLOW_STRING_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_WORKFLOW_ROUTING_REFLECTION_FAILED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_WORKFLOW_ROUTING_INHERITED_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_WORKFLOW_ROUTING_ACCESSOR_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_WORKFLOW_ROUTING_REPEATED_OBJECT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_NODE_RULE_FIELD_UNSUPPORTED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_NODE_RULE_MATCHER_INVALID",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_NODE_RULE_MULTI_MATCH",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_NODE_CLASSIFICATION_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_NODE_TRACE_TARGET_NOT_FOUND",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_RULE_INPUT_REFLECTION_FAILED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_SYNTAX_INVALID",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_FUNCTION_UNSUPPORTED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_OUTPUT_INVALID",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_OUTPUT_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_TIMEOUT",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_MEMORY_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_RUNTIME_UNAVAILABLE",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_RULE_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_EXPRESSION_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_TOTAL_SOURCE_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_CONNECTIVITY_RULE_MULTI_MATCH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_CONNECTIVITY_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_CONNECTIVITY_TRACE_TARGET_NOT_FOUND",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_READER_UNKNOWN",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_READER_AMBIGUOUS",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_SYNTAX_MIXED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_SHAPE_UNSUPPORTED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTE_TARGET_MISSING",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_MODEL_DIAGNOSTIC",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ACCESSOR_LAYOUT_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "AMBIGUOUS_LAYOUT_PRESENTATION_TARGET",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "CONTAINMENT_CYCLE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "CROSS_WORKFLOW_LAYOUT_ROUTE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "CYCLIC_LAYOUT_COMPONENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "CYCLIC_LAYOUT_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DISCONNECTED_LAYOUT_WORKFLOW",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_LAYOUT_GROUP_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_LAYOUT_NODE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_LAYOUT_PRESENTATION_NODE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_LAYOUT_ROUTE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_LAYOUT_WORKFLOW_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EXECUTABLE_LAYOUT_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_ENTRY_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_GEOMETRY",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_GROUP",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_GROUP_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_NODE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_NODE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_OPTIONS",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_PRESENTATION",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_PRESENTATION_NODE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_PRESENTATION_NODE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_RELAYOUT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_REQUEST",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_ROUTE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_ROUTE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_SCENE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_WORKFLOW",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_WORKFLOW_PARENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_WORKFLOW_PATH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "LAYOUT_COLLECTION_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "LAYOUT_CONTAINMENT_DEPTH_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "LAYOUT_OPERATION_BUDGET_EXHAUSTED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "LAYOUT_PROPERTY_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "LAYOUT_TEXT_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "LAYOUT_VALUE_DEPTH_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "LAYOUT_VALUE_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "MISSING_LAYOUT_SCENE_ROOT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "NON_PLAIN_LAYOUT_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "SELF_ROUTED_LAYOUT_NODE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "STALE_LAYOUT_PRESENTATION_NODE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "UNKNOWN_LAYOUT_ENTRY_NODE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "UNKNOWN_LAYOUT_PARENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "UNKNOWN_LAYOUT_ROUTE_ENDPOINT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "UNKNOWN_LAYOUT_WORKFLOW",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ACCESSOR_ROUTING_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "CYCLIC_ROUTING_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DISCONNECTED_ROUTING_WORKFLOW",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_ROUTING_NODE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_ROUTING_ROUTE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_ROUTING_WORKFLOW_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_ROUTING_BUDGET_EXHAUSTED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_ROUTING_FALLBACK_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_ROUTING_FREEZE_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_ROUTING_LANE_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_ROUTING_NO_PREFERRED_CORRIDOR",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_ROUTING_SEARCH_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EXECUTABLE_ROUTING_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INSUFFICIENT_ROUTING_PORT_CAPACITY",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_EDGE_ROUTING_OPTIONS",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_EDGE_ROUTING_REQUEST",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_EDGE_ROUTING_SCENE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_GEOMETRY",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_NODE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_NODE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_ROUTE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_ROUTE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_WORKFLOW",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_WORKFLOW_PARENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_WORKFLOW_PATH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "MISMATCHED_ROUTING_GEOMETRY",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "MISMATCHED_ROUTING_WORKFLOW_PATH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "MISSING_ROUTING_SCENE_ROOT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "NON_PLAIN_ROUTING_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "OVERLAPPING_ROUTING_NODES",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_COLLECTION_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_NODE_OUTSIDE_WORKFLOW",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_PROPERTY_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_TEXT_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_VALUE_DEPTH_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_VALUE_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_WORKFLOW_OUTSIDE_PARENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "UNKNOWN_ROUTING_ENDPOINT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "UNKNOWN_ROUTING_WORKFLOW",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "UNKNOWN_ROUTING_WORKFLOW_PARENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_ACCESSOR_INPUT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_AGGREGATE_POINT_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_AGGREGATE_TEXT_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_BUDGET_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_COLLECTION_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_CYCLIC_INPUT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_DIAGONAL_SEGMENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_DUPLICATE_LABEL",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_DUPLICATE_ROUTE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_EMPTY_WORKFLOW_PATH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_ENDPOINT_SCOPE_MISMATCH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_EXECUTABLE_INPUT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_LANE_INDEX",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_NUMBER",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_OPERATION_LIMIT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_PORT_OFFSET",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_PORT_SIDE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_STRING",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_TREATMENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_TREATMENT_SIZE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_MISSING_FIELD",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_NON_PLAIN_INPUT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_OUTPUT_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_POINT_COUNT_MISMATCH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_ROUTE_TOO_SHORT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_SCOPE_FRAME_MISMATCH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_SOURCE_PORT_MISMATCH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_TARGET_PORT_MISMATCH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_TEXT_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_TRANSLATION_MISMATCH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_TREATMENT_PRECISION_COLLAPSE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_UNKNOWN_LABEL_ROUTE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_UNREPRESENTABLE_GEOMETRY",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_ZERO_LENGTH_SEGMENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_CONTENT_REGISTRATION_MISSING",
+          "topicId": "inline-content"
+        },
+        {
+          "code": "DESIGNER_CONTENT_REGISTRATION_INCOMPATIBLE",
+          "topicId": "inline-content"
+        },
+        {
+          "code": "DESIGNER_CONTENT_RENDER_FAILED",
+          "topicId": "inline-content"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_RENDERER_MOUNT_FAILED",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_PROFILE_COMPILE_FAILED",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_NESTED_OWNER_AMBIGUOUS",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_PROFILE_FOCUS_NOT_FOUND",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_PROFILE_FOCUS_INVALID",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_PROFILE_STUDIO_NOT_OPEN",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_COMPOSITION_LIMIT_EXCEEDED",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_SAMPLE_NODE_IDENTITY_DUPLICATE",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_NESTED_OWNER_UNRESOLVED",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_COMPOSITION_INVALID",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_COMPOSITION_NOT_OPEN",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_HISTORY_INPUT_INVALID",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_HISTORY_DISPOSED",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_PROFILE_SOURCE_UNAVAILABLE",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_HISTORY_UNDO_UNAVAILABLE",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_HISTORY_REDO_UNAVAILABLE",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_REPLACEMENT_COMPILE_FAILED",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_REPLACEMENT_PREVIEW_INVALID",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_INPUT_INVALID",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_COMMIT_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_OPEN_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_REVISION_CONFLICT",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_REVISION_EXHAUSTED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_MIGRATED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_RECORD_QUARANTINED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_RECORD_CORRUPT",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_QUARANTINE_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_STORE_CLOSED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_MIGRATION_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_INDEXEDDB_UNAVAILABLE",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_REQUEST_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_TRANSACTION_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_SESSION_DISPOSED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_INSECURE_CONTEXT",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_UNSUPPORTED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_PICKER_CANCELLED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_PERMISSION_DENIED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_MEMBER_INVALID",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_MEMBER_MISSING",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_READ_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_HASH_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_STAGE_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_COMMIT_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_RECOVERY_REQUIRED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_RECOVERY_STALE",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_CONFIRMATION_REQUIRED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_CONFIRMATION_INVALID",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_WRITE_PERMISSION_DENIED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_SNAPSHOT_STALE",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_LIKELY_SECRET",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_SECRET_ACKNOWLEDGEMENT_REQUIRED",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_SECRET_ACKNOWLEDGEMENT_MISMATCH",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_SECRET_ACKNOWLEDGEMENT_STALE",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_MALFORMED",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_VERSION_UNSUPPORTED",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_MEMBER_PATH_UNSAFE",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_PROFILE_MEMBER_MISSING",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_MEMBER_DUPLICATE",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_PROFILE_INVALID",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_IMPORT_PREVIEW_INVALID",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_EXPORT_PREVIEW_INVALID",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_CODEC_FAILED",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_SAMPLE_INVALID",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_STATE_LIMIT_EXCEEDED",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_KIND_MEMBERS_INVALID",
+          "topicId": "import-export"
+        }
+      ]
+    },
+    {
+      "version": "1.8.0",
+      "entries": [
+        {
+          "code": "DESIGNER_PROFILE_INVALID_INPUT",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_MISSING_FIELD",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_UNKNOWN_FIELD",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_VERSION_UNSUPPORTED",
+          "topicId": "onboarding"
+        },
+        {
+          "code": "DESIGNER_GUIDELINE_TOPIC_NOT_FOUND",
+          "topicId": "onboarding"
+        },
+        {
+          "code": "DESIGNER_DOCUMENTATION_LOOKUP_NOT_FOUND",
+          "topicId": "onboarding"
+        },
+        {
+          "code": "DESIGNER_PROFILE_EXAMPLE_NOT_FOUND",
+          "topicId": "onboarding"
+        },
+        {
+          "code": "DESIGNER_MCP_CLIENT_UNSUPPORTED",
+          "topicId": "onboarding"
+        },
+        {
+          "code": "DESIGNER_MCP_CLIENT_VERSION_UNTESTED",
+          "topicId": "onboarding"
+        },
+        {
+          "code": "DESIGNER_MCP_CLIENT_CONFIG_INVALID",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_CLIENT_CONFIG_STALE",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_CLIENT_CONFIG_WRITE_FAILED",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_DOCTOR_EXECUTABLE_NOT_FOUND",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_DOCTOR_VERSION_MISMATCH",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_DOCTOR_PROTOCOL_NEGOTIATION_FAILED",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_DOCTOR_WORKSPACE_INACCESSIBLE",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_DOCTOR_BASELINE_CALL_FAILED",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_MCP_DOCTOR_UNCLEAN_SHUTDOWN",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_PROFILE_ACCESSOR_VALUE",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_NON_PLAIN_VALUE",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_NON_JSON_VALUE",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_CYCLIC_VALUE",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_DEPTH_LIMIT_EXCEEDED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_ITEM_LIMIT_EXCEEDED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_STRING_LIMIT_EXCEEDED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_COLLECTION_LIMIT_EXCEEDED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_REFLECTION_FAILED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_SHAPE_GEOMETRY_UNSUPPORTED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_SHAPE_BOUNDS_CONTRADICTORY",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_STYLE_PROPERTY_UNSUPPORTED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_THEME_UNSUPPORTED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_THEME_PARENT_MISSING",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_THEME_PARENT_MULTIPLE",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_THEME_INHERITANCE_CYCLE",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_THEME_STYLE_NOT_PROJECTED",
+          "topicId": "customization"
+        },
+        {
+          "code": "DESIGNER_PROFILE_PORTABLE_FIELD_FORBIDDEN",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_PROFILE_YAML_MALFORMED",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_PROFILE_YAML_ALIAS_FORBIDDEN",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_PROFILE_YAML_TAG_FORBIDDEN",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_PROFILE_YAML_SIZE_LIMIT_EXCEEDED",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_PROFILE_IMPORT_PREVIEW_INVALID",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_PROTOCOL_VERSION_UNSUPPORTED",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_RELEASE_COHORT_INCOMPATIBLE",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_HOST_REGISTRATION_INVALID",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_HOST_REGISTRATION_MISSING",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_HOST_REGISTRATION_DUPLICATE",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_HOST_REGISTRATION_PROTOCOL_INCOMPATIBLE",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_HOST_REGISTRATION_HANDSHAKE_FAILED",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_HOST_REGISTRATION_INACTIVE",
+          "topicId": "host-integration"
+        },
+        {
+          "code": "DESIGNER_WORKFLOW_DEPTH_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_WORKFLOW_ITEM_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_WORKFLOW_STRING_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_WORKFLOW_ROUTING_REFLECTION_FAILED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_WORKFLOW_ROUTING_INHERITED_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_WORKFLOW_ROUTING_ACCESSOR_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_WORKFLOW_ROUTING_REPEATED_OBJECT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_NODE_RULE_FIELD_UNSUPPORTED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_NODE_RULE_MATCHER_INVALID",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_NODE_RULE_MULTI_MATCH",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_NODE_CLASSIFICATION_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_NODE_TRACE_TARGET_NOT_FOUND",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_RULE_INPUT_REFLECTION_FAILED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_SYNTAX_INVALID",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_FUNCTION_UNSUPPORTED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_OUTPUT_INVALID",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_OUTPUT_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_TIMEOUT",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_MEMORY_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_RUNTIME_UNAVAILABLE",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_RULE_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_EXPRESSION_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_JSONATA_TOTAL_SOURCE_LIMIT_EXCEEDED",
+          "topicId": "node-rules"
+        },
+        {
+          "code": "DESIGNER_CONNECTIVITY_RULE_MULTI_MATCH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_CONNECTIVITY_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_CONNECTIVITY_TRACE_TARGET_NOT_FOUND",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_READER_UNKNOWN",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_READER_AMBIGUOUS",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_SYNTAX_MIXED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_SHAPE_UNSUPPORTED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTE_TARGET_MISSING",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_MODEL_DIAGNOSTIC",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ACCESSOR_LAYOUT_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "AMBIGUOUS_LAYOUT_PRESENTATION_TARGET",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "CONTAINMENT_CYCLE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "CROSS_WORKFLOW_LAYOUT_ROUTE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "CYCLIC_LAYOUT_COMPONENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "CYCLIC_LAYOUT_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DISCONNECTED_LAYOUT_WORKFLOW",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_LAYOUT_GROUP_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_LAYOUT_NODE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_LAYOUT_PRESENTATION_NODE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_LAYOUT_ROUTE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_LAYOUT_WORKFLOW_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EXECUTABLE_LAYOUT_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_ENTRY_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_GEOMETRY",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_GROUP",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_GROUP_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_NODE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_NODE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_OPTIONS",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_PRESENTATION",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_PRESENTATION_NODE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_PRESENTATION_NODE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_RELAYOUT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_REQUEST",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_ROUTE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_ROUTE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_SCENE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_WORKFLOW",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_WORKFLOW_PARENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_LAYOUT_WORKFLOW_PATH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "LAYOUT_COLLECTION_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "LAYOUT_CONTAINMENT_DEPTH_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "LAYOUT_OPERATION_BUDGET_EXHAUSTED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "LAYOUT_PROPERTY_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "LAYOUT_TEXT_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "LAYOUT_VALUE_DEPTH_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "LAYOUT_VALUE_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "MISSING_LAYOUT_SCENE_ROOT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "NON_PLAIN_LAYOUT_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "SELF_ROUTED_LAYOUT_NODE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "STALE_LAYOUT_PRESENTATION_NODE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "UNKNOWN_LAYOUT_ENTRY_NODE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "UNKNOWN_LAYOUT_PARENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "UNKNOWN_LAYOUT_ROUTE_ENDPOINT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "UNKNOWN_LAYOUT_WORKFLOW",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ACCESSOR_ROUTING_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "CYCLIC_ROUTING_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DISCONNECTED_ROUTING_WORKFLOW",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_ROUTING_NODE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_ROUTING_ROUTE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DUPLICATE_ROUTING_WORKFLOW_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_ROUTING_BUDGET_EXHAUSTED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_ROUTING_FALLBACK_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_ROUTING_FREEZE_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_ROUTING_LANE_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_ROUTING_NO_PREFERRED_CORRIDOR",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_ROUTING_SEARCH_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EXECUTABLE_ROUTING_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INSUFFICIENT_ROUTING_PORT_CAPACITY",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_EDGE_ROUTING_OPTIONS",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_EDGE_ROUTING_REQUEST",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_EDGE_ROUTING_SCENE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_GEOMETRY",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_NODE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_NODE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_ROUTE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_ROUTE_ID",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_WORKFLOW",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_WORKFLOW_PARENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "INVALID_ROUTING_WORKFLOW_PATH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "MISMATCHED_ROUTING_GEOMETRY",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "MISMATCHED_ROUTING_WORKFLOW_PATH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "MISSING_ROUTING_SCENE_ROOT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "NON_PLAIN_ROUTING_VALUE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "OVERLAPPING_ROUTING_NODES",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_COLLECTION_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_NODE_OUTSIDE_WORKFLOW",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_PROPERTY_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_TEXT_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_VALUE_DEPTH_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_VALUE_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "ROUTING_WORKFLOW_OUTSIDE_PARENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "UNKNOWN_ROUTING_ENDPOINT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "UNKNOWN_ROUTING_WORKFLOW",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "UNKNOWN_ROUTING_WORKFLOW_PARENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_ACCESSOR_INPUT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_AGGREGATE_POINT_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_AGGREGATE_TEXT_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_BUDGET_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_COLLECTION_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_CYCLIC_INPUT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_DIAGONAL_SEGMENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_DUPLICATE_LABEL",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_DUPLICATE_ROUTE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_EMPTY_WORKFLOW_PATH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_ENDPOINT_SCOPE_MISMATCH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_EXECUTABLE_INPUT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_LANE_INDEX",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_NUMBER",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_OPERATION_LIMIT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_PORT_OFFSET",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_PORT_SIDE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_STRING",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_TREATMENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_INVALID_TREATMENT_SIZE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_MISSING_FIELD",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_NON_PLAIN_INPUT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_OUTPUT_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_POINT_COUNT_MISMATCH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_ROUTE_TOO_SHORT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_SCOPE_FRAME_MISMATCH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_SOURCE_PORT_MISMATCH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_TARGET_PORT_MISMATCH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_TEXT_LIMIT_EXCEEDED",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_TRANSLATION_MISMATCH",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_TREATMENT_PRECISION_COLLAPSE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_UNKNOWN_LABEL_ROUTE",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_UNREPRESENTABLE_GEOMETRY",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "EDGE_READABILITY_ZERO_LENGTH_SEGMENT",
+          "topicId": "connectivity"
+        },
+        {
+          "code": "DESIGNER_CONTENT_REGISTRATION_MISSING",
+          "topicId": "inline-content"
+        },
+        {
+          "code": "DESIGNER_CONTENT_REGISTRATION_INCOMPATIBLE",
+          "topicId": "inline-content"
+        },
+        {
+          "code": "DESIGNER_CONTENT_RENDER_FAILED",
+          "topicId": "inline-content"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_RENDERER_MOUNT_FAILED",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_PROFILE_COMPILE_FAILED",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_NESTED_OWNER_AMBIGUOUS",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_PROFILE_FOCUS_NOT_FOUND",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_PROFILE_FOCUS_INVALID",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_PROFILE_STUDIO_NOT_OPEN",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_COMPOSITION_LIMIT_EXCEEDED",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_SAMPLE_NODE_IDENTITY_DUPLICATE",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_NESTED_OWNER_UNRESOLVED",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_COMPOSITION_INVALID",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_COMPOSITION_NOT_OPEN",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_HISTORY_INPUT_INVALID",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_HISTORY_DISPOSED",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_PROFILE_SOURCE_UNAVAILABLE",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_HISTORY_UNDO_UNAVAILABLE",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_HISTORY_REDO_UNAVAILABLE",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_REPLACEMENT_COMPILE_FAILED",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_PLAYGROUND_REPLACEMENT_PREVIEW_INVALID",
+          "topicId": "playground"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_INPUT_INVALID",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_COMMIT_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_OPEN_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_REVISION_CONFLICT",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_REVISION_EXHAUSTED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_MIGRATED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_RECORD_QUARANTINED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_RECORD_CORRUPT",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_QUARANTINE_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_STORE_CLOSED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_MIGRATION_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_INDEXEDDB_UNAVAILABLE",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_REQUEST_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_TRANSACTION_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_LOCAL_WORKSPACE_SESSION_DISPOSED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_INSECURE_CONTEXT",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_UNSUPPORTED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_PICKER_CANCELLED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_PERMISSION_DENIED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_MEMBER_INVALID",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_MEMBER_MISSING",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_READ_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_HASH_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_STAGE_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_COMMIT_FAILED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_RECOVERY_REQUIRED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_RECOVERY_STALE",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_CONFIRMATION_REQUIRED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_CONFIRMATION_INVALID",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_WRITE_PERMISSION_DENIED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_WRITE_UNSUPPORTED",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_PROFILE_FOLDER_SNAPSHOT_STALE",
+          "topicId": "storage"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_LIKELY_SECRET",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_SECRET_ACKNOWLEDGEMENT_REQUIRED",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_SECRET_ACKNOWLEDGEMENT_MISMATCH",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_SECRET_ACKNOWLEDGEMENT_STALE",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_MALFORMED",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_VERSION_UNSUPPORTED",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_MEMBER_PATH_UNSAFE",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_PROFILE_MEMBER_MISSING",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_MEMBER_DUPLICATE",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_PROFILE_INVALID",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_IMPORT_PREVIEW_INVALID",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_EXPORT_PREVIEW_INVALID",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_CODEC_FAILED",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_SAMPLE_INVALID",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_STATE_LIMIT_EXCEEDED",
+          "topicId": "import-export"
+        },
+        {
+          "code": "DESIGNER_BUNDLE_KIND_MEMBERS_INVALID",
+          "topicId": "import-export"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "sourceCommit": "9bff946ae46de2051a7f2113c77d1c3c78e03c74",
+  "sourceTree": "1c78a9f21da4fa4e0bae5b3f69cfbb70598cb2ba",
+  "commands": [
+    {
+      "command": [
+        "yarn",
+        "vitest",
+        "run",
+        "test/designerLicensing.atdd.spec.ts",
+        "test/shippedSet.spec.ts",
+        "test/designerPackedBoundaries.atdd.spec.ts",
+        "test/designerPackagePack.atdd.spec.ts",
+        "test/workflowPackageRelease.atdd.spec.ts",
+        "test/designerProfilePipelineGate.atdd.spec.ts"
+      ],
+      "exitCode": 0,
+      "log": "[vitest] @beehexa/* \u2014 SOURCES: 59 resolvable from ./packages\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n[vitest] @beehexa/* \u2014 SOURCES: 59 resolvable from ./packages\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n[vitest] @beehexa/* \u2014 SOURCES: 59 resolvable from ./packages\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n[vitest] @beehexa/* \u2014 SOURCES: 59 resolvable from ./packages\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n[vitest] @beehexa/* \u2014 SOURCES: 59 resolvable from ./packages\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/config/feats/workflow-designer/hexasync-templates-vscode-ext\u001b[39m\n\n[vitest] compiled catalogues \u2014 not-needed\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m test/designerProfilePipelineGate.atdd.spec.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 28\u001b[2mms\u001b[22m\u001b[39m\n\u001b[90mstdout\u001b[2m | test/shippedSet.spec.ts\n\u001b[22m\u001b[39m[esbuild] resolving @beehexa/* from this repository's own packages at ..\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m test/designerPackedBoundaries.atdd.spec.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 920\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m actual packed entry, style, source, declaration and bin paths must all remain shipped \u001b[33m 880\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m test/designerPackagePack.atdd.spec.ts \u001b[2m(\u001b[22m\u001b[2m15 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1125\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m every real public designer plan builds each workspace dependency before its dependents \u001b[33m 534\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m test/shippedSet.spec.ts \u001b[2m(\u001b[22m\u001b[2m12 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 2512\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m test/workflowPackageRelease.atdd.spec.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 5661\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m reaches HexaSync from a public Designer entry only through the argued optional sources seam \u001b[33m 2875\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m reaches no Designer package from the root extension or any HexaSync package, by manifest or static import \u001b[33m 2057\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m fails naming the root package, the engine and the specifier when a Designer edge is restored \u001b[33m 317\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[42m unit \u001b[49m\u001b[39m test/designerLicensing.atdd.spec.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 17488\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m every actual family archive delivers licence and complete third-party notices \u001b[33m 17449\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m6 passed\u001b[39m\u001b[22m\u001b[90m (6)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m54 passed\u001b[39m\u001b[22m\u001b[90m (54)\u001b[39m\n\u001b[2m   Start at \u001b[22m 13:36:11\n\u001b[2m   Duration \u001b[22m 18.66s\u001b[2m (transform 1.43s, setup 0ms, import 3.38s, tests 27.73s, environment 1ms)\u001b[22m\n\n"
+    },
+    {
+      "command": [
+        "yarn",
+        "tsc",
+        "--ignoreConfig",
+        "--noEmit",
+        "--module",
+        "esnext",
+        "--moduleResolution",
+        "bundler",
+        "--target",
+        "es2024",
+        "--types",
+        "node",
+        "--skipLibCheck",
+        "--strict",
+        "--noUnusedLocals",
+        "test/designerLicensing.atdd.spec.ts"
+      ],
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "yarn",
+        "workspace",
+        "@beehexa/workflow-designer-core",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "yarn",
+        "workspace",
+        "@beehexa/workflow-designer-docs",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "yarn",
+        "workspace",
+        "@beehexa/workflow-designer-intellisense",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "yarn",
+        "workspace",
+        "@beehexa/workflow-designer-mcp",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "yarn",
+        "workspace",
+        "@beehexa/workflow-designer-model",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "yarn",
+        "workspace",
+        "@beehexa/workflow-designer-playground",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "yarn",
+        "workspace",
+        "@beehexa/workflow-designer-profile",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "yarn",
+        "workspace",
+        "@beehexa/workflow-designer-react",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "yarn",
+        "workspace",
+        "@beehexa/workflow-designer-sources",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "yarn",
+        "workspace",
+        "@beehexa/workflow-designer-vanilla",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "yarn",
+        "workspace",
+        "@beehexa/workflow-designer-vscode",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "yarn",
+        "workspace",
+        "@beehexa/workflow-designer-vue",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": ""
+    }
+  ]
+}

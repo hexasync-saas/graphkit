@@ -1,0 +1,76 @@
+{
+  "name": "@beehexa/workflow-designer-mcp",
+  "version": "2608.20.17",
+  "description": "Protocol-compliant local stdio server for Beehexa Workflow Designer guidance and status.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./protocolVersion": {
+      "types": "./dist/protocolVersion.d.ts",
+      "default": "./dist/protocolVersion.js"
+    },
+    "./packageVersion": {
+      "types": "./dist/packageVersion.d.ts",
+      "default": "./dist/packageVersion.js"
+    }
+  },
+  "workflowDesignerApiStability": {
+    ".": "stable",
+    "./protocolVersion": "stable",
+    "./packageVersion": "stable"
+  },
+  "bin": {
+    "beehexa-workflow-designer-mcp": "./dist/stdio.js",
+    "beehexa-workflow-designer-mcp-config": "./dist/configCli.js",
+    "workflow-designer-mcp": "./dist/stdio.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "README.md",
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "release-cohort.json",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES",
+    "SOURCE-AVAILABILITY",
+    "third-party-sources/**"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "prepack": "node ../../scripts/build-designer-package.mjs",
+    "postpack": "node ../../scripts/restore-designer-package-manifest.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@beehexa/workflow-designer-core": "workspace:*",
+    "@beehexa/workflow-designer-docs": "workspace:*",
+    "@beehexa/workflow-designer-profile": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.31.0",
+    "jsonata": "2.2.2",
+    "smol-toml": "1.9.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "hexasync": {
+    "layer": "adapter",
+    "host": "node",
+    "webSafeModules": [
+      "src/protocolVersion.ts",
+      "src/packageVersion.ts"
+    ]
+  }
+}

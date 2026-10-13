@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "kind": "capacity-coverage-inventory",
+  "executionStatus": "not-run",
+  "outcomes": null,
+  "measurementPolicy": "References identify real behavior suites. The qualification runner must execute them and record outcomes; this inventory is not passing evidence. Applicability below is derived from admission arithmetic, not a fabricated measurement.",
+  "profileCeilings": [
+    {
+      "name": "maxYamlBytes", "maximum": 2097152, "applicability": "exact-and-next",
+      "exact": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfileYaml.atdd.spec.ts", "test": "accepts exact YAML, depth, and decoded-item limits and rejects each plus-one value" },
+      "next": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfileYaml.atdd.spec.ts", "test": "accepts exact YAML, depth, and decoded-item limits and rejects each plus-one value", "demand": 2097153 },
+      "additional": [{ "file": "packages/workflow-designer-profile/src/__tests__/designerProfileYaml.atdd.spec.ts", "test": "exports exactly 2 MiB successfully and rejects the one-byte overflow" }]
+    },
+    {
+      "name": "maxDepth", "maximum": 32, "applicability": "exact-and-next",
+      "exact": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "accepts exact string, depth, collection, and decoded-item limits and rejects the next value" },
+      "next": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "accepts exact string, depth, collection, and decoded-item limits and rejects the next value", "demand": 33 },
+      "preallocation": [{ "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "refuses excessive array items and depth before enumerating or reflecting child values" }],
+      "additional": [{ "file": "packages/workflow-designer-core/src/__tests__/designerProfileContract.atdd.spec.ts", "test": "admits exactly 32 nested workflows and refuses the next workflow before inspecting its steps" }]
+    },
+    {
+      "name": "maxItems", "maximum": 50000, "applicability": "exact-and-next",
+      "exact": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "accepts exact string, depth, collection, and decoded-item limits and rejects the next value" },
+      "next": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "accepts exact string, depth, collection, and decoded-item limits and rejects the next value", "demand": 50001 },
+      "preallocation": [{ "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "refuses excessive array items and depth before enumerating or reflecting child values" }, { "file": "packages/workflow-designer-core/src/__tests__/designerProfileContract.atdd.spec.ts", "test": "enforces workflow depth, item, and string admission before identity resolution" }, { "file": "packages/workflow-designer-core/src/__tests__/designerProfileContract.atdd.spec.ts", "test": "rejects nested-workflow and registration cohort overflow before element inspection" }],
+      "additional": [{ "file": "packages/workflow-designer-profile/src/__tests__/designerProfileYaml.atdd.spec.ts", "test": "accepts exact YAML, depth, and decoded-item limits and rejects each plus-one value" }, { "file": "packages/workflow-designer-core/src/__tests__/designerProfileContract.atdd.spec.ts", "test": "admits exactly 50,000 workflow routing items and refuses the next decoded item" }]
+    },
+    {
+      "name": "maxStringLength", "maximum": 16384, "applicability": "exact-and-next",
+      "exact": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "accepts exact string, depth, collection, and decoded-item limits and rejects the next value" },
+      "next": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "accepts exact string, depth, collection, and decoded-item limits and rejects the next value", "demand": 16385 },
+      "preallocation": [{ "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "rejects over-budget record keys before sorting or copying their values" }]
+    },
+    {
+      "name": "maxThemes", "maximum": 64, "applicability": "exact-and-next",
+      "exact": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "accepts exact string, depth, collection, and decoded-item limits and rejects the next value" },
+      "next": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "accepts exact string, depth, collection, and decoded-item limits and rejects the next value", "demand": 65 },
+      "preallocation": [{ "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "refuses theme and connectivity collection overflow before inspecting any entry descriptors" }]
+    },
+    {
+      "name": "maxShapes", "maximum": 256, "applicability": "exact-and-next",
+      "exact": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "accepts exactly 256 shapes and rejects the independent shape-catalog overflow" },
+      "next": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "accepts exactly 256 shapes and rejects the independent shape-catalog overflow", "demand": 257 },
+      "preallocation": [{ "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "preflights the direct public shape catalog before reading entry values" }]
+    },
+    {
+      "name": "maxNodeRules", "maximum": 2048, "applicability": "exact-and-next",
+      "exact": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "accepts exact string, depth, collection, and decoded-item limits and rejects the next value" },
+      "next": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "accepts exact string, depth, collection, and decoded-item limits and rejects the next value", "demand": 2049 },
+      "preallocation": [{ "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "rejects an over-limit rule collection before inspecting any entry" }]
+    },
+    {
+      "name": "maxConnectivityRules", "maximum": 2048, "applicability": "exact-and-next",
+      "exact": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "accepts the connectivity-rule ceiling and rejects the first overflow entry" },
+      "next": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "accepts the connectivity-rule ceiling and rejects the first overflow entry", "demand": 2049 },
+      "preallocation": [{ "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "refuses theme and connectivity collection overflow before inspecting any entry descriptors" }]
+    },
+    {
+      "name": "maxJsonataRules", "maximum": 256, "applicability": "exact-and-next",
+      "exact": { "file": "packages/workflow-designer-core/src/__tests__/dynamicStepClassification.atdd.spec.ts", "test": "[P0] admits every exact JSONata source boundary and rejects each maximum-plus-one declaration" },
+      "next": { "file": "packages/workflow-designer-core/src/__tests__/dynamicStepClassification.atdd.spec.ts", "test": "[P0] admits every exact JSONata source boundary and rejects each maximum-plus-one declaration", "demand": 257 }
+    },
+    {
+      "name": "maxExpressionBytes", "maximum": 16384, "applicability": "exact-and-next",
+      "exact": { "file": "packages/workflow-designer-core/src/__tests__/dynamicStepClassification.atdd.spec.ts", "test": "[P0] admits every exact JSONata source boundary and rejects each maximum-plus-one declaration" },
+      "next": { "file": "packages/workflow-designer-core/src/__tests__/dynamicStepClassification.atdd.spec.ts", "test": "[P0] admits every exact JSONata source boundary and rejects each maximum-plus-one declaration", "demand": 16385 }
+    },
+    {
+      "name": "maxTotalExpressionBytes", "maximum": 262144, "applicability": "exact-and-next",
+      "exact": { "file": "packages/workflow-designer-core/src/__tests__/dynamicStepClassification.atdd.spec.ts", "test": "[P0] admits every exact JSONata source boundary and rejects each maximum-plus-one declaration" },
+      "next": { "file": "packages/workflow-designer-core/src/__tests__/dynamicStepClassification.atdd.spec.ts", "test": "[P0] admits every exact JSONata source boundary and rejects each maximum-plus-one declaration", "demand": 262145 }
+    },
+    {
+      "name": "maxRuleInputSnapshotBytes", "maximum": 262144, "applicability": "exact-and-next",
+      "exact": { "file": "packages/workflow-designer-core/src/__tests__/simpleStepClassification.atdd.spec.ts", "test": "publishes one frozen complete snapshot with explicit states and exact shared limits" },
+      "next": { "file": "packages/workflow-designer-core/src/__tests__/simpleStepClassification.atdd.spec.ts", "test": "publishes one frozen complete snapshot with explicit states and exact shared limits", "demand": 262145 },
+      "reason": "Overflow is a bounded snapshot extension state, not an exception or partial semantic match."
+    },
+    {
+      "name": "maxRuleInputSnapshotDepth", "maximum": 16, "applicability": "exact-and-next",
+      "exact": { "file": "packages/workflow-designer-core/src/__tests__/simpleStepClassification.atdd.spec.ts", "test": "publishes one frozen complete snapshot with explicit states and exact shared limits" },
+      "next": { "file": "packages/workflow-designer-core/src/__tests__/simpleStepClassification.atdd.spec.ts", "test": "publishes one frozen complete snapshot with explicit states and exact shared limits", "demand": 17 }
+    },
+    {
+      "name": "maxRuleInputSnapshotItems", "maximum": 4096, "applicability": "exact-and-next",
+      "exact": { "file": "packages/workflow-designer-core/src/__tests__/simpleStepClassification.atdd.spec.ts", "test": "publishes one frozen complete snapshot with explicit states and exact shared limits" },
+      "next": { "file": "packages/workflow-designer-core/src/__tests__/simpleStepClassification.atdd.spec.ts", "test": "publishes one frozen complete snapshot with explicit states and exact shared limits", "demand": 4097 },
+      "preallocation": [{ "file": "packages/workflow-designer-core/src/__tests__/simpleStepClassification.atdd.spec.ts", "test": "stops streaming enumerable extension keys at the shared item ceiling" }]
+    },
+    {
+      "name": "maxClassificationOperations", "maximum": 65536, "applicability": "actual-reservation-boundary",
+      "reservationEvidence": { "collector": "qa/designer-profile-pipeline/classificationCapacities.ts", "metadata": "runtime.classificationCapacities.operations", "exact": 65536, "next": 65537 },
+      "next": { "file": "packages/workflow-designer-core/src/__tests__/simpleStepClassification.atdd.spec.ts", "test": "refuses aggregate classification work atomically before publishing a partial scene" },
+      "reason": "Semantic aggregate refusal is covered; exact/next charged reservation evidence is collected through the QA-private budget observer, not an incidental fixed step-count pin."
+    },
+    {
+      "name": "maxClassificationAllocations", "maximum": 65536, "applicability": "actual-reservation-boundary",
+      "reservationEvidence": { "collector": "qa/designer-profile-pipeline/classificationCapacities.ts", "metadata": "runtime.classificationCapacities.allocations", "exact": 65536, "next": 65537 },
+      "next": { "file": "packages/workflow-designer-core/src/__tests__/simpleStepClassification.atdd.spec.ts", "test": "refuses aggregate snapshot allocations without publishing a partial classified scene" },
+      "reason": "Actual snapshot reservations reach 65536 and refuse the next allocation; gate retains source-bound reservation evidence rather than pinning a fixture's incidental per-step costs."
+    },
+    {
+      "name": "maxConnectivityOperations", "maximum": 65536, "applicability": "exact-and-next-reachable-dimension",
+      "exact": { "file": "packages/workflow-designer-core/src/__tests__/endpointAwareConnectionStyling.atdd.spec.ts", "test": "accepts exactly 65,536 connectivity operations with no matching trace allocations", "demand": 65536, "routes": 32, "enabledRules": 2048 },
+      "next": { "file": "packages/workflow-designer-core/src/__tests__/endpointAwareConnectionStyling.atdd.spec.ts", "test": "preflights the aggregate route-by-rule budget before matching or trace allocation", "demand": 67584, "routes": 33, "enabledRules": 2048 },
+      "reason": "65537 is prime, so no rule dimension from 2 through 2048 produces that route-by-rule demand; one rule would require 65537 routes, also beyond decoded-item admission. With the fixed 2048-rule ceiling fixture, the next route dimension is 33 and demand is 67584. Nonmatching 'other' selectors isolate operation acceptance from trace allocation."
+    },
+    {
+      "name": "maxConnectivityTraceAllocations", "maximum": 32768, "applicability": "exact-and-next-reachable-dimension",
+      "exact": { "file": "packages/workflow-designer-core/src/__tests__/endpointAwareConnectionStyling.atdd.spec.ts", "test": "accepts exactly 32,768 matching connectivity trace allocations with complete ordered provenance", "demand": 32768, "routes": 16, "matchingRules": 2048 },
+      "next": { "file": "packages/workflow-designer-core/src/__tests__/endpointAwareConnectionStyling.atdd.spec.ts", "test": "preflights the aggregate route-by-rule budget before matching or trace allocation", "demand": 34816, "routes": 17, "matchingRules": 2048 },
+      "reason": "This full-match fixture charges 2048 retained match records per route; the next route dimension is 17. No claim that 32769 is globally unreachable."
+    },
+    {
+      "name": "maxDiagnosticDetailReferences", "maximum": 16384, "applicability": "exact-and-next-reachable-input",
+      "exact": { "file": "packages/workflow-designer-core/src/__tests__/simpleStepClassification.atdd.spec.ts", "test": "accepts the exact aggregate diagnostic detail budget and rejects plus one", "demand": 16384 },
+      "next": { "file": "packages/workflow-designer-core/src/__tests__/simpleStepClassification.atdd.spec.ts", "test": "accepts the exact aggregate diagnostic detail budget and rejects plus one", "demand": 18432 },
+      "reason": "Eight steps times 2048 references is exact; a ninth full-match step requires 18432."
+    },
+    {
+      "name": "maxSampleWorkflows", "maximum": 50000, "applicability": "dominated-by-maxItems",
+      "exact": null,
+      "next": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "admits the reachable sample-workflow item boundary and refuses dominated sample ceilings before indexed reads", "demand": 50001 },
+      "reachableExact": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "admits the reachable sample-workflow item boundary and refuses dominated sample ceilings before indexed reads", "samples": 49993, "decodedItems": 50000 },
+      "reachableNext": { "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "admits the reachable sample-workflow item boundary and refuses dominated sample ceilings before indexed reads", "samples": 49994, "decodedItems": 50001 },
+      "preallocation": [{ "file": "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts", "test": "admits the reachable sample-workflow item boundary and refuses dominated sample ceilings before indexed reads" }],
+      "reason": "Even a minimum profile consumes six captured catalog/container items plus the sample array itself. Empty sample records cost at least one item each. Thus 49993 samples is the minimal-profile reachable maximum, and 50000/50001 samples are refused by maxItems before own-key enumeration or numeric descriptors. The declared sample cap remains unchanged; no fabricated passing 50000-sample profile."
+    },
+    {
+      "name": "maxDiagnostics", "maximum": 4096, "applicability": "saturation-not-exception",
+      "exact": { "file": "packages/workflow-designer-core/src/__tests__/designerProfileContract.atdd.spec.ts", "test": "admits the complete 50,000-registration cohort and saturates diagnostics at exact and next demand", "demand": 4096 },
+      "next": { "file": "packages/workflow-designer-core/src/__tests__/designerProfileContract.atdd.spec.ts", "test": "admits the complete 50,000-registration cohort and saturates diagnostics at exact and next demand", "demand": 4097, "retained": 4096 },
+      "additional": [{ "file": "packages/workflow-designer-profile/src/__tests__/designerProfileYaml.atdd.spec.ts", "test": "caps aggregate parser and tree diagnostics at exactly 4,096" }, { "file": "packages/workflow-designer-core/src/__tests__/designerProfileContract.atdd.spec.ts", "test": "orders the complete compatibility cohort before truncation and preserves unique bounded IDs" }, { "file": "packages/workflow-designer-core/src/__tests__/designerProfileContract.atdd.spec.ts", "test": "caps the assembled semantic diagnostics at the shared public limit" }],
+      "reason": "Demand beyond 4096 saturates the deterministic retained prefix; it does not raise a capacity exception."
+    }
+  ],
+  "parentCeilings": [
+    {
+      "owner": "compiler-registration-admission", "source": "packages/workflow-designer-core/src/profileCompiler.ts",
+      "ceilings": { "registrations": 50000 },
+      "exact": { "file": "packages/workflow-designer-core/src/__tests__/designerProfileContract.atdd.spec.ts", "test": "admits the complete 50,000-registration cohort and saturates diagnostics at exact and next demand" },
+      "next": { "file": "packages/workflow-designer-core/src/__tests__/designerProfileContract.atdd.spec.ts", "test": "rejects nested-workflow and registration cohort overflow before element inspection", "demand": 50001 },
+      "applicability": "exact-and-next-pre-index"
+    },
+    {
+      "owner": "initial-layout", "source": "packages/workflow-designer-model/src/initialLayout.ts",
+      "ceilings": { "collectionLength": 20000, "ownProperties": 128, "aggregateValues": 200000, "textLength": 4096, "valueDepth": 64, "workflowPathDepth": 128, "containmentDepth": 512, "cycleDiagnosticMembers": 8 },
+      "cases": [{ "file": "packages/workflow-designer-model/src/__tests__/initialLayout.atdd.spec.ts", "test": "fails atomically and deterministically at every hard snapshot and containment limit" }, { "file": "packages/workflow-designer-model/src/__tests__/initialLayout.atdd.spec.ts", "test": "bounds cyclic-component diagnostic members with a deterministic omitted count" }, { "file": "packages/workflow-designer-model/src/__tests__/initialLayout.atdd.spec.ts", "test": "uses a deterministic finite non-overlapping fallback when the operation budget is exhausted (AC3, AC6)" }, { "file": "packages/workflow-designer-model/src/__tests__/restoredDesignLayout.atdd.spec.ts", "test": "enforces exact fixed workflow-path and presentation-entry ceilings before indexed allocation (AC6)" }, { "file": "packages/workflow-designer-model/src/__tests__/restoredDesignLayout.atdd.spec.ts", "test": "discards restored geometry atomically when the operation budget is exhausted (AC6)" }],
+      "applicability": "inherited-unchanged; exact/next path and restored entries; semantic budget fallback; structural refusal and diagnostic saturation"
+    },
+    {
+      "owner": "edge-routing", "source": "packages/workflow-designer-model/src/edgeRouting.ts",
+      "ceilings": { "collectionLength": 20000, "ownProperties": 128, "aggregateValues": 200000, "textLength": 4096, "valueDepth": 64, "workflowPathDepth": 128, "searchCoordinates": 2048, "searchGridPoints": 16384, "searchGraphEdges": 262144, "searchStates": 262144, "retainedPathPoints": 1048576, "fallbackObstacles": 64, "fallbackRoutes": 256, "fallbackRouteObstacleProduct": 4096, "fallbackCandidates": 4096, "fallbackSegmentChecks": 16384, "diagnostics": 256, "freezeObjects": 200000 },
+      "cases": [{ "file": "packages/workflow-designer-model/src/__tests__/edgeRouting.atdd.spec.ts", "test": "uses a diagnosed collision-free exterior corridor when the frame has no preferred corridor" }, { "file": "packages/workflow-designer-model/src/__tests__/edgeRouting.atdd.spec.ts", "test": "rejects structural depth and collection limits before routing work" }, { "file": "packages/workflow-designer-model/src/__tests__/edgeRouting.atdd.spec.ts", "test": "enforces property-name, text, and aggregate snapshot ceilings" }, { "file": "packages/workflow-designer-model/src/__tests__/edgeRouting.atdd.spec.ts", "test": "accounts fallback ceilings per workflow scope and rejects oversized fallback scopes" }, { "file": "packages/workflow-designer-model/src/__tests__/edgeRouting.atdd.spec.ts", "test": "caps parse diagnostics before caller-sized semantic validation continues" }],
+      "applicability": "inherited-unchanged; collision-free exterior paths and structural/fallback refusal cases; not a claim that each internal search bound has an isolated exact fixture"
+    },
+    {
+      "owner": "edge-readability", "source": "packages/workflow-designer-model/src/edgeReadability.ts",
+      "ceilings": { "routes": 20000, "labels": 20000, "points": 200000, "pathDepth": 128, "arrayLength": 200000, "textLength": 4096, "aggregateTextUnits": 1000000, "crossings": 10000, "labelInstructions": 5000, "diagnostics": 256, "outputObjects": 400000, "outputRecordProperties": 32 },
+      "cases": [{ "file": "packages/workflow-designer-model/src/__tests__/edgeReadability.atdd.spec.ts", "test": "accepts the exact route-count and workflow-path-depth boundaries" }, { "file": "packages/workflow-designer-model/src/__tests__/edgeReadability.atdd.spec.ts", "test": "checks fixed collection ceilings from length before bounded index inspection or allocation (C-014)" }, { "file": "packages/workflow-designer-model/src/__tests__/edgeReadability.atdd.spec.ts", "test": "accepts the aggregate point boundary and rejects one point beyond it at the original route index" }, { "file": "packages/workflow-designer-model/src/__tests__/edgeReadability.atdd.spec.ts", "test": "caps public diagnostic construction at the exact fixed boundary" }, { "file": "packages/workflow-designer-model/src/__tests__/edgeReadability.atdd.spec.ts", "test": "rejects malformed and ambiguous inputs atomically and exposes bounded exhaustion (AC3)" }, { "file": "packages/workflow-designer-model/src/__tests__/edgeReadability.atdd.spec.ts", "test": "falls back before publishing caller-sized output and freezes the bounded fallback (repair 5)" }, { "file": "packages/workflow-designer-model/src/__tests__/edgeReadability.atdd.spec.ts", "test": "enforces exact and overflow crossing-instruction ceilings incrementally" }, { "file": "packages/workflow-designer-model/src/__tests__/edgeReadability.atdd.spec.ts", "test": "enforces exact and overflow label-instruction ceilings incrementally" }, { "file": "packages/workflow-designer-model/src/__tests__/edgeReadability.atdd.spec.ts", "test": "reserves bounded-array inspection before reading numeric descriptors" }],
+      "applicability": "inherited-unchanged; route/path/point exact boundaries, numeric-descriptor reservation, diagnostic saturation, metered fallback; no copied outcomes"
+    },
+    {
+      "owner": "workflow-navigation", "source": "packages/workflow-designer-model/src/workflowNavigation.ts",
+      "ceilings": { "nodes": 2000, "routes": 4000, "diagnostics": 10000, "workflowDepth": 12, "routePoints": 4096, "aggregatePoints": 100000, "textLength": 65536, "aggregateText": 4000000 },
+      "cases": [{ "file": "packages/workflow-designer-model/src/__tests__/workflowNavigation.atdd.spec.ts", "test": "enforces exact node, route, diagnostic, depth, and output ceilings and rejects one-over before indexed allocation (AC5, AC6)" }, { "file": "packages/workflow-designer-model/src/__tests__/workflowNavigation.atdd.spec.ts", "test": "accepts the independently pinned N budget and rejects N-1 without partial navigation output (AC6)" }, { "file": "packages/workflow-designer-model/src/__tests__/workflowNavigation.atdd.spec.ts", "test": "completes T1, T2, and T3 with pinned deterministic budgets and complete semantics without wall-clock assertions (AC6)" }],
+      "applicability": "inherited-unchanged; explicit exact/one-over and pre-index behavioral suite"
+    },
+    {
+      "owner": "presentation-editing", "source": "packages/workflow-designer-model/src/presentationEditing.ts",
+      "ceilings": { "workflowPathDepth": 128, "waypoints": 4096, "styleKeys": 128, "styleValues": 4096, "styleDepth": 16, "styleArrayLength": 4096, "editableEntries": 20000 },
+      "cases": [{ "file": "packages/workflow-designer-model/src/__tests__/presentationEditing.atdd.spec.ts", "test": "enforces exact fixed path, waypoint, style, and aggregate-entry ceilings before indexed allocation (AC6)" }],
+      "applicability": "inherited-unchanged; exact/next-pre-index behavior"
+    },
+    {
+      "owner": "workflow-design", "source": "packages/workflow-designer-model/src/workflowDesign.ts",
+      "ceilings": { "pathSegments": 128, "stringLength": 4096, "collectionEntries": 20000, "jsonDepth": 64, "operations": 200000 },
+      "cases": [{ "file": "packages/workflow-designer-model/src/__tests__/workflowDesign.atdd.spec.ts", "test": "admits only bounded non-blank valid-Unicode node content keys" }, { "file": "packages/workflow-designer-model/src/__tests__/workflowDesign.atdd.spec.ts", "test": "requires the exact schema version and a non-empty bounded stable workflow path (AC1, AC3)" }],
+      "applicability": "inherited-unchanged; exact/next content-key boundary and existing typed admission refusals; not a claim that every internal limit has an isolated exact fixture"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "publicChanges": [
+    {
+      "changeId": "story-3.1-canonical-guidelines-contract",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "onboarding",
+        "playground",
+        "import-export",
+        "host-integration",
+        "customization",
+        "node-rules",
+        "connectivity",
+        "storage",
+        "inline-content"
+      ]
+    },
+    {
+      "changeId": "story-3.1-projected-diagnostic-catalog",
+      "kind": "diagnostic",
+      "affectedTopicIds": [
+        "connectivity"
+      ]
+    },
+    {
+      "changeId": "story-3.2-local-mcp-baseline",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "onboarding",
+        "host-integration"
+      ]
+    },
+    {
+      "changeId": "story-3.2-topic-not-found-diagnostic",
+      "kind": "diagnostic",
+      "affectedTopicIds": [
+        "onboarding"
+      ]
+    },
+    {
+      "changeId": "story-3.3-canonical-explanations-and-examples",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "onboarding",
+        "playground",
+        "import-export",
+        "host-integration",
+        "customization",
+        "node-rules",
+        "connectivity",
+        "storage",
+        "inline-content"
+      ]
+    },
+    {
+      "changeId": "story-3.3-lookup-and-example-diagnostics",
+      "kind": "diagnostic",
+      "affectedTopicIds": [
+        "onboarding"
+      ]
+    },
+    {
+      "changeId": "story-3.4-profile-operations-and-compiler-traces",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "import-export",
+        "node-rules",
+        "connectivity"
+      ]
+    },
+    {
+      "changeId": "story-3.4-trace-target-diagnostics",
+      "kind": "diagnostic",
+      "affectedTopicIds": [
+        "node-rules",
+        "connectivity"
+      ]
+    },
+    {
+      "changeId": "story-3.5-mcp-client-registration-and-doctor",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "onboarding",
+        "host-integration"
+      ]
+    },
+    {
+      "changeId": "story-3.5-mcp-client-registration-and-doctor-diagnostics",
+      "kind": "diagnostic",
+      "affectedTopicIds": [
+        "onboarding",
+        "host-integration"
+      ]
+    },
+    {
+      "changeId": "story-4.1-dedicated-workflow-designer-extension-installation",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "onboarding",
+        "host-integration"
+      ]
+    },
+    {
+      "changeId": "story-4.1-release-cohort-incompatibility-diagnostic",
+      "kind": "diagnostic",
+      "affectedTopicIds": [
+        "host-integration"
+      ]
+    },
+    {
+      "changeId": "story-4.6-knowledge-base-example-catalog-and-prompt-recipes",
+      "kind": "schema",
+      "affectedTopicIds": [
+        "customization",
+        "node-rules",
+        "connectivity"
+      ]
+    },
+    {
+      "changeId": "story-4.6-example-catalog-diagnostic-links",
+      "kind": "diagnostic",
+      "affectedTopicIds": [
+        "onboarding",
+        "customization",
+        "node-rules",
+        "connectivity",
+        "inline-content"
+      ]
+    },
+    {
+      "changeId": "docs-gap-2-theme-style-regions-reach-renderers",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "customization"
+      ]
+    },
+    {
+      "changeId": "docs-gap-3-type-resolution-chain",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "node-rules",
+        "connectivity"
+      ]
+    },
+    {
+      "changeId": "docs-gap-7-stale-claim-corrections",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "inline-content",
+        "customization",
+        "host-integration"
+      ]
+    },
+    {
+      "changeId": "docs-gap-5-vocabulary-reference",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "customization",
+        "node-rules",
+        "inline-content"
+      ]
+    },
+    {
+      "changeId": "docs-gap-6-diagnostic-reference",
+      "kind": "diagnostic",
+      "affectedTopicIds": [
+        "storage",
+        "host-integration",
+        "onboarding"
+      ]
+    },
+    {
+      "changeId": "story-9.1-optional-hexasync-source-adapter-seam",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "onboarding",
+        "host-integration"
+      ]
+    },
+    {
+      "changeId": "story-5.1-host-registration-contract",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "host-integration"
+      ]
+    },
+    {
+      "changeId": "story-5.1-host-registration-diagnostics",
+      "kind": "diagnostic",
+      "affectedTopicIds": [
+        "host-integration"
+      ]
+    },
+    {
+      "changeId": "story-6.11-complete-node-region-styling-reference",
+      "kind": "token",
+      "affectedTopicIds": [
+        "customization",
+        "inline-content",
+        "connectivity"
+      ]
+    },
+    {
+      "changeId": "story-6.12-choose-and-size-node-shapes",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "customization"
+      ]
+    },
+    {
+      "changeId": "story-6.13-follow-one-step-to-resolved-appearance",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "node-rules",
+        "connectivity"
+      ]
+    },
+    {
+      "changeId": "story-6.14-control-arrow-appearance-and-initial-canvas-layout",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "connectivity",
+        "customization"
+      ]
+    },
+    {
+      "changeId": "story-6.15-override-node-content-without-breaking-shell-or-trust-boundary",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "inline-content"
+      ]
+    },
+    {
+      "changeId": "story-6.16-mount-the-designer-in-a-vue-application",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "host-integration",
+        "inline-content"
+      ]
+    },
+    {
+      "changeId": "story-6.17-mount-the-designer-in-a-react-application",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "host-integration",
+        "inline-content"
+      ]
+    },
+    {
+      "changeId": "story-6.18-mount-the-designer-with-plain-dom-and-translate-between-frameworks",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "host-integration",
+        "inline-content"
+      ]
+    },
+    {
+      "changeId": "story-6.19-start-open-and-stop-the-playground-and-know-what-it-is-not",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "playground",
+        "host-integration"
+      ]
+    },
+    {
+      "changeId": "story-6.20-lay-out-a-profile-folder-on-disk",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "storage",
+        "import-export"
+      ]
+    },
+    {
+      "changeId": "story-6.21-drive-the-designer-from-the-vs-code-command-palette",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "host-integration"
+      ]
+    },
+    {
+      "changeId": "story-6.22-get-yaml-completion-for-a-profile-and-know-why-some-files-get-none",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "host-integration",
+        "customization"
+      ]
+    },
+    {
+      "changeId": "story-6.23-look-up-any-diagnostic-code-by-topic-in-a-generated-reference",
+      "kind": "diagnostic",
+      "affectedTopicIds": [
+        "onboarding",
+        "playground",
+        "import-export",
+        "host-integration",
+        "customization",
+        "node-rules",
+        "connectivity",
+        "storage",
+        "inline-content"
+      ]
+    },
+    {
+      "changeId": "story-6.24-resolve-a-failure-from-its-code-its-topic-or-its-symptom",
+      "kind": "diagnostic",
+      "affectedTopicIds": [
+        "onboarding",
+        "playground",
+        "import-export",
+        "host-integration",
+        "customization",
+        "node-rules",
+        "connectivity",
+        "storage",
+        "inline-content"
+      ]
+    },
+    {
+      "changeId": "story-6.25-find-every-consumer-document-from-one-index",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "onboarding",
+        "playground",
+        "import-export",
+        "host-integration",
+        "customization",
+        "node-rules",
+        "connectivity",
+        "storage",
+        "inline-content"
+      ]
+    },
+    {
+      "changeId": "story-6.26-read-the-documentation-offline-from-the-owning-artifact",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "onboarding",
+        "playground",
+        "import-export",
+        "host-integration",
+        "customization",
+        "node-rules",
+        "connectivity",
+        "storage",
+        "inline-content"
+      ]
+    },
+    {
+      "changeId": "story-6.29-provide-a-non-coding-reading-path",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "onboarding",
+        "playground",
+        "host-integration",
+        "customization",
+        "storage",
+        "import-export"
+      ]
+    },
+    {
+      "changeId": "story-6.30-install-and-configure-the-mcp-knowledge-base-from-one-document",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "onboarding",
+        "host-integration"
+      ]
+    },
+    {
+      "changeId": "story-7.2-serialize-the-authored-knowledge-bundle-deterministically",
+      "kind": "capability",
+      "affectedTopicIds": [
+        "playground"
+      ]
+    }
+  ]
+}

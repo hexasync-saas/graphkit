@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bwd://schema/sample-workflow",
+  "title": "Beehexa Workflow Designer Sample Workflow",
+  "description": "The declared item shape of DesignerProfile/v1 `sampleWorkflows`, projected to a document root. Generated from DESIGNER_PROFILE_JSON_SCHEMA; do not edit.",
+  "type": "object",
+  "maxProperties": 50000,
+  "additionalProperties": {
+    "$ref": "#/$defs/jsonValue"
+  },
+  "$defs": {
+    "jsonValue": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "maxLength": 16384
+        },
+        {
+          "type": "array",
+          "maxItems": 50000,
+          "items": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        },
+        {
+          "$ref": "#/$defs/jsonObject"
+        }
+      ]
+    },
+    "jsonObject": {
+      "type": "object",
+      "maxProperties": 50000,
+      "additionalProperties": {
+        "$ref": "#/$defs/jsonValue"
+      }
+    }
+  }
+}

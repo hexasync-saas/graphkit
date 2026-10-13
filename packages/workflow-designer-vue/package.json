@@ -1,0 +1,57 @@
+{
+  "name": "@beehexa/workflow-designer-vue",
+  "version": "2608.20.17",
+  "description": "Vue Flow renderer adapter for HexaSync workflow designer contracts.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./packageVersion": {
+      "types": "./dist/packageVersion.d.ts",
+      "default": "./dist/packageVersion.js"
+    }
+  },
+  "workflowDesignerApiStability": {
+    ".": "stable",
+    "./packageVersion": "stable"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "README.md",
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES",
+    "SOURCE-AVAILABILITY",
+    "third-party-sources/**"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "prepack": "node ../../scripts/build-designer-package.mjs",
+    "postpack": "node ../../scripts/restore-designer-package-manifest.mjs",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@beehexa/workflow-designer-core": "workspace:*",
+    "@beehexa/workflow-designer-model": "workspace:*"
+  },
+  "peerDependencies": {
+    "@vue-flow/core": "^1.47.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vue-flow/core": "^1.47.0",
+    "typescript": "7.0.2",
+    "vue": "^3.5.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "hexasync": {
+    "layer": "adapter"
+  }
+}

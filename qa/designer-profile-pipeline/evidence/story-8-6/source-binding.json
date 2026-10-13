@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "baselineRevision": "c800bba46283639be87d7c747c2829ecba4fb8c9",
+  "sourceInputs": {
+    "qa/designer-profile-pipeline/consumerQualification.mjs": "3df7029d4ea92fc63cce8e04456dfdf81e77cfc6c0f7b416e932f0941005c43b",
+    "qa/designer-profile-pipeline/consumerQualification.d.mts": "fd2c69ed4adaf875adee2a8bbe1b54cc4b573adf758e5be568ce52b35d7a5d2c",
+    "test/mcpLaunchOrigin.atdd.spec.ts": "557d2cd9d3faaee1c80f2855fd2b1a872c631c82acea184932f257505210ff27",
+    "packages/workflow-designer-mcp/src/clientRegistration.ts": "ccb55f4e18dcad8e33c965250723c503ff0e4423196653371454e628644a5d36",
+    "packages/workflow-designer-mcp/src/stdio.ts": "58aeac22659c6ad6fd1885f91a9a751e9fed177a076286e0e734c58c7ea0c25d",
+    "packages/workflow-designer-mcp/src/server.ts": "99be4bc5e4ded135f25b8646e298522e4c742f856cc99baf29f41cea7c658639",
+    "packages/workflow-designer-mcp/package.json": "833d8bd05aba43fa6829811d23ce252cbd45a3e7f590269863dfa4d54ee934c3",
+    "packages/workflow-designer-mcp/README.md": "693f104139cceae379866dcb7d59d13a4d8475526fb83a957cedadfe85fedeb2",
+    "scripts/build-designer-package.mjs": "149faf025b747ddb540927120eacc21c6e3f56120209e134c5c88a8b14e60a85",
+    "CHANGELOG.md": "a3ee77cd71ca7df0737d79d00e51126eefd9b11de715b271a396ab0b72105cf2"
+  },
+  "archiveInputs": [
+    {
+      "name": "@beehexa/workflow-designer-mcp",
+      "path": "qa/designer-profile-pipeline/evidence/story-8-6/workflow-designer-mcp.tgz",
+      "sha256": "76fd3cfd2a2dbe9f6b1fb8edb177be2109a3f1c441a93183326eb3f7de98824e"
+    },
+    {
+      "name": "@beehexa/workflow-designer-core",
+      "path": "qa/designer-profile-pipeline/evidence/story-8-6/workflow-designer-core.tgz",
+      "sha256": "63aa04ee1d3cb30c6b6d503e53bd15aaf059b1f452d87d94b4b4b6faedc8f759"
+    },
+    {
+      "name": "@beehexa/workflow-designer-model",
+      "path": "qa/designer-profile-pipeline/evidence/story-8-6/workflow-designer-model.tgz",
+      "sha256": "a0cf557021dd1ca46aeb29eeff4b67e01e379bad34da0b5f6fb2ab0c2707a930"
+    },
+    {
+      "name": "@beehexa/workflow-designer-profile",
+      "path": "qa/designer-profile-pipeline/evidence/story-8-6/workflow-designer-profile.tgz",
+      "sha256": "d2175c0bb0e494ea3f6cd47ad57c437689a7fcadaa3fcca9bc0328b419192ef5"
+    },
+    {
+      "name": "@beehexa/workflow-designer-docs",
+      "path": "qa/designer-profile-pipeline/evidence/story-8-6/workflow-designer-docs.tgz",
+      "sha256": "ba340012e50d1f5b1b2a1c219f4604e550248eefa91f709e4289e447a82dc2e4"
+    }
+  ],
+  "npm": {
+    "version": "10.9.8",
+    "sourceFiles": [
+      {
+        "file": "/config/.nvm/versions/node/v22.23.1/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js",
+        "sha256": "cfb349118f1065101f399ee18cfe66d298ac88646a41aa1e19dc4f6ed202c8dc",
+        "lines": "128-160: localFileExists returns early before package-manifest command swap"
+      },
+      {
+        "file": "/config/.nvm/versions/node/v22.23.1/lib/node_modules/npm/node_modules/libnpmexec/lib/file-exists.js",
+        "sha256": "17a996193ff819d4f46efa4802e111120eb1058bbf8d73a8de12c36073ac3008",
+        "lines": "14-24: resolve(binDir, absoluteName) resolves absolute tarball path; stat checks isFile, not executable"
+      }
+    ]
+  },
+  "verification": [
+    {
+      "command": "yarn vitest run packages/workflow-designer-mcp/src/__tests__/clientRegistrationDoctor.atdd.spec.ts",
+      "passed": 18
+    },
+    {
+      "command": "yarn vitest run test/mcpLaunchOrigin.atdd.spec.ts",
+      "passed": 5
+    },
+    {
+      "command": "yarn vitest run packages/workflow-designer-mcp/src/__tests__/launchModes.spec.ts",
+      "passed": 30
+    },
+    {
+      "command": "yarn workspace @beehexa/workflow-designer-mcp typecheck",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check qa/designer-profile-pipeline/consumerQualification.mjs",
+      "exitCode": 0
+    }
+  ],
+  "limits": [
+    "No project-wide tests, build, lint or formatting",
+    "No registry publication, deploy, PR, merge, or measured-support projection changes",
+    "Claude actual tool call blocked by authentication_failed",
+    "Literal absolute-tarball npx AC remains failed under npm10.9.8",
+    "Native CLI raw JSON/TOML formatting differs from shipped rendering; deterministic shipped CLI renders byte-match the shipped registration factory"
+  ],
+  "storyStatus": "in-progress"
+}

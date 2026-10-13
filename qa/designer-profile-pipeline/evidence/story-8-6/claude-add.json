@@ -1,0 +1,16 @@
+{
+  "bin": "/config/.local/bin/claude",
+  "args": [
+    "mcp",
+    "add",
+    "--scope",
+    "user",
+    "beehexa-workflow-designer",
+    "--",
+    "workflow-designer-mcp"
+  ],
+  "code": 0,
+  "signal": null,
+  "stdout": "Added stdio MCP server beehexa-workflow-designer with command: workflow-designer-mcp  to user config\nFile modified: /tmp/designer-mcp-launch-hIWfso/claude/.claude.json\n",
+  "stderr": ""
+}

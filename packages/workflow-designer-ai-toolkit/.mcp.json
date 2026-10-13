@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "beehexa-workflow-designer": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--package=@beehexa/workflow-designer-mcp@latest",
+        "workflow-designer-mcp"
+      ]
+    }
+  }
+}

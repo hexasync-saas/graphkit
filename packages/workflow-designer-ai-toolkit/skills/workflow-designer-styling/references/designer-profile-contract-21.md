@@ -1,0 +1,7 @@
+<!-- Canonical source: bwd://docs/designer-profile-contract; section 21 -->
+## Plain browser bundler host requirements
+
+Vite and webpack consumers import `@beehexa/workflow-designer-playground/profileFolderSession` and reuse `createBrowserProfileFolderAdapter` plus `createBrowserProfileFolderAtomicSaveSession`. They require a secure context, native File System Access directory handles, `showDirectoryPicker`, Web Crypto SHA-256 and explicit read/readwrite permission. Open and permission-requesting save operations belong in user gestures. Saving requires directory `getFileHandle`, `getDirectoryHandle` and `removeEntry`, and writable file streams. No VS Code API, Node filesystem bridge or parallel folder format is needed. Always retain the complete member set when preparing a save; omitted members authorize deletion.
+
+Absent facilities fail closed: `DESIGNER_PROFILE_FOLDER_INSECURE_CONTEXT`, `DESIGNER_PROFILE_FOLDER_UNSUPPORTED`, `DESIGNER_PROFILE_FOLDER_HASH_FAILED`, or `DESIGNER_PROFILE_FOLDER_WRITE_UNSUPPORTED` name the missing capability; denied permission has its own read/write diagnostic. Refusals preserve last-valid state. Clean local tarball installations in both bundlers were exercised with a native disk folder, handwritten sample, opaque binary member, explicit browser consent, durable saved edit and revision, and byte-identical reread. This establishes the embedding contract, not standalone-app Import/Export or Storage UI.
+

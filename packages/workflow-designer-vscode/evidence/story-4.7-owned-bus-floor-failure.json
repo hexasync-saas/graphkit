@@ -1,0 +1,104 @@
+{
+  "storyId": "4.7",
+  "generatedAt": "2026-10-05T23:38:35.734385+00:00",
+  "status": "failed",
+  "qualifiedHostRowWritten": false,
+  "candidate": {
+    "artefactSha256": "sha256:85b9a6d50d885c44b4a16623fb1a2296ae26d20f2be33042891126a807d65dcb",
+    "dependencyLockSha256": "sha256:710decd4332c7101e452a41e60b345b00337fa94789dc1ba6c148fef2b8456eb",
+    "releaseCohort": {
+      "components": {
+        "profile": "2608.7.4",
+        "compiler": "2608.7.4",
+        "core": "2608.7.4",
+        "rendererVue": "2608.20.17",
+        "rendererReact": "2608.20.17",
+        "rendererVanilla": "2608.20.17",
+        "docs": "2608.20.17",
+        "mcp": "2608.20.17",
+        "intellisense": "2608.20.17",
+        "playground": "2608.20.17",
+        "extension": "2608.20.17",
+        "parityCorpus": "sha256:68c8727bbf1f6a16ca0aa0bdf57a7983db8f9007753ed78a8e2c09dceddfa30f"
+      },
+      "protocols": {
+        "profileSchema": "1",
+        "compiler": "1",
+        "diagnostics": "1",
+        "mcp": "2025-06-18"
+      },
+      "bomHash": "sha256:bb78ff3b1e8e8bfa1186630583ab7088fa02814f120f9188cc674dfba0212d3f"
+    }
+  },
+  "experiment": "Repair observed missing system and session D-Bus transports using caller-owned private daemons, without changing product, floor, sample count or failure handling.",
+  "transportProof": {
+    "systemListNames": "passed",
+    "sessionListNames": "passed",
+    "auth": "EXTERNAL",
+    "allowedUid": 911,
+    "globalSystemBusChanged": false,
+    "systemServiceActivationConfigured": false,
+    "ownedDaemonsStopped": true,
+    "ownedSocketsAndConfigurationsRemoved": true
+  },
+  "invalidInvocation": {
+    "command": "yarn workspace @beehexa/workflow-designer-vscode smoke:vscode:desktop:floor",
+    "exitCode": 1,
+    "classification": "Missing X server/$DISPLAY: invalid teardown qualification, not evidence for original native teardown fault.",
+    "output": "[desktop-1.90.0] cold activation sample 1/9 \u2014 a fresh host process.\nInstalled /config/.vscode-server/extensions/redhat.vscode-yaml-1.24.0 into /tmp/bwd-vscode-1.90.0-YSjQER/host-extensions\nExit code:   SIGSEGV\n\n- Resolving version...\n\u2714 Validated version: 1.90.0\n\u2714 Found existing install in /config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vscode/.vscode-test/vscode-linux-x64-1.90.0\n[659471:1005/233237.479202:ERROR:ozone_platform_x11.cc(244)] Missing X server or $DISPLAY\n[659471:1005/233237.479333:ERROR:env.cc(257)] The platform failed to initialize.  Exiting.\n[1005/233237.515929:ERROR:directory_reader_posix.cc(43)] opendir /tmp/bwd-vscode-1.90.0-YSjQER/user-data/Crashpad/attachments/b888ec69-a7e3-4ffb-b702-9bdcd38f1ba2: No such file or directory (2)\n/config/feats/workflow-designer/hexasync-templates-vscode-ext/node_modules/@vscode/test-electron/out/runTest.js:125\n                reject(new TestRunFailedError(code ?? undefined, signal ?? undefined));\n                       ^\n\nTestRunFailedError: Test run terminated with signal SIGSEGV\n    at ChildProcess.onProcessClosed (/config/feats/workflow-designer/hexasync-templates-vscode-ext/node_modules/@vscode/test-electron/out/runTest.js:125:24)\n    at ChildProcess.emit (node:events:519:28)\n    at ChildProcess._handle.onexit (node:internal/child_process:293:12) {\n  code: undefined,\n  signal: 'SIGSEGV'\n}\n\nNode.js v22.23.1\nfile:///config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vscode/scripts/lib/retainHostSmoke.mjs:50\n      throw new Error(`${evidenceName} host smoke run ${run}/${sampleCount} exited with ${code}.`);\n            ^\n\nError: desktop-1.90.0 host smoke run 1/9 exited with 1.\n    at runOnce (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vscode/scripts/lib/retainHostSmoke.mjs:50:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async retainHostSmoke (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vscode/scripts/lib/retainHostSmoke.mjs:82:20)\n    at async file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vscode/scripts/verify-vscode-desktop.mjs:57:5\n\nNode.js v22.23.1\n"
+  },
+  "validInvocation": {
+    "command": "xvfb-run -a yarn workspace @beehexa/workflow-designer-vscode smoke:vscode:desktop:floor",
+    "environment": [
+      "DBUS_SYSTEM_BUS_ADDRESS=owned private system bus",
+      "DBUS_SESSION_BUS_ADDRESS=owned private session bus"
+    ],
+    "exitCode": 1,
+    "failedSample": 1,
+    "phase": "isolated baseline teardown before packaged candidate launch",
+    "baselineMilliseconds": 109.774,
+    "extensionHostExitCode": 0,
+    "nativeSignal": "SIGSEGV",
+    "missingSystemBusWarningPresent": false,
+    "output": "[desktop-1.90.0] cold activation sample 1/9 \u2014 a fresh host process.\nInstalled /config/.vscode-server/extensions/redhat.vscode-yaml-1.24.0 into /tmp/bwd-vscode-1.90.0-XhoQea/host-extensions\n- Resolving version...\n\u2714 Validated version: 1.90.0\n\u2714 Found existing install in /config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vscode/.vscode-test/vscode-linux-x64-1.90.0\nWarning: 'cached-data' is not in the list of known options, but still passed to Electron/Chromium.\n[660870:1005/233259.952340:ERROR:zygote_host_impl_linux.cc(271)] Failed to adjust OOM score of renderer with pid 661044: Permission denied (13)\n\u001b[90m[main 2026-10-05T23:32:59.978Z]\u001b[0m update#setState disabled\n\u001b[90m[main 2026-10-05T23:32:59.979Z]\u001b[0m update#ctor - updates are disabled by the environment\nStarted local extension host with pid 661360.\nStarted initializing default profile extensions in extensions installation folder. file:///tmp/bwd-vscode-1.90.0-XhoQea/host-extensions\nCompleted initializing default profile extensions in extensions installation folder. file:///tmp/bwd-vscode-1.90.0-XhoQea/host-extensions\nLoading development extension at /config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vscode/test-harness/host-baseline-extension\n{\"marker\":\"VSCODE_HOST_BASELINE_OK\",\"hostBaselineMilliseconds\":{\"measured\":true,\"extensionId\":\"beehexa-corp.beehexa-workflow-designer-host-baseline\",\"milliseconds\":109.774,\"reason\":null,\"isolated\":true,\"vscodeVersion\":\"1.90.0\"}}\n\u001b[90m[main 2026-10-05T23:33:03.196Z]\u001b[0m Extension host with pid 661360 exited with code: 0, signal: unknown.\n[1005/233303.330481:ERROR:elf_dynamic_array_reader.h(64)] tag not found\n[1005/233303.330678:ERROR:elf_dynamic_array_reader.h(64)] tag not found\n[1005/233303.331569:ERROR:elf_dynamic_array_reader.h(64)] tag not found\n[1005/233303.356084:ERROR:directory_reader_posix.cc(43)] opendir /tmp/bwd-vscode-1.90.0-XhoQea/user-data/Crashpad/attachments/2acabc2c-5952-471b-8884-5d70aed4609e: No such file or directory (2)\nExit code:   SIGSEGV\n/config/feats/workflow-designer/hexasync-templates-vscode-ext/node_modules/@vscode/test-electron/out/runTest.js:125\n                reject(new TestRunFailedError(code ?? undefined, signal ?? undefined));\n                       ^\n\nTestRunFailedError: Test run terminated with signal SIGSEGV\n    at ChildProcess.onProcessClosed (/config/feats/workflow-designer/hexasync-templates-vscode-ext/node_modules/@vscode/test-electron/out/runTest.js:125:24)\n    at ChildProcess.emit (node:events:519:28)\n    at ChildProcess._handle.onexit (node:internal/child_process:293:12) {\n  code: undefined,\n  signal: 'SIGSEGV'\n}\n\nNode.js v22.23.1\nfile:///config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vscode/scripts/lib/retainHostSmoke.mjs:50\n      throw new Error(`${evidenceName} host smoke run ${run}/${sampleCount} exited with ${code}.`);\n            ^\n\nError: desktop-1.90.0 host smoke run 1/9 exited with 1.\n    at runOnce (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vscode/scripts/lib/retainHostSmoke.mjs:50:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async retainHostSmoke (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vscode/scripts/lib/retainHostSmoke.mjs:82:20)\n    at async file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vscode/scripts/verify-vscode-desktop.mjs:57:5\n\nNode.js v22.23.1\n\n"
+  },
+  "nativeInspection": {
+    "floor": "VS Code 1.90.0 / Microsoft Electron 29.4.0",
+    "elfBuildId": "347a9a8dd8c2f98b87ac688a99b98f1a86b42042",
+    "allLoadDependenciesResolved": true,
+    "exportedSymbolTablesPresent": true,
+    "dwarfDebugSectionsPresent": false,
+    "instructionOffset": "0x3633c30",
+    "instruction": "mov (%rax), %rax",
+    "exception": {
+      "exceptionCode": 11,
+      "exceptionFlags": 128,
+      "exceptionAddress": "0x0",
+      "exceptionParameters": [],
+      "registers": {
+        "rax": "0xc0eb0200103a0000",
+        "rdx": "0x1baffed00baffedf",
+        "rbx": "0x3a100002d2c0",
+        "rip": "0x55a6420eac30"
+      },
+      "contextBytes": 1232,
+      "dumpSha256": "b94440e13bab49ea7b8ec46773202b93593dea42aefa76a3a82b8e784d3ed9dc"
+    },
+    "classification": "Noncanonical-address dereference; reported exception address zero is not evidence of a null operand. Exact native corruption/lifetime cause remains unresolved."
+  },
+  "conclusion": "Owned bus transport repair did not cure the native teardown crash. No source, ABI replacement, retry, ignored crash, discarded sample or lowered cap is justified by these observations.",
+  "prerequisite": "Execution access to a supported full Linux desktop/full-OS VM runner capable of receiving and exercising the unchanged retained candidate. Exact matching Microsoft native symbols are optional for diagnosis, not a substitute for qualification.",
+  "runnerAccessChecked": {
+    "sshHostsConfigured": false,
+    "githubAuthenticationAvailable": true,
+    "repository": "hexasync-saas/hexasync-templates-vscode-ext",
+    "prWorkflowTrigger": "pull_request to main; checks out pushed source",
+    "candidateUploadOrDispatchEndpointAvailable": false,
+    "publisherInvoked": false,
+    "changesPushed": false
+  },
+  "references": [
+    "https://code.visualstudio.com/docs/supporting/requirements",
+    "https://github.com/microsoft/vscode/blob/main/.github/skills/symbolicate-crash-dump/SKILL.md"
+  ]
+}

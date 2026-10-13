@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "story": "3.2",
+  "capturedAt": "2026-09-27T22:27:12.228Z",
+  "environment": {
+    "node": "v22.23.1",
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "identity": {
+    "package": "@beehexa/workflow-designer-mcp",
+    "packageVersion": "2608.20.17",
+    "executable": "beehexa-workflow-designer-mcp",
+    "protocolVersion": "2025-06-18"
+  },
+  "dependency": {
+    "sdkPin": "1.30.1",
+    "registryRefresh": {
+      "command": "yarn npm info @modelcontextprotocol/sdk@1.30.1 --json",
+      "exitCode": 0,
+      "name": "@modelcontextprotocol/sdk",
+      "latestAtCapture": "1.30.1",
+      "license": "MIT",
+      "integrity": "sha512-H2HxLvC3HDNybePJaLdSrU1hhUK5iQw+WvV1b01myFyI7sdVGe1u/IPTE5D9fGCiJDVtgMV/lmFkQXLmQyIFYA=="
+    },
+    "advisoryRefresh": {
+      "command": "yarn npm audit --recursive --environment production --json",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "sdkOwners": [
+      {
+        "package": "@beehexa/workflow-designer-mcp",
+        "range": "1.30.1"
+      }
+    ],
+    "downwardRuntimeDependencies": [
+      "@beehexa/workflow-designer-profile",
+      "@beehexa/workflow-designer-docs",
+      "@modelcontextprotocol/sdk"
+    ],
+    "pass": true
+  },
+  "rawProtocol": {
+    "checks": {
+      "invalidUtf8": true,
+      "malformed": true,
+      "invalidRequest": true,
+      "premature": true,
+      "malformedInitialize": true,
+      "unsupported": true,
+      "ping": true,
+      "initialize": true,
+      "initializedMustBeNotification": true,
+      "tools": true,
+      "resources": true,
+      "prompts": true,
+      "status": true,
+      "domainFailure": true,
+      "emptyTopic": true,
+      "schema": true,
+      "prompt": true,
+      "unknownMethod": true,
+      "invalidRequestSchema": true,
+      "invalidParams": true,
+      "inFlightCancellation": true,
+      "healthyAfterCancellation": true,
+      "cleanExit": true,
+      "stdoutPurity": true
+    },
+    "pass": true,
+    "transcript": [
+      {
+        "direction": "server-to-client",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error.\"}}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{malformed"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error.\"}}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid JSON-RPC request.\"}}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32600,\"message\":\"The MCP session has not completed initialization.\"}}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\"}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":2,\"error\":{\"code\":-32602,\"message\":\"Invalid initialize parameters.\"}}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"incompatible\",\"version\":\"1.0.0\"}}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":3,\"error\":{\"code\":-32602,\"message\":\"Unsupported MCP protocol version; expected 2025-06-18.\"}}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"ping\",\"params\":{}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"result\":{},\"jsonrpc\":\"2.0\",\"id\":4}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"story-3-2-evidence\",\"version\":\"1.0.0\"}}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{},\"resources\":{},\"prompts\":{}},\"serverInfo\":{\"name\":\"beehexa-workflow-designer\",\"title\":\"Beehexa Workflow Designer\",\"version\":\"2608.20.17\"}},\"jsonrpc\":\"2.0\",\"id\":5}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"notifications/initialized\",\"params\":{}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":6,\"error\":{\"code\":-32602,\"message\":\"Initialized must be a notification.\"}}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\",\"params\":{}}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/list\",\"params\":{}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"result\":{\"tools\":[{\"name\":\"bwd_guidelines\",\"description\":\"Return all canonical Workflow Designer Guidelines or one canonical topic.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"topicId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":1048576,\"description\":\"Optional canonical TopicDocument identifier.\"}},\"additionalProperties\":false}},{\"name\":\"bwd_onboarding\",\"description\":\"Return canonical Workflow Designer onboarding guidance with optional bounded text context.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"context\":{\"type\":\"string\",\"maxLength\":1048576,\"description\":\"Optional client context, limited to 1 MiB of UTF-8 text.\"}},\"additionalProperties\":false}},{\"name\":\"bwd_version_status\",\"description\":\"Return deterministic local server, protocol, documentation, profile, and cohort status.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}}]},\"jsonrpc\":\"2.0\",\"id\":7}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":8,\"method\":\"resources/list\",\"params\":{}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"result\":{\"resources\":[{\"uri\":\"bwd://guidelines\",\"name\":\"Workflow Designer Guidelines\",\"description\":\"Canonical renderer-neutral Workflow Designer Guidelines.\",\"mimeType\":\"text/markdown\"},{\"uri\":\"bwd://schema/designer-profile\",\"name\":\"Designer Profile schema\",\"description\":\"Public JSON Schema for the versioned Designer Profile contract.\",\"mimeType\":\"application/schema+json\"},{\"uri\":\"bwd://status/version\",\"name\":\"Workflow Designer version status\",\"description\":\"Deterministic local component, protocol, documentation, profile, and cohort status.\",\"mimeType\":\"application/json\"}]},\"jsonrpc\":\"2.0\",\"id\":8}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":9,\"method\":\"prompts/list\",\"params\":{}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"result\":{\"prompts\":[{\"name\":\"bwd_onboarding\",\"description\":\"Generate a user message from canonical Workflow Designer onboarding guidance.\",\"arguments\":[{\"name\":\"context\",\"description\":\"Optional client-controlled text context, limited to 1 MiB of UTF-8 text.\",\"required\":false}]}]},\"jsonrpc\":\"2.0\",\"id\":9}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":10,\"method\":\"tools/call\",\"params\":{\"name\":\"bwd_version_status\",\"arguments\":{}}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"schemaVersion\\\":1,\\\"ok\\\":true,\\\"kind\\\":\\\"version-status\\\",\\\"data\\\":{\\\"server\\\":{\\\"machineId\\\":\\\"beehexa-workflow-designer\\\",\\\"displayName\\\":\\\"Beehexa Workflow Designer\\\",\\\"packageVersion\\\":\\\"2608.20.17\\\"},\\\"mcp\\\":{\\\"protocolVersion\\\":\\\"2025-06-18\\\"},\\\"documentation\\\":{\\\"canonicalGuidelinesHash\\\":\\\"fnv1a32:8926712a\\\",\\\"diagnosticCatalogVersion\\\":\\\"1.1.0\\\",\\\"topicVersions\\\":[{\\\"id\\\":\\\"onboarding\\\",\\\"version\\\":\\\"1.2.0\\\"},{\\\"id\\\":\\\"playground\\\",\\\"version\\\":\\\"1.1.0\\\"},{\\\"id\\\":\\\"import-export\\\",\\\"version\\\":\\\"1.0.0\\\"},{\\\"id\\\":\\\"host-integration\\\",\\\"version\\\":\\\"1.0.0\\\"},{\\\"id\\\":\\\"customization\\\",\\\"version\\\":\\\"1.0.0\\\"},{\\\"id\\\":\\\"node-rules\\\",\\\"version\\\":\\\"1.1.0\\\"},{\\\"id\\\":\\\"connectivity\\\",\\\"version\\\":\\\"1.1.0\\\"},{\\\"id\\\":\\\"storage\\\",\\\"version\\\":\\\"1.0.0\\\"},{\\\"id\\\":\\\"inline-content\\\",\\\"version\\\":\\\"1.1.0\\\"}]},\\\"profile\\\":{\\\"schemaVersion\\\":1,\\\"compilerProtocolVersion\\\":1,\\\"diagnosticSchemaVersion\\\":1},\\\"releaseCohort\\\":{\\\"status\\\":\\\"unavailable\\\",\\\"bomHash\\\":null}}}\"}],\"isError\":false},\"jsonrpc\":\"2.0\",\"id\":10}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":11,\"method\":\"tools/call\",\"params\":{\"name\":\"bwd_guidelines\",\"arguments\":{\"topicId\":\"not-a-canonical-topic\"}}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"schemaVersion\\\":1,\\\"ok\\\":false,\\\"kind\\\":\\\"domain-error\\\",\\\"diagnostics\\\":[{\\\"schemaVersion\\\":1,\\\"id\\\":\\\"designer:guidelines:topic-not-found\\\",\\\"code\\\":\\\"DESIGNER_GUIDELINE_TOPIC_NOT_FOUND\\\",\\\"severity\\\":\\\"error\\\",\\\"phase\\\":\\\"compatibility\\\",\\\"workflowPath\\\":[],\\\"safeMessage\\\":\\\"The requested canonical Workflow Designer topic does not exist.\\\",\\\"safeDetails\\\":{}}]}\"}],\"isError\":true},\"jsonrpc\":\"2.0\",\"id\":11}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":12,\"method\":\"tools/call\",\"params\":{\"name\":\"bwd_guidelines\",\"arguments\":{\"topicId\":\"\"}}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":12,\"error\":{\"code\":-32602,\"message\":\"MCP error -32602: bwd_guidelines.topicId must not be empty.\"}}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":13,\"method\":\"resources/read\",\"params\":{\"uri\":\"bwd://schema/designer-profile\"}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"result\":{\"contents\":[{\"uri\":\"bwd://schema/designer-profile\",\"mimeType\":\"application/schema+json\",\"text\":\"{\\\"$schema\\\":\\\"https://json-schema.org/draft/2020-12/schema\\\",\\\"$id\\\":\\\"bwd://schema/designer-profile\\\",\\\"title\\\":\\\"Beehexa Workflow Designer Profile\\\",\\\"description\\\":\\\"Complete structural schema for the portable inert DesignerProfile/v1 contract.\\\",\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"schemaVersion\\\",\\\"metadata\\\",\\\"activeThemeId\\\",\\\"themes\\\",\\\"tokens\\\",\\\"shapes\\\",\\\"nodeRules\\\",\\\"connectivityRules\\\",\\\"canvas\\\",\\\"sampleWorkflows\\\"],\\\"properties\\\":{\\\"schemaVersion\\\":{\\\"const\\\":1},\\\"metadata\\\":{\\\"$ref\\\":\\\"#/$defs/metadata\\\"},\\\"activeThemeId\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"fallbackContentKey\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"themes\\\":{\\\"type\\\":\\\"object\\\",\\\"maxProperties\\\":64,\\\"additionalProperties\\\":{\\\"$ref\\\":\\\"#/$defs/themeDeclaration\\\"}},\\\"tokens\\\":{\\\"$ref\\\":\\\"#/$defs/jsonObject\\\"},\\\"shapes\\\":{\\\"type\\\":\\\"object\\\",\\\"maxProperties\\\":256,\\\"additionalProperties\\\":{\\\"$ref\\\":\\\"#/$defs/shapeDeclaration\\\"}},\\\"nodeRules\\\":{\\\"type\\\":\\\"array\\\",\\\"maxItems\\\":2048,\\\"items\\\":{\\\"$ref\\\":\\\"#/$defs/nodeRule\\\"}},\\\"connectivityRules\\\":{\\\"type\\\":\\\"array\\\",\\\"maxItems\\\":2048,\\\"items\\\":{\\\"$ref\\\":\\\"#/$defs/connectivityRule\\\"}},\\\"canvas\\\":{\\\"$ref\\\":\\\"#/$defs/jsonObject\\\"},\\\"sampleWorkflows\\\":{\\\"type\\\":\\\"array\\\",\\\"maxItems\\\":50000,\\\"items\\\":{\\\"$ref\\\":\\\"#/$defs/jsonObject\\\"}}},\\\"$defs\\\":{\\\"metadata\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"id\\\",\\\"name\\\"],\\\"properties\\\":{\\\"id\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"name\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"description\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384}}},\\\"jsonValue\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"null\\\"},{\\\"type\\\":\\\"boolean\\\"},{\\\"type\\\":\\\"number\\\"},{\\\"type\\\":\\\"string\\\",\\\"maxLength\\\":16384},{\\\"type\\\":\\\"array\\\",\\\"maxItems\\\":50000,\\\"items\\\":{\\\"$ref\\\":\\\"#/$defs/jsonValue\\\"}},{\\\"$ref\\\":\\\"#/$defs/jsonObject\\\"}]},\\\"jsonObject\\\":{\\\"type\\\":\\\"object\\\",\\\"maxProperties\\\":50000,\\\"additionalProperties\\\":{\\\"$ref\\\":\\\"#/$defs/jsonValue\\\"}},\\\"themeDeclaration\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"parentId\\\"],\\\"properties\\\":{\\\"parentId\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"tokens\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"canvas.background\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"canvas.grid.dot\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"canvas.minimap.background\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"canvas.controls.background\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"canvas.controls.border\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"canvas.controls.icon\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"node.background\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"node.border\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"node.shadow\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"node.radius\\\":{\\\"type\\\":\\\"number\\\"},\\\"node.leadingIcon.background\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"node.leadingIcon.foreground\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"node.trailingIcon.background\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"node.trailingIcon.foreground\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"node.eyebrow.text\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"node.title.text\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"node.body.text\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"node.badge.background\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"node.badge.text\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"typography.fontFamily\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"typography.fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"typography.fontWeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"typography.lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"connection.stroke\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"connection.strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"connection.label.background\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"connection.label.text\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"connection.marker.fill\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"handle.background\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"handle.border\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"selection.outline\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"focus.outline\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"focus.ringStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"resize.handle.background\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"resize.handle.border\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"diagnostic.warning.background\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"diagnostic.warning.border\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"diagnostic.warning.text\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"diagnostic.error.background\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"diagnostic.error.border\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"diagnostic.error.text\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"diagnostic.conflict.background\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"diagnostic.conflict.border\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"diagnostic.conflict.text\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384}}},\\\"styles\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"canvas\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"canvasGrid\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"minimap\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"controls\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"node\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"nodeLeadingIcon\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"nodeEyebrow\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"nodeTitle\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"nodeBody\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"nodeTrailingIcon\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"nodeBadge\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"nodePort\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"nodeResizeHandle\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"connection\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"connectionLabel\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"connectionMarker\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"selection\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"focus\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"diagnosticWarning\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"diagnosticError\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}},\\\"diagnosticConflict\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"backgroundColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"borderStyle\\\":{\\\"enum\\\":[\\\"none\\\",\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"double\\\"]},\\\"borderWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"color\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontFamily\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"fontSize\\\":{\\\"type\\\":\\\"number\\\"},\\\"fontStyle\\\":{\\\"enum\\\":[\\\"normal\\\",\\\"italic\\\",\\\"oblique\\\"]},\\\"fontWeight\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"lineHeight\\\":{\\\"type\\\":\\\"number\\\"},\\\"opacity\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowBlur\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"shadowOffsetX\\\":{\\\"type\\\":\\\"number\\\"},\\\"shadowOffsetY\\\":{\\\"type\\\":\\\"number\\\"},\\\"strokeColor\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeDashArray\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},{\\\"type\\\":\\\"number\\\"}]},\\\"strokeLineCap\\\":{\\\"enum\\\":[\\\"butt\\\",\\\"round\\\",\\\"square\\\"]},\\\"strokeLineJoin\\\":{\\\"enum\\\":[\\\"miter\\\",\\\"round\\\",\\\"bevel\\\"]},\\\"strokeWidth\\\":{\\\"type\\\":\\\"number\\\"},\\\"textDecoration\\\":{\\\"enum\\\":[\\\"none\\\",\\\"underline\\\",\\\"overline\\\",\\\"line-through\\\"]},\\\"textTransform\\\":{\\\"enum\\\":[\\\"none\\\",\\\"capitalize\\\",\\\"uppercase\\\",\\\"lowercase\\\"]}}}}}}},\\\"shapeDeclaration\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"geometry\\\",\\\"sizing\\\"],\\\"properties\\\":{\\\"geometry\\\":{\\\"enum\\\":[\\\"rectangle\\\",\\\"square\\\",\\\"triangle-up\\\",\\\"triangle-right\\\",\\\"triangle-down\\\",\\\"triangle-left\\\",\\\"diamond\\\",\\\"ellipse\\\",\\\"circle\\\",\\\"hexagon\\\"]},\\\"sizing\\\":{\\\"oneOf\\\":[{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"mode\\\",\\\"width\\\",\\\"height\\\"],\\\"properties\\\":{\\\"mode\\\":{\\\"const\\\":\\\"fixed\\\"},\\\"width\\\":{\\\"type\\\":\\\"number\\\",\\\"minimum\\\":1,\\\"maximum\\\":1000000},\\\"height\\\":{\\\"type\\\":\\\"number\\\",\\\"minimum\\\":1,\\\"maximum\\\":1000000}}},{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"mode\\\",\\\"initialWidth\\\",\\\"initialHeight\\\"],\\\"properties\\\":{\\\"mode\\\":{\\\"const\\\":\\\"resizable\\\"},\\\"initialWidth\\\":{\\\"type\\\":\\\"number\\\",\\\"minimum\\\":1,\\\"maximum\\\":1000000},\\\"initialHeight\\\":{\\\"type\\\":\\\"number\\\",\\\"minimum\\\":1,\\\"maximum\\\":1000000},\\\"minWidth\\\":{\\\"type\\\":\\\"number\\\",\\\"minimum\\\":1,\\\"maximum\\\":1000000},\\\"minHeight\\\":{\\\"type\\\":\\\"number\\\",\\\"minimum\\\":1,\\\"maximum\\\":1000000},\\\"maxWidth\\\":{\\\"type\\\":\\\"number\\\",\\\"minimum\\\":1,\\\"maximum\\\":1000000},\\\"maxHeight\\\":{\\\"type\\\":\\\"number\\\",\\\"minimum\\\":1,\\\"maximum\\\":1000000}}}]},\\\"contentKey\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384}}},\\\"nodeMatcher\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"id\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"null\\\"},{\\\"type\\\":\\\"boolean\\\"},{\\\"type\\\":\\\"number\\\"},{\\\"type\\\":\\\"string\\\",\\\"maxLength\\\":16384}]},\\\"key\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"null\\\"},{\\\"type\\\":\\\"boolean\\\"},{\\\"type\\\":\\\"number\\\"},{\\\"type\\\":\\\"string\\\",\\\"maxLength\\\":16384}]},\\\"type\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"null\\\"},{\\\"type\\\":\\\"boolean\\\"},{\\\"type\\\":\\\"number\\\"},{\\\"type\\\":\\\"string\\\",\\\"maxLength\\\":16384}]},\\\"displayType\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"null\\\"},{\\\"type\\\":\\\"boolean\\\"},{\\\"type\\\":\\\"number\\\"},{\\\"type\\\":\\\"string\\\",\\\"maxLength\\\":16384}]},\\\"provider\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"null\\\"},{\\\"type\\\":\\\"boolean\\\"},{\\\"type\\\":\\\"number\\\"},{\\\"type\\\":\\\"string\\\",\\\"maxLength\\\":16384}]},\\\"next\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"null\\\"},{\\\"type\\\":\\\"boolean\\\"},{\\\"type\\\":\\\"number\\\"},{\\\"type\\\":\\\"string\\\",\\\"maxLength\\\":16384}]},\\\"rootStep\\\":{\\\"anyOf\\\":[{\\\"type\\\":\\\"null\\\"},{\\\"type\\\":\\\"boolean\\\"},{\\\"type\\\":\\\"number\\\"},{\\\"type\\\":\\\"string\\\",\\\"maxLength\\\":16384}]}}},\\\"nodeResult\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"shapeId\\\"],\\\"properties\\\":{\\\"shapeId\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"contentKey\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"styleKey\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"connectivityKey\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"semanticRole\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384}}},\\\"nodeRule\\\":{\\\"oneOf\\\":[{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"id\\\",\\\"enabled\\\",\\\"priority\\\",\\\"matcher\\\",\\\"result\\\"],\\\"properties\\\":{\\\"id\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"enabled\\\":{\\\"type\\\":\\\"boolean\\\"},\\\"priority\\\":{\\\"type\\\":\\\"number\\\"},\\\"description\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"matcher\\\":{\\\"$ref\\\":\\\"#/$defs/nodeMatcher\\\"},\\\"result\\\":{\\\"$ref\\\":\\\"#/$defs/nodeResult\\\"}}},{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"id\\\",\\\"enabled\\\",\\\"priority\\\",\\\"classifier\\\"],\\\"properties\\\":{\\\"id\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"enabled\\\":{\\\"type\\\":\\\"boolean\\\"},\\\"priority\\\":{\\\"type\\\":\\\"number\\\"},\\\"description\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"classifier\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"language\\\",\\\"expression\\\"],\\\"properties\\\":{\\\"language\\\":{\\\"const\\\":\\\"jsonata\\\"},\\\"expression\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384}}}}}]},\\\"connectivityRule\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"id\\\",\\\"enabled\\\",\\\"priority\\\",\\\"selector\\\",\\\"appearance\\\"],\\\"properties\\\":{\\\"id\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"enabled\\\":{\\\"type\\\":\\\"boolean\\\"},\\\"priority\\\":{\\\"type\\\":\\\"number\\\"},\\\"description\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"selector\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\\\"sourceShapeId\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"targetShapeId\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384}}},\\\"appearance\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"color\\\",\\\"edge\\\",\\\"marker\\\",\\\"sourceHandle\\\",\\\"targetHandle\\\"],\\\"properties\\\":{\\\"color\\\":{\\\"type\\\":\\\"string\\\",\\\"minLength\\\":1,\\\"maxLength\\\":16384},\\\"edge\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"path\\\",\\\"stroke\\\"],\\\"properties\\\":{\\\"path\\\":{\\\"enum\\\":[\\\"straight\\\",\\\"orthogonal\\\",\\\"rounded-orthogonal\\\",\\\"smooth-step\\\",\\\"bezier\\\"]},\\\"stroke\\\":{\\\"enum\\\":[\\\"solid\\\",\\\"dashed\\\",\\\"dotted\\\",\\\"dash-dot\\\"]}}},\\\"marker\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"form\\\",\\\"placement\\\"],\\\"properties\\\":{\\\"form\\\":{\\\"enum\\\":[\\\"none\\\",\\\"closed-triangle\\\",\\\"open-chevron\\\",\\\"diamond\\\",\\\"circle\\\",\\\"bar\\\"]},\\\"placement\\\":{\\\"enum\\\":[\\\"start\\\",\\\"end\\\",\\\"both\\\"]}}},\\\"sourceHandle\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"form\\\"],\\\"properties\\\":{\\\"form\\\":{\\\"enum\\\":[\\\"circle\\\",\\\"square\\\",\\\"diamond\\\",\\\"pill\\\",\\\"triangle\\\"]}}},\\\"targetHandle\\\":{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"required\\\":[\\\"form\\\"],\\\"properties\\\":{\\\"form\\\":{\\\"enum\\\":[\\\"circle\\\",\\\"square\\\",\\\"diamond\\\",\\\"pill\\\",\\\"triangle\\\"]}}}}}}}}}\"}]},\"jsonrpc\":\"2.0\",\"id\":13}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":14,\"method\":\"prompts/get\",\"params\":{\"name\":\"bwd_onboarding\",\"arguments\":{\"context\":\"raw transcript\"}}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"result\":{\"description\":\"Canonical Workflow Designer onboarding guidance.\",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":\"# Workflow Designer: onboarding\\n\\nTopic version: `1.2.0`\\n\\n## `$.continueWith`\\n\\nContinues with customization and node rules, then connectivity, inline content, playground, import/export, storage, and host integration.\\n\\nDefault:\\n\\n```json\\n[\\n  \\\"customization\\\",\\n  \\\"node-rules\\\",\\n  \\\"connectivity\\\"\\n]\\n```\\n\\nExamples:\\n\\n```json\\n[\\n  \\\"inline-content\\\",\\n  \\\"playground\\\"\\n]\\n```\\n\\n```json\\n[\\n  \\\"import-export\\\",\\n  \\\"storage\\\",\\n  \\\"host-integration\\\"\\n]\\n```\\n\\n## `$.installation`\\n\\nInstalls matching versions of profile, core, one renderer adapter, playground, and documentation contracts before compiling any profile.\\n\\nDefault:\\n\\n```json\\n\\\"yarn add @beehexa/workflow-designer-profile @beehexa/workflow-designer-core @beehexa/workflow-designer-playground @beehexa/workflow-designer-docs\\\"\\n```\\n\\nExamples:\\n\\n```json\\n\\\"yarn add @beehexa/workflow-designer-react\\\"\\n```\\n\\n```json\\n\\\"yarn add @beehexa/workflow-designer-vue\\\"\\n```\\n\\n```json\\n\\\"yarn add @beehexa/workflow-designer-vanilla\\\"\\n```\\n\\n## `$.packageResponsibilities`\\n\\nSeparates responsibilities: profile owns portable policy and validation, core compiles renderer-neutral scenes, React/Vue/Vanilla mount adapter views, playground hosts interactive authoring, and workflow-designer-docs publishes these canonical Guidelines.\\n\\nDefault:\\n\\n```json\\n{\\n  \\\"@beehexa/workflow-designer-core\\\": \\\"profile and workflow compilation\\\",\\n  \\\"@beehexa/workflow-designer-playground\\\": \\\"interactive authoring host\\\",\\n  \\\"@beehexa/workflow-designer-profile\\\": \\\"portable profile contracts\\\",\\n  \\\"@beehexa/workflow-designer-docs\\\": \\\"canonical guidance and release validation\\\"\\n}\\n```\\n\\nExamples:\\n\\n```json\\n{\\n  \\\"adapters\\\": [\\n    \\\"@beehexa/workflow-designer-react\\\",\\n    \\\"@beehexa/workflow-designer-vue\\\",\\n    \\\"@beehexa/workflow-designer-vanilla\\\"\\n  ]\\n}\\n```\\n\\n## `$.start`\\n\\nStarts by validating the complete profile with compileDesignerProfile, then passes profile, workflow, design, and registrations to the core compile boundary before mounting a renderer or workspace.\\n\\nDefault:\\n\\n```json\\n\\\"const profile = compileDesignerProfile(starterProfile);\\\"\\n```\\n\\nExamples:\\n\\n```json\\n\\\"const result = await compile({ profile, workflow, design, registrations: [] });\\\"\\n```\\n\\n```json\\n\\\"const mount = mountPlaygroundWorkspace({ container, studioSession, compositionSession, historySession, initialViewportWidth: 1280 });\\\"\\n```\\n\\n## `$.starterProfile`\\n\\nProvides a complete safe DesignerProfile v1 that compiles before any optional theme, rule, content, canvas, or sample-workflow customization is added.\\n\\nDefault:\\n\\n```json\\n{\\n  \\\"activeThemeId\\\": \\\"light\\\",\\n  \\\"canvas\\\": {},\\n  \\\"connectivityRules\\\": [],\\n  \\\"metadata\\\": {\\n    \\\"id\\\": \\\"starter\\\",\\n    \\\"name\\\": \\\"Starter profile\\\"\\n  },\\n  \\\"nodeRules\\\": [],\\n  \\\"sampleWorkflows\\\": [],\\n  \\\"schemaVersion\\\": 1,\\n  \\\"shapes\\\": {\\n    \\\"action\\\": {\\n      \\\"geometry\\\": \\\"rectangle\\\",\\n      \\\"sizing\\\": {\\n        \\\"height\\\": 96,\\n        \\\"mode\\\": \\\"fixed\\\",\\n        \\\"width\\\": 240\\n      }\\n    },\\n    \\\"default\\\": {\\n      \\\"geometry\\\": \\\"rectangle\\\",\\n      \\\"sizing\\\": {\\n        \\\"height\\\": 96,\\n        \\\"mode\\\": \\\"fixed\\\",\\n        \\\"width\\\": 240\\n      }\\n    },\\n    \\\"source\\\": {\\n      \\\"geometry\\\": \\\"rectangle\\\",\\n      \\\"sizing\\\": {\\n        \\\"height\\\": 96,\\n        \\\"mode\\\": \\\"fixed\\\",\\n        \\\"width\\\": 240\\n      }\\n    },\\n    \\\"target\\\": {\\n      \\\"geometry\\\": \\\"rectangle\\\",\\n      \\\"sizing\\\": {\\n        \\\"height\\\": 96,\\n        \\\"mode\\\": \\\"fixed\\\",\\n        \\\"width\\\": 240\\n      }\\n    },\\n    \\\"unknown\\\": {\\n      \\\"geometry\\\": \\\"rectangle\\\",\\n      \\\"sizing\\\": {\\n        \\\"height\\\": 96,\\n        \\\"mode\\\": \\\"fixed\\\",\\n        \\\"width\\\": 240\\n      }\\n    }\\n  },\\n  \\\"themes\\\": {},\\n  \\\"tokens\\\": {}\\n}\\n```\\n\\nExamples:\\n\\n```json\\n{\\n  \\\"activeThemeId\\\": \\\"light\\\",\\n  \\\"canvas\\\": {},\\n  \\\"connectivityRules\\\": [],\\n  \\\"metadata\\\": {\\n    \\\"id\\\": \\\"starter\\\",\\n    \\\"name\\\": \\\"Starter profile\\\"\\n  },\\n  \\\"nodeRules\\\": [],\\n  \\\"sampleWorkflows\\\": [],\\n  \\\"schemaVersion\\\": 1,\\n  \\\"shapes\\\": {\\n    \\\"action\\\": {\\n      \\\"geometry\\\": \\\"rectangle\\\",\\n      \\\"sizing\\\": {\\n        \\\"height\\\": 96,\\n        \\\"mode\\\": \\\"fixed\\\",\\n        \\\"width\\\": 240\\n      }\\n    },\\n    \\\"default\\\": {\\n      \\\"geometry\\\": \\\"rectangle\\\",\\n      \\\"sizing\\\": {\\n        \\\"height\\\": 96,\\n        \\\"mode\\\": \\\"fixed\\\",\\n        \\\"width\\\": 240\\n      }\\n    },\\n    \\\"source\\\": {\\n      \\\"geometry\\\": \\\"rectangle\\\",\\n      \\\"sizing\\\": {\\n        \\\"height\\\": 96,\\n        \\\"mode\\\": \\\"fixed\\\",\\n        \\\"width\\\": 240\\n      }\\n    },\\n    \\\"target\\\": {\\n      \\\"geometry\\\": \\\"rectangle\\\",\\n      \\\"sizing\\\": {\\n        \\\"height\\\": 96,\\n        \\\"mode\\\": \\\"fixed\\\",\\n        \\\"width\\\": 240\\n      }\\n    },\\n    \\\"unknown\\\": {\\n      \\\"geometry\\\": \\\"rectangle\\\",\\n      \\\"sizing\\\": {\\n        \\\"height\\\": 96,\\n        \\\"mode\\\": \\\"fixed\\\",\\n        \\\"width\\\": 240\\n      }\\n    }\\n  },\\n  \\\"themes\\\": {},\\n  \\\"tokens\\\": {}\\n}\\n```\\n\\n## Related diagnostics\\n\\n- `DESIGNER_GUIDELINE_TOPIC_NOT_FOUND`\\n- `DESIGNER_PROFILE_VERSION_UNSUPPORTED`\\n\\n## Related topics\\n\\n- `customization`\\n- `playground`\\n\\n## Client context\\n\\nraw transcript\\n\"}}]},\"jsonrpc\":\"2.0\",\"id\":14}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":15,\"method\":\"bwd/not-a-method\",\"params\":{}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":15,\"error\":{\"code\":-32601,\"message\":\"Method not found\"}}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":16,\"method\":\"tools/call\",\"params\":{\"name\":42,\"arguments\":{}}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":16,\"error\":{\"code\":-32602,\"message\":\"Invalid request parameters.\"}}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":17,\"method\":\"tools/call\",\"params\":{\"name\":\"bwd_guidelines\",\"arguments\":{\"topicId\":42}}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":17,\"error\":{\"code\":-32602,\"message\":\"MCP error -32602: bwd_guidelines.topicId must be text.\"}}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":18,\"method\":\"tools/call\",\"params\":{\"name\":\"bwd_version_status\",\"arguments\":{}}}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/cancelled\",\"params\":{\"requestId\":18,\"reason\":\"evidence cancellation probe\"}}"
+      },
+      {
+        "direction": "client-to-server",
+        "line": "{\"jsonrpc\":\"2.0\",\"id\":19,\"method\":\"tools/call\",\"params\":{\"name\":\"bwd_version_status\",\"arguments\":{}}}"
+      },
+      {
+        "direction": "server-to-client",
+        "line": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"schemaVersion\\\":1,\\\"ok\\\":true,\\\"kind\\\":\\\"version-status\\\",\\\"data\\\":{\\\"server\\\":{\\\"machineId\\\":\\\"beehexa-workflow-designer\\\",\\\"displayName\\\":\\\"Beehexa Workflow Designer\\\",\\\"packageVersion\\\":\\\"2608.20.17\\\"},\\\"mcp\\\":{\\\"protocolVersion\\\":\\\"2025-06-18\\\"},\\\"documentation\\\":{\\\"canonicalGuidelinesHash\\\":\\\"fnv1a32:8926712a\\\",\\\"diagnosticCatalogVersion\\\":\\\"1.1.0\\\",\\\"topicVersions\\\":[{\\\"id\\\":\\\"onboarding\\\",\\\"version\\\":\\\"1.2.0\\\"},{\\\"id\\\":\\\"playground\\\",\\\"version\\\":\\\"1.1.0\\\"},{\\\"id\\\":\\\"import-export\\\",\\\"version\\\":\\\"1.0.0\\\"},{\\\"id\\\":\\\"host-integration\\\",\\\"version\\\":\\\"1.0.0\\\"},{\\\"id\\\":\\\"customization\\\",\\\"version\\\":\\\"1.0.0\\\"},{\\\"id\\\":\\\"node-rules\\\",\\\"version\\\":\\\"1.1.0\\\"},{\\\"id\\\":\\\"connectivity\\\",\\\"version\\\":\\\"1.1.0\\\"},{\\\"id\\\":\\\"storage\\\",\\\"version\\\":\\\"1.0.0\\\"},{\\\"id\\\":\\\"inline-content\\\",\\\"version\\\":\\\"1.1.0\\\"}]},\\\"profile\\\":{\\\"schemaVersion\\\":1,\\\"compilerProtocolVersion\\\":1,\\\"diagnosticSchemaVersion\\\":1},\\\"releaseCohort\\\":{\\\"status\\\":\\\"unavailable\\\",\\\"bomHash\\\":null}}}\"}],\"isError\":false},\"jsonrpc\":\"2.0\",\"id\":19}"
+      }
+    ],
+    "stderr": ""
+  },
+  "boundaries": {
+    "checks": {
+      "exactMaximumAccepted": true,
+      "aboveMaximumRejected": true,
+      "healthyAfterRejection": true,
+      "cleanBoundaryExit": true,
+      "oversizedTransportFailed": true,
+      "oversizedTransportSilent": true
+    },
+    "pass": true,
+    "textBoundaryBytes": {
+      "maximum": 1048576,
+      "accepted": 1048576,
+      "rejected": 1048577
+    },
+    "oversizedTransport": {
+      "maximumLineBytes": 10485760,
+      "inputBytes": 10485761,
+      "exitCode": 1,
+      "signal": null,
+      "stderr": "beehexa-workflow-designer-mcp: Workflow Designer MCP input exceeded 10485760 bytes.\n",
+      "stdoutMessages": 0,
+      "nonProtocolStdout": []
+    }
+  },
+  "lifecycle": {
+    "spawnToTransportReady": {
+      "samples": 20,
+      "minMs": 395.3617170000016,
+      "p50Ms": 419.4616079999996,
+      "p95Ms": 437.20538999999917,
+      "p99Ms": 453.00442699999985,
+      "maxMs": 453.00442699999985
+    },
+    "spawnThroughInitialized": {
+      "samples": 20,
+      "minMs": 399.29053400000157,
+      "p50Ms": 423.4548340000001,
+      "p95Ms": 441.2277579999991,
+      "p99Ms": 456.95125799999914,
+      "maxMs": 456.95125799999914
+    },
+    "stdinCloseShutdown": {
+      "samples": 20,
+      "minMs": 12.56623799999943,
+      "p50Ms": 18.549066999999923,
+      "p95Ms": 21.754673000000366,
+      "p99Ms": 24.908034999999472,
+      "maxMs": 24.908034999999472
+    },
+    "thresholds": {
+      "spawnToTransportReadyP95Ms": 1000,
+      "spawnThroughInitializedP95Ms": 2000,
+      "shutdownMaximumMs": 5000
+    },
+    "pass": true
+  },
+  "performance": {
+    "warmFrameworkOneKiB": {
+      "samples": 100,
+      "minMs": 0.20810699999856297,
+      "p50Ms": 0.231021999999939,
+      "p95Ms": 0.2681810000012774,
+      "p99Ms": 0.4843330000003334,
+      "maxMs": 1.5133630000000267
+    },
+    "warmTrivialTool": {
+      "samples": 100,
+      "minMs": 0.2987069999999221,
+      "p50Ms": 0.3142259999985981,
+      "p95Ms": 0.37126400000124704,
+      "p99Ms": 0.3998119999996561,
+      "maxMs": 0.6248090000008233
+    },
+    "serialThroughputCallsPerSecond": 3071.9632268799,
+    "oneMiBParseAndDispatch": {
+      "samples": 20,
+      "minMs": 10.004462000000785,
+      "p50Ms": 19.557404000001043,
+      "p95Ms": 24.305083999999624,
+      "p99Ms": 28.644992999999886,
+      "maxMs": 28.644992999999886
+    },
+    "memory": {
+      "rssBeforeBytes": 92356608,
+      "rssAfterBytes": 95059968,
+      "incrementalRssBytes": 2703360,
+      "measurement": "one 1 MiB request after five identical warm-up requests",
+      "payloadBytes": 1048576,
+      "maximumIncrementalRssBytes": 3145728
+    },
+    "thresholds": {
+      "frameworkP95Ms": 50,
+      "frameworkP99Ms": 150,
+      "trivialToolP95Ms": 100,
+      "trivialToolP99Ms": 300,
+      "serialCallsPerSecond": 50,
+      "oneMiBP95Ms": 500
+    },
+    "pass": true
+  },
+  "packaging": {
+    "compressedBytes": 15103,
+    "unpackedBytes": 63716,
+    "runtimeFiles": [
+      {
+        "name": "package/dist/index.d.ts",
+        "size": 2859
+      },
+      {
+        "name": "package/dist/index.d.ts.map",
+        "size": 2711
+      },
+      {
+        "name": "package/dist/index.js",
+        "size": 4644
+      },
+      {
+        "name": "package/dist/index.js.map",
+        "size": 2950
+      },
+      {
+        "name": "package/dist/server.d.ts",
+        "size": 172
+      },
+      {
+        "name": "package/dist/server.d.ts.map",
+        "size": 188
+      },
+      {
+        "name": "package/dist/server.js",
+        "size": 10622
+      },
+      {
+        "name": "package/dist/server.js.map",
+        "size": 9729
+      },
+      {
+        "name": "package/dist/stdio.d.ts",
+        "size": 66
+      },
+      {
+        "name": "package/dist/stdio.d.ts.map",
+        "size": 104
+      },
+      {
+        "name": "package/dist/stdio.js",
+        "size": 824
+      },
+      {
+        "name": "package/dist/stdio.js.map",
+        "size": 860
+      },
+      {
+        "name": "package/dist/stdioTransport.d.ts",
+        "size": 1409
+      },
+      {
+        "name": "package/dist/stdioTransport.d.ts.map",
+        "size": 1230
+      },
+      {
+        "name": "package/dist/stdioTransport.js",
+        "size": 11125
+      },
+      {
+        "name": "package/dist/stdioTransport.js.map",
+        "size": 10782
+      },
+      {
+        "name": "package/dist/valueGuards.d.ts",
+        "size": 262
+      },
+      {
+        "name": "package/dist/valueGuards.d.ts.map",
+        "size": 291
+      },
+      {
+        "name": "package/dist/valueGuards.js",
+        "size": 874
+      },
+      {
+        "name": "package/dist/valueGuards.js.map",
+        "size": 985
+      },
+      {
+        "name": "package/package.json",
+        "size": 1029
+      }
+    ],
+    "thresholds": {
+      "compressedBytes": 1048576,
+      "unpackedBytes": 4194304
+    },
+    "baselineGrowth": {
+      "status": "unavailable-new-artifact"
+    },
+    "pass": true
+  },
+  "pass": true
+}

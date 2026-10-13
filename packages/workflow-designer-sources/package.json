@@ -1,0 +1,50 @@
+{
+  "name": "@beehexa/workflow-designer-sources",
+  "version": "2608.20.17",
+  "description": "Source-dialect adapters that project authored HexaSync documents into the Workflow Designer's neutral workflow contract.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./hexasync": {
+      "types": "./dist/hexasync.d.ts",
+      "default": "./dist/hexasync.js"
+    }
+  },
+  "workflowDesignerApiStability": {
+    ".": "stable",
+    "./hexasync": "experimental"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "README.md",
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES",
+    "SOURCE-AVAILABILITY",
+    "third-party-sources/**"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "prepack": "node ../../scripts/build-designer-package.mjs",
+    "postpack": "node ../../scripts/restore-designer-package-manifest.mjs",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@beehexa/workflow-designer-model": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "hexasync": {
+    "layer": "adapter"
+  }
+}

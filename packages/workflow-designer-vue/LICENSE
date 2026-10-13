@@ -1,0 +1,162 @@
+BEEHEXA WORKFLOW DESIGNER COMMERCIAL LICENSE
+
+Copyright (c) 2026 Beehexa Corp. All rights reserved, subject to the
+existing grants and third-party rights expressly preserved below.
+
+1. SCOPE
+
+This notice applies prospectively to Beehexa-owned material in future
+distributions of the following packages and the Designer VSIX they build:
+
+@beehexa/workflow-designer-ai-toolkit
+@beehexa/workflow-designer-core
+@beehexa/workflow-designer-docs
+@beehexa/workflow-designer-intellisense
+@beehexa/workflow-designer-mcp
+@beehexa/workflow-designer-model
+@beehexa/workflow-designer-playground
+@beehexa/workflow-designer-profile
+@beehexa/workflow-designer-react
+@beehexa/workflow-designer-sources
+@beehexa/workflow-designer-vanilla
+@beehexa/workflow-designer-vscode
+@beehexa/workflow-designer-vue
+
+The Designer VSIX identity is beehexa-corp.workflow-designer-vscode.
+The following separate products remain MIT and are not covered by these
+commercial terms:
+
+beehexa-corp.hexasync-templates (including all twelve previously
+published versions, and future distributions of that separate product)
+@beehexa/hexasync-template-agent-core
+@beehexa/hexasync-template-assets
+@beehexa/hexasync-template-compose
+@beehexa/hexasync-template-context
+@beehexa/hexasync-template-docs
+@beehexa/hexasync-template-engine
+@beehexa/hexasync-template-frontend-flow
+@beehexa/hexasync-template-ide-mcp
+@beehexa/hexasync-template-index
+@beehexa/hexasync-template-io-node
+@beehexa/hexasync-template-model
+@beehexa/hexasync-template-ports
+@beehexa/hexasync-template-report-model
+@beehexa/hexasync-template-report-render
+@beehexa/hexasync-template-schema
+@beehexa/hexasync-template-validate
+@beehexa/hexasync-template-worker-flow
+@beehexa/hexasync-workflow-playground
+@beehexa/hexasync-workflow-profile-flow
+@beehexa/hexasync-workflow-react
+@beehexa/hexasync-workflow-vanilla
+@beehexa/hexasync-workflow-vue
+
+All 22 MIT sibling packages, third-party components and previously
+granted rights retain their own terms. This complete artifact-local
+boundary requires no repository-only scope statement.
+
+2. COMMERCIAL AUTHORIZATION
+
+This distribution does not grant an MIT or other open-source license to
+the Beehexa-owned material covered by section 1. Installation, use,
+reproduction, modification, redistribution and sublicensing of that
+material require an express commercial authorization from Beehexa Corp,
+except where an existing grant or applicable law permits them.
+
+The applicable written commercial agreement determines the authorized
+users, uses, copies, term, fees and other entitlements. This notice does
+not itself grant those entitlements or add fees, usage limits, renewal
+conditions or support commitments to that agreement. Receipt of source
+code or an artifact is not, by itself, a new commercial authorization.
+Rights not expressly granted are reserved.
+
+3. EXISTING GRANTS ARE PRESERVED
+
+Nothing in this notice withdraws, narrows or replaces rights previously
+granted under MIT or any other license, including rights granted to
+internal recipients. Previously distributed MIT-licensed copies remain
+usable, modifiable and redistributable under their original terms. A
+recipient exercising those rights must preserve the notices required by
+the original license. A prospective commercial label does not revoke
+those rights. The repository root MIT LICENSE remains unchanged.
+
+4. THIRD-PARTY MATERIAL
+
+Third-party components remain governed by their own licenses and
+copyright notices, not by this commercial notice. Any accompanying
+third-party notices, license texts and source-availability materials
+identify those components and their obligations. This notice does not
+restrict permissions granted by a third-party license, waive its
+conditions, or replace required source distribution with a URL.
+
+Covered EPL-2.0 source is expressly excluded from the proprietary
+restrictions in section 2 and remains available under EPL-2.0.
+Every artifact carrying covered ELK code supplies SOURCE-AVAILABILITY
+and its local preferred-source archive. Recipients retain the rights
+EPL-2.0 grants; subsequent distribution of the Program must comply
+with EPL-2.0 section 3, including corresponding source and notices.
+Beehexa retains the commercial distributor responsibilities in EPL-2.0
+section 4, under that section's conditions and exclusions; this notice
+does not transfer them to recipients or upstream contributors. No
+upstream contributor supplies Beehexa's warranty, liability, support
+or commercial commitments. Other independent third-party licences
+retain their own warranty, liability and patent provisions.
+
+5. WARRANTY AND SUPPORT
+
+An applicable written commercial agreement governs any warranty,
+liability or support commitments. Except for those express commitments
+and to the extent permitted by applicable law, this material is provided
+"AS IS", "AS AVAILABLE" and "WITH ALL FAULTS", without warranties of
+merchantability, fitness for a particular purpose or non-infringement.
+This notice makes no additional platform, client, availability or
+support claim.
+
+6. PRECEDENCE AND CONTACT
+
+Existing grants and third-party licenses govern the material and rights
+they cover. An applicable written commercial agreement governs the
+commercial entitlements it grants. This notice must not be interpreted
+to override either. Commercial authorization must be obtained from
+Beehexa Corp through its official channels: https://www.beehexa.com/.
+
+PROVENANCE
+
+Product-specific notice prepared at the repository owner's direction on
+2026-10-07. Its reservation of proprietary rights and as-is language are
+informed by sections 4 and 8 of Beehexa's published Terms of Services,
+whose stated last-update date is 2025-01-01:
+https://www.beehexa.com/legal/beehexa-term-of-service/
+
+Those website terms are not a published Workflow Designer EULA. This
+notice is an adaptation for the decided product scope, not a verbatim
+copy, incorporation of unrelated website rules, or representation of
+independent legal review.
+
+PRESERVED MIT NOTICE
+
+The following notice is retained for material previously supplied under
+MIT and for rights already granted. It is not a new blanket MIT grant for
+all material in this commercial distribution.
+
+MIT License
+
+Copyright (c) 2026 HexaSync
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

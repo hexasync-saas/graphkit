@@ -1,0 +1,18 @@
+{
+  "claude-code": {
+    "version": "2.1.296",
+    "status": "manual",
+    "byteEqual": true,
+    "renderedText": "{\n  \"mcpServers\": {\n    \"beehexa-workflow-designer\": {\n      \"command\": \"workflow-designer-mcp\",\n      \"args\": []\n    }\n  }\n}\n",
+    "actualCliConfig": "{\n  \"mcpServers\": {\n    \"beehexa-workflow-designer\": {\n      \"type\": \"stdio\",\n      \"command\": \"workflow-designer-mcp\",\n      \"args\": [],\n      \"env\": {}\n    }\n  }\n}\n",
+    "actualCliBytesEqual": false
+  },
+  "codex": {
+    "version": "0.160.0",
+    "status": "supported",
+    "byteEqual": true,
+    "renderedText": "[mcp_servers.beehexa-workflow-designer]\ncommand = \"workflow-designer-mcp\"\nargs = []\n",
+    "actualCliConfig": "[mcp_servers.beehexa-workflow-designer]\ncommand = \"workflow-designer-mcp\"\n",
+    "actualCliBytesEqual": false
+  }
+}
