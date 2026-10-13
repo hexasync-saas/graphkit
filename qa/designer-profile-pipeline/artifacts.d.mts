@@ -20,6 +20,16 @@ export interface VsixMember {
 }
 export function inspectTarArchive(archive: Buffer): ArchiveMeasurement<TarMember>;
 export function inspectVsixArchive(archive: Buffer): ArchiveMeasurement<VsixMember>;
+export interface VsixConsumer {
+  readonly extensionRoot: string;
+  readonly mcpEntry: string;
+  readonly documentFiles: readonly string[];
+  readonly requiredPaths: readonly string[];
+}
+export function prepareVsixConsumer(options: {
+  readonly archivePath: string;
+  readonly workDirectory: string;
+}): Promise<VsixConsumer>;
 export function collectArtifactMeasurements(options: {
   readonly root: string;
   readonly outputDirectory: string;

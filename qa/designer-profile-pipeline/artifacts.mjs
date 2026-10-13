@@ -1,10 +1,10 @@
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
-import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { mkdir, mkdtemp, readFile, readdir, realpath, stat, writeFile } from 'node:fs/promises';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { constants as zlibConstants, gunzipSync, gzipSync } from 'node:zlib';
+import { constants as zlibConstants, gunzipSync, gzipSync, inflateRawSync } from 'node:zlib';
 import { build, version as esbuildVersion } from 'esbuild';
 import { collectPackedConsumerQualification } from './consumerQualification.mjs';
 import { inspectModuleOwnership } from './moduleOwnership.mjs';
@@ -87,8 +87,8 @@ export function inspectTarArchive(archive) {
   return { sha256: hash(archive), compressedBytes: archive.length, unpackedBytes: files.reduce((sum, file) => sum + file.size, 0), files };
 }
 
-/** ZIP central-directory sizes include every shipped member, including manifests/assets. */
-export function inspectVsixArchive(archive) {
+/** Retain member metadata so extraction checks the actual ZIP, not a sanitized filename list. */
+function vsixDirectory(archive) {
   let end = -1;
   for (let offset = archive.length - 22; offset >= Math.max(0, archive.length - 65557); offset -= 1) {
     if (archive.readUInt32LE(offset) === 0x06054b50 && offset + 22 + archive.readUInt16LE(offset + 20) === archive.length) {
@@ -106,7 +106,7 @@ export function inspectVsixArchive(archive) {
     throw new Error('Split/ZIP64/truncated VSIX cannot be measured by this reader.');
   }
   const directoryEnd = offset + directorySize;
-  const files = [];
+  const members = [];
   for (let index = 0; index < count; index += 1) {
     if (offset + 46 > directoryEnd || archive.readUInt32LE(offset) !== 0x02014b50) throw new Error('Invalid VSIX central directory.');
     const compressedSize = archive.readUInt32LE(offset + 20);
@@ -118,11 +118,219 @@ export function inspectVsixArchive(archive) {
       throw new Error('ZIP64 or truncated VSIX member cannot be measured.');
     }
     const name = archive.subarray(offset + 46, offset + 46 + nameLength).toString('utf8');
-    if (!name.endsWith('/')) files.push({ name, size, compressedSize });
+    members.push({
+      name, size, compressedSize,
+      flags: archive.readUInt16LE(offset + 8),
+      method: archive.readUInt16LE(offset + 10),
+      crc: archive.readUInt32LE(offset + 16),
+      mode: archive.readUInt32LE(offset + 38) >>> 16,
+      attributes: archive.readUInt32LE(offset + 38) & 0xffff,
+      localOffset: archive.readUInt32LE(offset + 42),
+    });
     offset += 46 + nameLength + extraLength + commentLength;
   }
-  if (files.length === 0 || offset !== directoryEnd) throw new Error('Empty or inconsistent VSIX directory.');
+  if (members.length === 0 || offset !== directoryEnd) throw new Error('Empty or inconsistent VSIX directory.');
+  return { members, directoryStart: directoryEnd - directorySize };
+}
+
+/** ZIP central-directory sizes include every shipped member, including manifests/assets. */
+export function inspectVsixArchive(archive) {
+  const { members } = vsixDirectory(archive);
+  const files = members.filter(member => !member.name.endsWith('/'))
+    .map(({ name, size, compressedSize }) => ({ name, size, compressedSize }));
+  if (files.length === 0) throw new Error('Empty or inconsistent VSIX directory.');
   return { sha256: hash(archive), compressedBytes: archive.length, unpackedBytes: files.reduce((sum, file) => sum + file.size, 0), files };
+}
+
+const within = (root, path) => {
+  const subpath = relative(root, path);
+  return subpath === '' || (!isAbsolute(subpath) && subpath !== '..' && !subpath.startsWith(`..${sep}`));
+};
+
+function safeMemberName(name) {
+  const parts = name.replace(/\/$/, '').split('/');
+  if (!name || name.includes('\\') || name.includes('\0') || isAbsolute(name)
+      || /^[a-z]:/i.test(name) || parts.some(part => !part || part === '.' || part === '..' || part.includes(':'))) {
+    throw new Error(`Unsafe VSIX member path: ${JSON.stringify(name)}`);
+  }
+}
+
+function zipCrc(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit += 1) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+/** Prepare only the supplied artifact. Runtime admission and stdio probing belong to the caller. */
+export async function prepareVsixConsumer({ archivePath, workDirectory }) {
+  const archive = await readFile(archivePath);
+  // Keep the measurement reader as the archive-format authority used by existing callers.
+  inspectVsixArchive(archive);
+  const { members, directoryStart } = vsixDirectory(archive);
+  const paths = new Map();
+  for (const member of members) {
+    safeMemberName(member.name);
+    const type = member.mode & 0xf000;
+    const directory = member.name.endsWith('/');
+    if ((type !== 0 && type !== (directory ? 0x4000 : 0x8000))
+        || (member.attributes & 0x10) !== 0 && !directory) {
+      throw new Error(`Unsafe VSIX member type (symlink or special file): ${member.name}`);
+    }
+    const key = member.name.replace(/\/$/, '');
+    if (paths.has(key)) throw new Error(`Duplicate VSIX member: ${member.name}`);
+    paths.set(key, directory);
+    const offset = member.localOffset;
+    if (offset + 30 > directoryStart || archive.readUInt32LE(offset) !== 0x04034b50) {
+      throw new Error(`Invalid VSIX local header: ${member.name}`);
+    }
+    const nameLength = archive.readUInt16LE(offset + 26);
+    const extraLength = archive.readUInt16LE(offset + 28);
+    const dataOffset = offset + 30 + nameLength + extraLength;
+    const localName = archive.subarray(offset + 30, offset + 30 + nameLength).toString('utf8');
+    safeMemberName(localName);
+    if (localName !== member.name || archive.readUInt16LE(offset + 8) !== member.method
+        || archive.readUInt16LE(offset + 6) !== member.flags || member.flags & (1 | 64)
+        || ![0, 8].includes(member.method) || dataOffset + member.compressedSize > directoryStart) {
+      throw new Error(`Inconsistent, encrypted or unsupported VSIX member: ${member.name}`);
+    }
+    member.dataOffset = dataOffset;
+  }
+  for (const member of members) {
+    const parts = member.name.replace(/\/$/, '').split('/');
+    for (let count = 1; count < parts.length; count += 1) {
+      if (paths.get(parts.slice(0, count).join('/')) === false) {
+        throw new Error(`VSIX file/directory collision: ${member.name}`);
+      }
+    }
+  }
+  // No member is written until every path, type and local header has passed admission.
+  workDirectory = resolve(workDirectory);
+  let existingParent = workDirectory;
+  for (;;) {
+    try {
+      if (await realpath(existingParent) !== existingParent) throw new Error('VSIX work directory must not traverse a symlink.');
+      break;
+    } catch (error) {
+      if (error?.code !== 'ENOENT') throw error;
+      existingParent = dirname(existingParent);
+    }
+  }
+  await mkdir(workDirectory, { recursive: true });
+  if (await realpath(workDirectory) !== workDirectory) throw new Error('VSIX work directory must not traverse a symlink.');
+  const extractionRoot = await mkdtemp(join(workDirectory, 'vsix-'));
+  for (const member of members) {
+    const target = resolve(extractionRoot, member.name);
+    if (!within(extractionRoot, target)) throw new Error(`VSIX extraction escape: ${member.name}`);
+    const compressed = archive.subarray(member.dataOffset, member.dataOffset + member.compressedSize);
+    const bytes = member.method === 0 ? compressed : inflateRawSync(compressed, { maxOutputLength: Math.max(1, member.size) });
+    if (bytes.length !== member.size || zipCrc(bytes) !== member.crc) throw new Error(`Corrupt VSIX member: ${member.name}`);
+    if (member.name.endsWith('/')) {
+      await mkdir(target, { recursive: true });
+    } else {
+      await mkdir(dirname(target), { recursive: true });
+      await writeFile(target, bytes, { flag: 'wx' });
+    }
+    if (!within(extractionRoot, await realpath(target))) throw new Error(`VSIX real-path escape: ${member.name}`);
+  }
+
+  const extensionRoot = join(extractionRoot, 'extension');
+  const required = new Set();
+  const requirePath = async (base, path, file = true) => {
+    if (typeof path !== 'string' || !path) throw new Error(`Missing VSIX artifact path declaration in ${base}`);
+    const normalized = path.replace(/^\.\//, '');
+    safeMemberName(normalized);
+    const target = resolve(base, normalized);
+    if (!within(extensionRoot, target)) throw new Error(`Unsafe VSIX artifact reference: ${path}`);
+    try {
+      const actual = await realpath(target);
+      if (!within(extensionRoot, actual) || !within(workDirectory, actual)) throw new Error('path leaves the isolated artifact');
+      const metadata = await stat(actual);
+      if (file ? !metadata.isFile() : !metadata.isFile() && !metadata.isDirectory()) throw new Error('wrong file type');
+      required.add(actual);
+      return actual;
+    } catch (error) {
+      throw new Error(`Required VSIX artifact ${relative(extensionRoot, target)} is unavailable: ${errorText(error)}`);
+    }
+  };
+  const readManifest = async base => JSON.parse(await readFile(await requirePath(base, 'package.json'), 'utf8'));
+  const declaredPackage = async (base, manifest, checkFiles = true) => {
+    for (const field of ['main', 'browser', 'icon']) {
+      if (typeof manifest[field] === 'string') await requirePath(base, manifest[field]);
+    }
+    const bins = typeof manifest.bin === 'string' ? [manifest.bin] : Object.values(manifest.bin ?? {});
+    for (const bin of bins) await requirePath(base, bin);
+    const licence = /^SEE LICENSE IN (.+)$/i.exec(manifest.license ?? '')?.[1];
+    if (licence) await requirePath(base, licence);
+    for (const path of checkFiles ? manifest.files ?? [] : []) {
+      if (typeof path !== 'string') throw new Error('Invalid VSIX package files declaration');
+      if (!/[*?{[]/.test(path)) await requirePath(base, path, false);
+      else if (path.endsWith('/**')) await requirePath(base, path.slice(0, -3), false);
+    }
+  };
+  const manifest = await readManifest(extensionRoot);
+  if (typeof manifest.main !== 'string' || typeof manifest.browser !== 'string') throw new Error('VSIX lacks declared Node/browser entries.');
+  await declaredPackage(extensionRoot, manifest, false);
+  // VSCE's installed asset declarations are authoritative; package.files is a packing whitelist.
+  const vsixManifest = await readFile(join(extractionRoot, 'extension.vsixmanifest'), 'utf8');
+  const assets = [...vsixManifest.matchAll(/<Asset\b([^>]*)\/?>/g)].map(match =>
+    Object.fromEntries([...match[1].matchAll(/\b(Type|Path)\s*=\s*(["'])(.*?)\2/g)]
+      .map(attribute => [attribute[1], attribute[3]])));
+  if (!assets.some(asset => asset.Type === 'Microsoft.VisualStudio.Services.Content.Details')) {
+    throw new Error('VSIX lacks its declared consumer documentation asset.');
+  }
+  for (const asset of assets) {
+    if (typeof asset.Path !== 'string' || !asset.Path.startsWith('extension/')) {
+      throw new Error(`Unsafe VSIX asset reference: ${asset.Path}`);
+    }
+    await requirePath(extensionRoot, asset.Path.slice('extension/'.length));
+  }
+  for (const field of ['grammars', 'themes', 'iconThemes', 'productIconThemes', 'snippets']) {
+    for (const contribution of manifest.contributes?.[field] ?? []) await requirePath(extensionRoot, contribution.path);
+  }
+  for (const contribution of manifest.contributes?.jsonValidation ?? []) {
+    if (!/^https?:\/\//.test(contribution.url)) await requirePath(extensionRoot, contribution.url);
+  }
+  for (const container of Object.values(manifest.contributes?.viewsContainers ?? {}).flat()) {
+    if (typeof container.icon === 'string' && !container.icon.startsWith('$(')) await requirePath(extensionRoot, container.icon);
+  }
+  // These are the owned staged runtime's paths, not arbitrary contributed command strings.
+  const commands = new Set((manifest.contributes?.commands ?? []).map(command => command.command));
+  if (commands.has('beehexa.workflowDesigner.installIntellisensePack')) {
+    for (const schema of ['designer-profile.schema.json', 'sample-workflow.schema.json']) {
+      await requirePath(extensionRoot, `assets/intellisense/${schema}`);
+    }
+  }
+  if (commands.has('beehexa.workflowDesigner.startPlayground')) {
+    for (const path of ['dist/playground-bridge-server.cjs', 'assets/playground/index.html',
+      'assets/playground/app.js', 'assets/playground/application.html', 'assets/playground/application.js',
+      'assets/playground/application.css']) await requirePath(extensionRoot, path);
+  }
+  await requirePath(extensionRoot, 'dist/nodePorts.node.js');
+  await requirePath(extensionRoot, 'THIRD-PARTY-NOTICES');
+  const mcpRoot = join(extensionRoot, 'dist/mcp');
+  const mcpManifest = await readManifest(mcpRoot);
+  await declaredPackage(mcpRoot, mcpManifest);
+  await requirePath(mcpRoot, 'THIRD-PARTY-NOTICES');
+  const mcpEntry = await requirePath(mcpRoot, 'dist/stdio.js');
+  const jsonataRoot = join(extensionRoot, 'dist/node_modules/jsonata');
+  const jsonataManifest = await readManifest(jsonataRoot);
+  await declaredPackage(jsonataRoot, jsonataManifest, false);
+  await requirePath(jsonataRoot, 'LICENSE');
+  const resolvedJsonata = createRequire(mcpEntry).resolve('jsonata');
+  if (!within(jsonataRoot, resolvedJsonata)) throw new Error(`VSIX JSONata resolved outside its owned runtime: ${resolvedJsonata}`);
+  await requirePath(jsonataRoot, relative(jsonataRoot, resolvedJsonata));
+  if (commands.has('beehexa.workflowDesigner.installAiToolkit')) {
+    const toolkitRoot = join(extensionRoot, 'dist/ai-toolkit');
+    await declaredPackage(toolkitRoot, await readManifest(toolkitRoot));
+    await requirePath(toolkitRoot, 'THIRD-PARTY-NOTICES');
+  }
+  const documentFiles = members.filter(member => /^extension\/.+\.md$/i.test(member.name))
+    .map(member => resolve(extractionRoot, member.name));
+  for (const document of documentFiles) await requirePath(extensionRoot, relative(extensionRoot, document));
+  return { extensionRoot, mcpEntry, documentFiles, requiredPaths: [...required] };
 }
 
 /** QA only. Builds/archives are produced at invocation, never substituted by historical passes. */

@@ -1268,6 +1268,8 @@ const createGeneration = <TStep extends WorkflowStep>(
   root.setAttribute('role', 'application');
   root.setAttribute('aria-label', `${options.workflow.name || options.workflow.id} workflow designer`);
   root.style.position = 'relative';
+  root.style.width = '100%';
+  root.style.height = '100%';
   root.dataset.hexasyncThemeId = projection.theme.id;
   setCanvasStyle(root, projection.canvasStyle);
   applyViewport(root, options.designer.getCurrentDesign().viewport);
@@ -1278,7 +1280,7 @@ const createGeneration = <TStep extends WorkflowStep>(
   svg.setAttribute('aria-label', `${options.workflow.name || options.workflow.id} workflow routes`);
   svg.setAttribute('width', '100%');
   svg.setAttribute('height', '100%');
-  // The auto-height canvas must not introduce SVG's default 150px inner clip.
+  // Hosts without a definite viewport height must not acquire SVG's default inner clip.
   // The embedding viewport remains responsible for clipping the complete world geometry.
   svg.style.overflow = 'visible';
   const definitions = documentValue.createElementNS(SVG_NAMESPACE, 'defs');

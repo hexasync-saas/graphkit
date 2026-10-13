@@ -55,6 +55,12 @@ The independently installed playground ran without framework peers or an extensi
 
 Own VSIX was installed in the existing editor host with Templates and the obsolete Designer alias disabled for the disposable workspace. Its real toolkit command wrote nothing on preview/cancel, installed project skills only after consent, preserved bytes/mtimes on repeat and skipped duplicate VS Code MCP registration. Its authenticated bridge opened the bundled authoring app, refused unauthenticated authoring assets with HTTP 403, and closed its listener on Stop. The installed VSIX's private MCP executed JSONata successfully with its staged runtime.
 
+The final Story8.15 extended harness copied the normal MCP and VSIX archives into fresh temporary work. Both actual Node runtimes initialized, executed the retained JSONata classification and read all 66 index-advertised URIs, including documents outside resources/list. Their positive directory-read control succeeded; source, BMAD and eight sibling package-file reads each returned ERR_ACCESS_DENIED. Child-process permission was absent. This proves the exercised filesystem admission boundary, not a security container for arbitrary hostile code.
+
+The supplied VSIX resolved 3,680 artifact-local required paths and read/portability-checked 3,644 Markdown consumer files. These are observed counts, not pinned acceptance thresholds. Required document assets are derived from extension.vsixmanifest, not package.files: normal VSCE packaging names its installed document readme.md even though the packing whitelist says README.md. The initial uppercase-path assumption failed the real smoke and was corrected without changing the archive.
+
+The normally rebuilt independent Playground was also exercised outside source: add/connect/move a three-step workflow, dark-theme rendering, native two-file download, staging without active-state mutation, atomic activation and configuration undo/redo. Real browser inspection found and corrected Vanilla's 156px auto-height canvas inside a 600px host; the final artifact's canvas now covers that full host and contains nodes beyond the old 150px SVG boundary. No page errors were observed. Profile/design exports remain data-only and do not contain workflow source; the application supplies that source.
+
 Graphkit's existing root MIT LICENSE is preserved; extracted Designer artifact-local commercial licenses and third-party obligations remain unchanged. No new commercial approval is needed.
 
 ## Pattern sources, not product dependencies

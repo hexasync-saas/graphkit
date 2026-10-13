@@ -2,13 +2,13 @@ import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
-import { mkdtemp, mkdir, readFile, readdir, writeFile, rm, stat, realpath } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, writeFile, rm, stat, realpath, copyFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join, relative, resolve, isAbsolute } from 'node:path';
+import { dirname, join, relative, resolve, isAbsolute, delimiter } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { qualifyPackedManifest } from './packageBoundaries.mjs';
-import { inspectTarArchive, inspectVsixArchive } from './artifacts.mjs';
+import { inspectTarArchive, inspectVsixArchive, prepareVsixConsumer } from './artifacts.mjs';
 import { inspectModuleOwnership } from './moduleOwnership.mjs';
 import { qualifyLicensing } from '../../scripts/lib/artifactLicensing.mjs';
 
@@ -99,8 +99,89 @@ function runtimeUnavailableTrace(response) {
   } catch { return false; }
 }
 
-async function mcpProbe(entry, cwd, logPath, { requestTimeout = 20000, includeResources = true, protocolVersion = '2025-11-25', executable = process.execPath, args = [entry], environment = cleanEnvironment() } = {}) {
-  const child = spawn(executable, args, { cwd, env: environment, stdio: ['pipe', 'pipe', 'pipe'] });
+/** Inspect installed content, not source catalogues or generated provenance. */
+export function assertPortableMcpDocument(uri, text, machinePaths = []) {
+  if (typeof text !== 'string' || !text.trim()) throw new Error(`Missing text body: ${uri}`);
+  const normalized = text.replaceAll('\\\\', '\\');
+  for (const path of machinePaths.filter(path => path && path !== '/')) {
+    const escaped = path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (new RegExp(`(^|[\\s\`"'(=:])${escaped}(?=$|[/\\\\\\s\`"'):,])`, 'm').test(normalized))
+      throw new Error(`Machine-local path in ${uri}: ${path}`);
+  }
+  const machinePath = /(?:^|[\s`"'(=:])((?:[A-Za-z]:[\\/](?!(?:absolute|path)[\\/])|\/(?:home|Users|tmp|config|mnt|workspace|workspaces|build|srv|opt|var|private\/tmp)\/)[^\s`"'<>)}\],;]+)/m.exec(normalized)
+    ?? /(?:^|[\s`"'(=:])((?:\\\\[^\\\s<>]+\\[^\\\s<>]+(?:\\[^\s`"'<>)}\],;]+)?)|file:\/\/\/[^\s`"'<>)}\],;]+)/m.exec(text);
+  if (machinePath) throw new Error(`Machine-local path in ${uri}: ${machinePath[1]}`);
+}
+
+/** The shipped index is Markdown: its counted surface tables carry MIME/access metadata. */
+export function indexedMcpDocuments(text, machinePaths = []) {
+  assertPortableMcpDocument('bwd://index', text, machinePaths);
+  const lines = text.split(/\r?\n/);
+  const start = lines.findIndex(line => /^## Complete addressable surface \(\d+\)$/.test(line));
+  if (start < 0) throw new Error('bwd://index: complete addressable surface missing');
+  const expectedCount = Number(/\((\d+)\)$/.exec(lines[start])[1]);
+  const next = lines.findIndex((line, index) => index > start && /^## /.test(line));
+  const documents = new Map();
+  const cell = value => value.trim().replace(/^`([^`]+)`$/, '$1');
+  for (const line of lines.slice(start + 1, next < 0 ? undefined : next)) {
+    if (!line.startsWith('|')) continue;
+    const cells = line.split('|').slice(1, -1).map(cell);
+    if (cells[0] === 'uri' || cells.every(value => /^:?-+:?$/.test(value))) continue;
+    const [uri, mimeType, access, identity, description] = cells;
+    if (cells.length !== 5 || !/^bwd:\/\/[a-z0-9][a-z0-9/_-]*$/.test(uri ?? '')
+      || !/^[a-z][a-z0-9.+-]*\/[a-z0-9.+-]+$/.test(mimeType ?? '')
+      || access !== 'resources/read' || !identity || !description)
+      throw new Error(`bwd://index: malformed document metadata: ${line}`);
+    if (documents.has(uri)) throw new Error(`bwd://index: duplicate document URI: ${uri}`);
+    documents.set(uri, { uri, mimeType });
+  }
+  if (!documents.has('bwd://index') || documents.size !== expectedCount)
+    throw new Error(`bwd://index: incomplete addressable surface (${documents.size}/${expectedCount})`);
+  // References in later index sections must also resolve, never silently disappear.
+  for (const match of text.matchAll(/bwd:\/\/[^\s`"'<>|)]+/g)) {
+    const uri = match[0].split('#')[0];
+    if (!documents.has(uri)) throw new Error(`bwd://index: unadvertised document link: ${uri}`);
+  }
+  return [...documents.values()];
+}
+
+export function validateMcpDocumentResponse(uri, response, { mimeType, machinePaths = [] } = {}) {
+  const contents = response.result?.contents;
+  if (response.error || response.result?.isError || !Array.isArray(contents) || contents.length !== 1
+    || contents[0]?.uri !== uri || typeof contents[0]?.text !== 'string'
+    || typeof contents[0]?.mimeType !== 'string' || (mimeType && contents[0].mimeType !== mimeType))
+    throw new Error(`Shipped resource did not resolve a matching text body: ${uri}`);
+  assertPortableMcpDocument(uri, contents[0].text, machinePaths);
+  return contents;
+}
+
+/** Execute inside the admitted runtime; unrelated filesystem errors are not permission proof. */
+export function proveMcpRuntimeFilesystem({ positiveFile, checkoutRoot, forbiddenFiles }) {
+  const fs = process.getBuiltinModule('fs');
+  if (!process.permission || process.permission.has('child') || process.permission.has('fs.read', checkoutRoot))
+    throw new Error('MCP runtime filesystem admission missing or overbroad');
+  if (!['source', 'bmad', 'sibling'].every(scope => forbiddenFiles.some(control => control.scope === scope)))
+    throw new Error('Source, BMAD and sibling runtime read controls are required');
+  if (fs.readFileSync(positiveFile, 'utf8') !== 'artifact-directory-read-control')
+    throw new Error('Positive artifact-directory read control failed');
+  const denied = forbiddenFiles.map(control => {
+    try { fs.readFileSync(control.path); }
+    catch (cause) {
+      if (cause.code === 'ERR_ACCESS_DENIED') return { ...control, code: cause.code };
+      throw new Error(`Isolation control did not prove permission denial: ${control.path}: ${cause.code}`);
+    }
+    throw new Error(`Forbidden runtime read succeeded: ${control.path}`);
+  });
+  return { model: 'node-permission', positiveFile, positiveRead: true, denied, childProcessAllowed: false };
+}
+
+async function mcpProbe(entry, cwd, logPath, { requestTimeout = 20000, includeResources = true, protocolVersion = '2025-11-25', executable = process.execPath, args = [entry], environment = cleanEnvironment(), machinePaths = [] } = {}) {
+  const processGroup = process.platform !== 'win32';
+  const child = spawn(executable, args, { cwd, env: environment, detached: processGroup, stdio: ['pipe', 'pipe', 'pipe'] });
+  const stop = signal => {
+    try { if (processGroup && child.pid) process.kill(-child.pid, signal); else child.kill(signal); }
+    catch (cause) { if (cause.code !== 'ESRCH') throw cause; }
+  };
   let stdout = '', stderr = '', partial = '';
   const pending = new Map();
   child.stderr.on('data', bytes => { stderr += bytes; });
@@ -116,6 +197,7 @@ async function mcpProbe(entry, cwd, logPath, { requestTimeout = 20000, includeRe
   });
   const abort = cause => { for (const value of pending.values()) value.reject(cause); };
   child.on('error', abort);
+  child.stdin.on('error', abort);
   child.on('exit', code => abort(new Error(`MCP exited ${code} before answering`)));
   const request = (id, method, params) => new Promise((resolveRequest, reject) => {
     const timer = setTimeout(() => { pending.delete(id); reject(new Error(`${method} timed out`)); }, requestTimeout);
@@ -128,6 +210,9 @@ async function mcpProbe(entry, cwd, logPath, { requestTimeout = 20000, includeRe
   const observations = { launch: { executable, args, cwd }, input: traceInput(), environment: { NODE_PATH: environment.NODE_PATH ?? null, NODE_OPTIONS: environment.NODE_OPTIONS ?? null } };
   try {
     observations.initialized = await request(1, 'initialize', { protocolVersion, capabilities: {}, clientInfo: { name: 'packed-consumer-qualification', version: '1.0.0' } });
+    if (observations.initialized.error || typeof observations.initialized.result?.protocolVersion !== 'string'
+      || !observations.initialized.result.protocolVersion)
+      throw new Error('MCP initialization/protocol negotiation failed');
     child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })}\n`);
     observations.trace = await request(2, 'tools/call', { name: 'bwd_trace_node_rule', arguments: observations.input });
     observations.classified = successfulTrace(observations.trace);
@@ -135,21 +220,31 @@ async function mcpProbe(entry, cwd, logPath, { requestTimeout = 20000, includeRe
       observations.resources = await request(3, 'resources/list', {});
       if (observations.resources.error || !Array.isArray(observations.resources.result?.resources)) throw new Error('MCP resource inventory unavailable');
       observations.resourceReads = [];
-      for (const [index, resource] of observations.resources.result.resources.entries()) {
-        const response = await request(10 + index, 'resources/read', { uri: resource.uri });
-        if (response.error || !Array.isArray(response.result?.contents) || response.result?.contents.some(content => typeof content.text !== 'string')) throw new Error(`Shipped resource did not resolve: ${resource.uri}`);
-        observations.resourceReads.push({ uri: resource.uri, contents: response.result.contents.map(content => ({ ...content, sha256: `sha256:${digest(Buffer.from(content.text))}` })) });
+      const indexResponse = await request(4, 'resources/read', { uri: 'bwd://index' });
+      const indexContents = validateMcpDocumentResponse('bwd://index', indexResponse, { mimeType: 'text/markdown', machinePaths });
+      observations.indexDocuments = indexedMcpDocuments(indexContents[0].text, machinePaths);
+      const advertised = new Map(observations.indexDocuments.map(document => [document.uri, document]));
+      for (const resource of observations.resources.result.resources) {
+        if (!advertised.has(resource.uri) || advertised.get(resource.uri).mimeType !== resource.mimeType)
+          throw new Error(`MCP listed resource absent or inconsistent in index: ${resource.uri}`);
+      }
+      for (const [index, document] of observations.indexDocuments.entries()) {
+        const response = document.uri === 'bwd://index' ? indexResponse
+          : await request(10 + index, 'resources/read', { uri: document.uri });
+        const contents = validateMcpDocumentResponse(document.uri, response, { mimeType: document.mimeType, machinePaths });
+        observations.resourceReads.push({ uri: document.uri, contents });
       }
     }
   } catch (cause) { observations.error = cause.message; observations.classified = false; }
   finally {
     child.stdin.end();
-    child.kill('SIGTERM');
+    stop('SIGTERM');
     await new Promise(resolveExit => {
-      if (child.exitCode !== null) { resolveExit(); return; }
-      const force = setTimeout(() => child.kill('SIGKILL'), 1000);
+      if (child.exitCode !== null || child.signalCode !== null || !child.pid) { resolveExit(); return; }
+      const force = setTimeout(() => stop('SIGKILL'), 1000);
       child.once('exit', () => { clearTimeout(force); resolveExit(); });
     });
+    stop('SIGKILL');
     await writeFile(logPath, `${JSON.stringify({ ...observations, stdout, stderr }, null, 2)}\n`);
   }
   return observations;
@@ -164,108 +259,142 @@ export async function qualifyMcpLaunchOrigin({ entry, installationRoot, checkout
   if (inside(physicalCheckout, physicalEntry)) throw new Error('cached-checkout: server resolves inside the checkout');
   if (!inside(physicalInstallation, physicalEntry)) throw new Error('global-install: server is outside the isolated installation');
   const actualSha256 = digest(await readFile(physicalEntry));
-  if (actualSha256 !== expectedSha256) throw new Error('cached-checkout: installed server differs from the packed artifact');
+  if (expectedSha256 !== undefined && actualSha256 !== expectedSha256) throw new Error('cached-checkout: installed server differs from the packed artifact');
   return { entry: physicalEntry, installationRoot: physicalInstallation, sha256: actualSha256 };
 }
 
-/**
- * Scoped Story 8.6 operation. Callers supply NORMAL packed archives, never repacked manifests.
- * Keep protocol/document probes here so later all-indexed offline qualification extends one harness.
- */
-export async function collectMcpLaunchQualification({ root, outputDirectory, archives }) {
+/** Preparation may inspect inputs; only the spawned MCP runtime receives filesystem admission. */
+export async function collectMcpLaunchQualification({ root, outputDirectory, archives, vsixArchive }) {
   root = await realpath(root);
   outputDirectory = resolve(outputDirectory);
   await mkdir(outputDirectory, { recursive: true });
   const work = await mkdtemp(join(tmpdir(), 'designer-mcp-launch-'));
-  const environment = cleanEnvironment();
-  for (const key of Object.keys(environment)) if (/^npm_config_/i.test(key)) delete environment[key];
-  Object.assign(environment, { HOME: join(work, 'home'),
-    npm_config_cache: join(work, 'cache'), npm_config_prefix: join(work, 'prefix') });
-  await mkdir(environment.HOME, { recursive: true });
-  const run = (executable, args, name) => command(executable, args, work, join(outputDirectory, `${name}.json`), 180000, environment);
   const report = { schemaVersion: 1, cwd: work, controllerNodeVersion: process.version, archives: [], failures: [] };
   try {
     if (inside(root, work) || inside(work, root)) throw new Error('Consumer directory overlaps checkout');
-    for (const archivePath of archives) {
-      const archive = await realpath(archivePath);
-      const extraction = join(work, `archive-${report.archives.length}`);
+    const environment = cleanEnvironment();
+    for (const key of Object.keys(environment)) if (/^npm_config_/i.test(key)) delete environment[key];
+    Object.assign(environment, { HOME: join(work, 'home'), TMPDIR: work, TMP: work, TEMP: work,
+      npm_config_cache: join(work, 'cache'), npm_config_prefix: join(work, 'prefix'),
+      npm_config_userconfig: join(work, 'npmrc'), npm_config_globalconfig: join(work, 'global-npmrc') });
+    await mkdir(environment.HOME);
+    await writeFile(environment.npm_config_userconfig, '');
+    await writeFile(environment.npm_config_globalconfig, '');
+    const run = (executable, args, name) => command(executable, args, work, join(outputDirectory, `${name}.json`), 180000, environment);
+    for (const [index, archivePath] of archives.entries()) {
+      const archive = join(work, `input-${index}.tgz`);
+      await copyFile(await realpath(archivePath), archive);
+      const inventory = inspectTarArchive(await readFile(archive));
+      const memberNames = (await run('tar', ['--quoting-style=literal', '-tzf', archive], `inventory-${index}`)).stdout.trimEnd().split('\n');
+      for (const name of [...inventory.files.map(member => member.name), ...memberNames]) {
+        if (!name.startsWith('package/') || /[\\\u0000-\u001f\u007f]/.test(name)
+          || name.split('/').some(part => part === '..' || part === '.'))
+          throw new Error(`Unsafe packed archive member: ${name}`);
+      }
+      const extraction = join(work, `archive-${index}`);
       await mkdir(extraction);
-      await run('tar', ['-xzf', archive, '-C', extraction], `extract-${report.archives.length}`);
+      await run('tar', ['-xzf', archive, '-C', extraction], `extract-${index}`);
       const manifest = await json(join(extraction, 'package/package.json'));
-      report.archives.push({ path: archive, name: manifest.name, version: manifest.version,
-        sha256: digest(await readFile(archive)), entrySha256: manifest.name === packageName('mcp')
-          ? digest(await readFile(join(extraction, 'package/dist/stdio.js'))) : undefined });
+      report.archives.push({ path: archive, name: manifest.name, version: manifest.version });
     }
     const mcp = report.archives.find(row => row.name === packageName('mcp'));
     if (!mcp) throw new Error('Packed MCP archive missing');
     report.packageVersion = mcp.version;
+    const forbiddenFiles = [{ scope: 'source', path: join(root, 'package.json') }];
+    let bmad;
+    for (let ancestor = root; !bmad;) {
+      const candidate = join(ancestor, '_bmad/config.toml');
+      try { if ((await stat(candidate)).isFile()) bmad = candidate; }
+      catch (cause) { if (cause.code !== 'ENOENT') throw cause; }
+      const parent = dirname(ancestor);
+      if (parent === ancestor) break;
+      ancestor = parent;
+    }
+    if (!bmad) throw new Error('Existing BMAD isolation control file unavailable');
+    forbiddenFiles.push({ scope: 'bmad', path: await realpath(bmad) });
+    for (const sibling of await readdir(dirname(root), { withFileTypes: true })) {
+      if (!sibling.isDirectory() || sibling.name.startsWith('.') || sibling.name === root.split('/').at(-1)) continue;
+      const candidate = join(dirname(root), sibling.name, 'package.json');
+      try {
+        if ((await stat(candidate)).isFile()) forbiddenFiles.push({ scope: 'sibling', path: await realpath(candidate) });
+      } catch (cause) { if (cause.code !== 'ENOENT') throw cause; }
+    }
+    if (!forbiddenFiles.some(row => row.scope === 'sibling')) throw new Error('Existing sibling isolation control file unavailable');
+    // Controller confirms these are real readable paths, not ENOENT mistaken for denial.
+    for (const control of forbiddenFiles) await readFile(control.path);
+    const positiveFile = join(work, 'read-control.txt');
+    await writeFile(positiveFile, 'artifact-directory-read-control');
+    const node = await realpath(process.execPath);
+    const machinePaths = [root, work, process.env.HOME, dirname(dirname(node)), ...forbiddenFiles.map(row => dirname(row.path))];
+    const hook = join(work, 'runtime-admission.cjs');
+    const permissions = ['--permission', `--allow-fs-read=${work}`, `--allow-fs-read=${node}`,
+      `--allow-fs-write=${work}`, '--allow-worker'];
     const identityPath = join(work, 'runtime-identity.json');
-    const identityHook = join(work, 'runtime-identity.cjs');
-    await writeFile(identityHook, `
+    await writeFile(hook, `
 const fs = require('node:fs');
 const path = require('node:path');
-const entry = process.argv[1] && fs.existsSync(process.argv[1]) ? fs.realpathSync(process.argv[1]) : undefined;
-if (entry?.endsWith('/dist/stdio.js')) {
+const { isMainThread } = require('node:worker_threads');
+if (isMainThread) {
+  const proveFilesystem = ${proveMcpRuntimeFilesystem.toString()};
+  const isolation = proveFilesystem(${JSON.stringify({ positiveFile, checkoutRoot: root, forbiddenFiles })});
+  const entry = fs.realpathSync(process.argv[1]);
   const manifest = JSON.parse(fs.readFileSync(path.resolve(path.dirname(entry), '../package.json'), 'utf8'));
-  fs.writeFileSync(${JSON.stringify(identityPath)}, JSON.stringify({ entry, nodeVersion: process.version, executable: fs.realpathSync(process.execPath), cwd: fs.realpathSync(process.cwd()), packageName: manifest.name, packageVersion: manifest.version }));
+  fs.writeFileSync(${JSON.stringify(identityPath)}, JSON.stringify({
+    entry, nodeVersion: process.version, executable: fs.realpathSync(process.execPath),
+    cwd: fs.realpathSync(process.cwd()), packageName: manifest.name, packageVersion: manifest.version,
+    isolation
+  }));
 }
 `);
-    // Observation only: this hook supplies neither package resolution nor application code.
-    // Never project its environment into an admitted client registration.
-    const observedEnvironment = { ...environment, NODE_OPTIONS: `--require=${identityHook}` };
-    // A new npm cache cannot borrow an old checkout. Supplying the absolute packed MCP
-    // archive is the actual npx invocation, not a direct node substitute.
+    const shimDirectory = join(work, 'bin');
+    await mkdir(shimDirectory);
+    const quote = value => "'" + value.replaceAll("'", "'\\''") + "'";
+    await writeFile(join(shimDirectory, 'node'), `#!/bin/sh\nexec ${[node, ...permissions, '--require', hook].map(quote).join(' ')} "$@"\n`, { mode: 0o755 });
+    // npm prepares the clean cache; the package's real env-node bin crosses the runtime boundary.
+    environment.PATH = [shimDirectory, dirname(node), '/usr/bin', '/bin'].join(delimiter);
+    const npxCli = join(dirname(dirname(node)), 'lib/node_modules/npm/bin/npx-cli.js');
+    await stat(npxCli);
     report.npx = await mcpProbe(undefined, work, join(outputDirectory, 'npx-protocol.json'), {
-      executable: 'npx', args: ['-y', mcp.path], environment: observedEnvironment, protocolVersion: '2025-06-18',
+      executable: node, args: [npxCli, '-y', ...report.archives.map(row => `--package=${row.path}`), 'workflow-designer-mcp'],
+      environment, protocolVersion: '2025-06-18', machinePaths,
     });
-    if (report.npx.error) {
-      report.packageExec = await mcpProbe(undefined, work, join(outputDirectory, 'package-exec-protocol.json'), {
-        executable: 'npx', args: ['-y', ...report.archives.map(row => `--package=${row.path}`), 'workflow-designer-mcp'],
-        environment: observedEnvironment, protocolVersion: '2025-06-18',
-      });
-    }
-    const probe = report.npx.error ? report.packageExec : report.npx;
-    if (probe?.initialized) {
-      report.runtime = await json(identityPath);
-      report.runtime.origin = await qualifyMcpLaunchOrigin({
-        entry: report.runtime.entry, installationRoot: work, checkoutRoot: root, expectedSha256: mcp.entrySha256,
-      });
-      if (report.runtime.cwd !== await realpath(work) || report.runtime.packageName !== packageName('mcp')
-        || report.runtime.packageVersion !== mcp.version) throw new Error('Actual npm server identity mismatch');
-      report.runtime.family = [];
-      for (const packed of report.archives) {
-        const consumed = await resolvedPackage(packed.name, dirname(report.runtime.entry));
-        const physical = await realpath(consumed.root);
-        if (physical !== consumed.root || !inside(work, physical) || inside(root, physical))
-          throw new Error(`Packed family origin escaped isolated installation: ${packed.name}`);
-        const archive = inspectTarArchive(await readFile(packed.path));
-        for (const member of archive.files) {
-          const bytes = await readFile(join(physical, member.name.slice('package/'.length)));
-          if (`sha256:${digest(bytes)}` !== member.sha256)
-            throw new Error(`Actual npm runtime differs from packed member: ${packed.name}/${member.name}`);
-        }
-        report.runtime.family.push({ name: packed.name, version: consumed.manifest.version,
-          physicalRoot: physical, archiveSha256: packed.sha256, verifiedMembers: archive.files.length });
+    const admit = async (probe, scope, expectedVersion) => {
+      if (probe.error) throw new Error(`${scope}: ${probe.error}`);
+      if (probe.initialized.result?.protocolVersion !== '2025-06-18')
+        throw new Error(`${scope}: MCP protocol negotiation mismatch`);
+      if (!probe.classified || probe.trace?.result?.content?.length !== 1 || probe.trace.result.content[0].type !== 'text')
+        throw new Error(`${scope}: baseline JSONata trace classification failed`);
+      const runtime = await json(identityPath);
+      runtime.origin = await qualifyMcpLaunchOrigin({ entry: runtime.entry, installationRoot: work, checkoutRoot: root });
+      if (runtime.cwd !== await realpath(work) || runtime.executable !== node || runtime.packageName !== packageName('mcp')
+        || runtime.packageVersion !== probe.initialized.result?.serverInfo?.version
+        || (expectedVersion && runtime.packageVersion !== expectedVersion)) throw new Error(`${scope}: actual server identity mismatch`);
+      return runtime;
+    };
+    report.runtime = await admit(report.npx, 'standalone MCP', mcp.version);
+    if (vsixArchive) {
+      const copiedVsix = join(work, 'input.vsix');
+      await copyFile(await realpath(vsixArchive), copiedVsix);
+      const prepared = await prepareVsixConsumer({ archivePath: copiedVsix, workDirectory: join(work, 'vsix') });
+      report.vsix = { ...prepared, documentReads: [] };
+      for (const file of prepared.documentFiles) {
+        assertPortableMcpDocument(file, await readFile(file, 'utf8'), machinePaths);
+        report.vsix.documentReads.push(file);
       }
-      if (probe.initialized.result.protocolVersion !== '2025-06-18'
-        || !probe.classified || probe.trace.result.content.length !== 1
-        || probe.trace.result.content[0].type !== 'text'
-        || !probe.resourceReads.length
-        || probe.resourceReads.some(row => row.contents.length !== 1))
-        throw new Error('Packed package execution did not meet protocol/tool/resource requirements');
+      await rm(identityPath);
+      report.vsix.probe = await mcpProbe(prepared.mcpEntry, work, join(outputDirectory, 'vsix-protocol.json'), {
+        executable: node, args: [...permissions, '--require', hook, prepared.mcpEntry],
+        environment, protocolVersion: '2025-06-18', machinePaths,
+      });
+      report.vsix.runtime = await admit(report.vsix.probe, 'VSIX MCP');
+      if (report.vsix.runtime.entry !== await realpath(prepared.mcpEntry)) throw new Error('VSIX MCP entry identity mismatch');
     }
-    if (report.npx.error) throw new Error(`literal-absolute-tarball: ${report.npx.error}; retained npx-protocol.json`);
-    if (report.npx.initialized?.result?.protocolVersion !== '2025-06-18') throw new Error('npx protocol negotiation mismatch');
-    if (!report.npx.classified || report.npx.trace?.result?.content?.length !== 1
-      || report.npx.trace.result.content[0].type !== 'text') throw new Error('npx baseline tool must return exactly one successful text part');
-    if (!report.npx.resourceReads?.length || report.npx.resourceReads.some(row => row.contents.length !== 1)) throw new Error('npx resources must return exactly one text part');
   } catch (cause) { report.failures.push(cause.message); }
-  try {
-    await writeFile(join(outputDirectory, 'mcp-launch.json'), JSON.stringify(report, null, 2) + '\n');
-    return report;
-  } finally {
-    await rm(work, { recursive: true, force: true });
+  finally {
+    try { await writeFile(join(outputDirectory, 'mcp-launch.json'), JSON.stringify(report, null, 2) + '\n'); }
+    finally { await rm(work, { recursive: true, force: true }); }
   }
+  return report;
 }
 
 const portableCompile = `

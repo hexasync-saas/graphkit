@@ -8,7 +8,7 @@ import { get } from 'node:http';
 
 const packageRoot = resolve('packages/workflow-designer-playground');
 let scratch: string;
-let manifest: { bin?: Record<string, string> };
+let manifest: { bin?: string | Record<string, string> };
 let executable: string;
 beforeAll(async () => {
   scratch = await mkdtemp(join(tmpdir(), 'playground-artifact-atdd-'));
@@ -18,7 +18,9 @@ beforeAll(async () => {
   if (archives.length !== 1) throw new Error('npm pack did not produce exactly one playground archive');
   execFileSync('tar', ['-xzf', join(scratch, archives[0]), '-C', scratch]);
   manifest = JSON.parse(await readFile(join(scratch, 'package/package.json'), 'utf8'));
-  executable = join(scratch, 'package', manifest.bin?.['workflow-designer-playground'] ?? 'missing-executable');
+  const bin = typeof manifest.bin === 'string' ? manifest.bin : manifest.bin?.['workflow-designer-playground'];
+  if (bin === undefined) throw new Error('Packed playground does not declare its executable');
+  executable = join(scratch, 'package', bin);
 });
 afterAll(async () => { await rm(scratch, { recursive: true, force: true }); });
 

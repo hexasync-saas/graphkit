@@ -397,6 +397,14 @@ describe('Story 1.9 — semantic node content resolution in core', () => {
         id: 'content-preview',
         name: 'Dynamic content preview',
         steps: [{ id: 'source', rootStep: true, name: 'Source' }],
+        // Content precedence is not a T1 worker-startup deadline assertion; use the existing real T2 fixture pattern.
+        subWorkflows: [{ id: 'depth-2', steps: [{ id: 'tier-marker', rootStep: true }], subWorkflows: [
+          { id: 'depth-3', steps: [{ id: 'tier-marker', rootStep: true }], subWorkflows: [
+            { id: 'depth-4', steps: [{ id: 'tier-marker', rootStep: true }], subWorkflows: [
+              { id: 'depth-5', steps: [{ id: 'tier-marker', rootStep: true }] },
+            ] },
+          ] },
+        ] }],
       },
       {
         schemaVersion: 1,

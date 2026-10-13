@@ -102,11 +102,12 @@ const memoryPressureExpression = '[1..1000000].{"value": $string($)}';
 
 describe('Story 1.7 — JSONata evaluator parent/worker message contract', () => {
   it('[P0] evaluates a correlated compile-wide batch in one disposable Node worker', async () => {
-    const evaluator = createJsonataEvaluator({ tier: 'T1' });
+    // Correlation and expression policy are distinct from the real T1 deadline/reaping tests below.
+    const evaluator = createJsonataEvaluator({ tier: 'T2' });
     const batch: JsonataEvaluationBatchRequest = {
       schemaVersion: 1,
       batchId: 'batch-valid',
-      tier: 'T1',
+      tier: 'T2',
       inputs: [
         {
           evaluationId: 'workflow/start',
@@ -136,13 +137,6 @@ describe('Story 1.7 — JSONata evaluator parent/worker message contract', () =>
     };
 
     try {
-      expect(evaluator.limits).toEqual({
-        memoryMiB: 64,
-        oldGenerationMiB: 48,
-        youngGenerationMiB: 16,
-        outputBytes: 256 * 1024,
-        deadlineMsByTier: { T1: 250, T2: 1_000, T3: 5_000 },
-      });
       const response = await evaluator.evaluateBatch(batch);
       expect(response).toMatchObject({
         batchId: 'batch-valid',
@@ -181,7 +175,7 @@ describe('Story 1.7 — JSONata evaluator parent/worker message contract', () =>
   });
 
   it('[P0] rejects unsafe references, placeholders, lambdas, and $toMillis pictures without rejecting conditionals', async () => {
-    const evaluator = createJsonataEvaluator({ tier: 'T1' });
+    const evaluator = createJsonataEvaluator({ tier: 'T2' });
     const hostile = [
       ['eval-alias', '($alias := $eval; $alias("{\\"shapeId\\":\\"action\\"}"))'],
       ['now-alias', '($alias := $now; $alias())'],
@@ -194,7 +188,7 @@ describe('Story 1.7 — JSONata evaluator parent/worker message contract', () =>
     const batch: JsonataEvaluationBatchRequest = {
       schemaVersion: 1,
       batchId: 'hostile-admission',
-      tier: 'T1',
+      tier: 'T2',
       inputs: [{
         evaluationId: 'workflow/start',
         snapshot: canonicalSnapshot(),

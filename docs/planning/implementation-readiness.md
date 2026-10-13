@@ -16,6 +16,15 @@ PR18 latency/host/calibration failures remain honest historical/non-gating obser
 
 Deterministic regeneration succeeded:10 epics,130 total stories,114 active stories,108 completed active stories, six retained unfinished stories and sixteen exclusions. The110 done tracking rows include two epic rows. All150 keys/statuses present before regeneration were preserved; zero changed statuses, zero dropped orphans, zero illegal entries. Expected parser warnings identify the document title and Epic List, not omitted story headings. Selector projection from generation chooses10.1 in-progress and dependency-blocks the other five; `all_done:false`.
 
+## Integrated development completion — 2026-10-13 17:04
+
+All114 active stories are done. Exact shared selector reports `all_done:true`, no eligible, blocked or incomplete stories; all sixteen retired exclusions below remain excluded. Exact8.15 story/artifact selection succeeds and board validation reports no problems. Regeneration preserved all150 keys; only the explicit remaining story was closed, with no orphan removal or illegal status.
+
+Full build, workspace and complete QA typechecks passed. Final unfiltered unit suite passed168 files /2,375 tests. Normally packed standalone and own-VSIX private MCP each served all66 advertised URIs, including38 not listed by resources/list, and denied actual source/BMAD/eight sibling reads. Actual VSIX closure resolved3,680 runtime/assets/legal paths and read3,644 consumer Markdown files; these are observations, not pinned inventory gates.
+
+Normally repacked independent Playground showed Start → Validate Order → Done, a600px canvas filling its host, native data exports, atomic staged import and undo/redo with zero page errors. Profile and instance-design exports do not contain workflow source; the application supplies it. Own final VSIX was installed in the local existing host. Private loopback preview remains at http://127.0.0.1:43196/. No deployment, publication, release, PR, tag or push occurred; historical host/calibration/performance observations are not erased.
+
+
 ## Retained keys and dependency-valid order — pre-acceptance snapshot
 
 - `10-1-extract-designer-into-graphkit` — in-progress; prerequisites: none.
@@ -25,7 +34,7 @@ Deterministic regeneration succeeded:10 epics,130 total stories,114 active stori
 - `10-4-bundle-toolkit-with-own-extension` — in-progress; prerequisites: `10-1-extract-designer-into-graphkit`, `10-2-install-independent-mcp-and-playground`, `10-3-install-graphkit-ai-toolkit-as-plugin-or-skills`.
 - `8-15-prove-installable-artifacts-in-a-directory-with-no-repositor` — backlog; prerequisites: `8-6-launch-the-mcp-server-with-npx-on-a-machine-that-has-no-chec`, `8-11-put-the-consumer-s-prose-inside-the-vsix-and-take-out-what-t`, `8-14-fail-the-build-when-shipped-content-points-outside-its-own-a`, `7-9-serve-every-indexed-document-through-mcp`, `7-10-keep-machine-local-paths-out-of-shipped-documents`, `10-2-install-independent-mcp-and-playground`, `10-3-install-graphkit-ai-toolkit-as-plugin-or-skills`, `10-4-bundle-toolkit-with-own-extension`.
 
-10.2/10.3 and8.6 can each be verified after10.1; normal future execution remains serialized. Parent closes only exact keys whose behavior was actually exercised. Story8.15 remains distinct unfinished all-indexed-document artifact coverage, not publication work.
+At that pre-acceptance snapshot,10.2/10.3 and8.6 were independently verifiable after10.1 and8.15 was the distinct unfinished all-indexed-document artifact story, not publication work. Parent closes only exact keys whose behavior was actually exercised; current completion is recorded separately from these historical rows.
 
 ## Exact preserved retired exclusions
 
@@ -51,7 +60,7 @@ Deterministic regeneration succeeded:10 epics,130 total stories,114 active stori
 Run the bmad-sprint-planning readiness intent against this local SPEC/spine/epics plus the hub board; no publication/approval/provenance/production/performance requirement. Then:
 
 ```sh
-uv run --no-cache .agents/skills/bmad-sprint-planning/scripts/sprint_plan.py generate --epic-file hexasync-ideation-hub/doing/workflow-designer/planning-artifacts/epics.md --status-file hexasync-ideation-hub/doing/workflow-designer/implementation-artifacts/sprint-status.yaml --stories-dir hexasync-ideation-hub/doing/workflow-designer/implementation-artifacts --project workflow-designer --date "10-13-2026 12:00"
+uv run --no-cache .agents/skills/bmad-sprint-planning/scripts/sprint_plan.py generate --epic-file graphkit/docs/planning/epics.md --status-file hexasync-ideation-hub/doing/workflow-designer/implementation-artifacts/sprint-status.yaml --stories-dir hexasync-ideation-hub/doing/workflow-designer/implementation-artifacts --project workflow-designer --date "10-13-2026 12:00"
 uv run --no-cache .agents/skills/bmad-sprint-planning/scripts/sprint_plan.py select --status-file hexasync-ideation-hub/doing/workflow-designer/implementation-artifacts/sprint-status.yaml
 uv run --no-cache .agents/skills/bmad-sprint-planning/scripts/sprint_plan.py validate --status-file hexasync-ideation-hub/doing/workflow-designer/implementation-artifacts/sprint-status.yaml
 ```
