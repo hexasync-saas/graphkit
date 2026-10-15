@@ -4,9 +4,7 @@
   "description": "Installable local-first workflow profile authoring playground and embeddable workspace sessions.",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
-  "bin": {
-    "workflow-designer-playground": "./bin/workflow-designer-playground.mjs"
-  },
+  "bin": "./bin/workflow-designer-playground.mjs",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

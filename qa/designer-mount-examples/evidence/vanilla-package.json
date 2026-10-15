@@ -1,0 +1,24 @@
+{
+  "name": "designer-vanilla-mount",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit --allowJs --checkJs --module nodenext --target es2022 --skipLibCheck vanilla/main.js shared/configuration.js",
+    "build": "node vanilla/build.mjs"
+  },
+  "dependencies": {
+    "@beehexa/workflow-designer-core": "file:/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-core.tgz",
+    "@beehexa/workflow-designer-vanilla": "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vanilla.tgz"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  },
+  "packageManager": "yarn@4.18.0+sha512.fcb8716fe7cd0eece141ffc18b92193a9df9204c1ba83189c288835223fc0bbe64af473bab0d5e9927a7daeb5caf2bb07eb2787cc9338ca040ea125f2a1f2f7e",
+  "resolutions": {
+    "@beehexa/workflow-designer-model": "file:/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-model.tgz",
+    "@beehexa/workflow-designer-profile": "file:/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-profile.tgz",
+    "@beehexa/workflow-designer-core": "file:/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-core.tgz",
+    "@beehexa/workflow-designer-vanilla": "file:/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vanilla.tgz"
+  }
+}

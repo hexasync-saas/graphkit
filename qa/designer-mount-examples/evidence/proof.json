@@ -1,0 +1,3532 @@
+{
+  "sourceCommit": "b57d33a8a7838fc83cc5964593a9688b3d269435",
+  "sourceSha256": {
+    "packages/workflow-designer-core/README.md": "45037b54d4da21a6d83cf2b8d95583d6bf999c25aa9a61a35b555642b5bc8d7b",
+    "packages/workflow-designer-docs/README.md": "cf309b2473d105e7e8eee05005acd5dfd8d38989c2aa341a4d3405a418c12185",
+    "packages/workflow-designer-intellisense/README.md": "a99371749249117aa64f4e7db4702e861608b5971cfcc38c50b49822a7c538ba",
+    "packages/workflow-designer-mcp/README.md": "3c0f3e14bb2437084eba541b7dbce7b84fe15588091fb35b2fe9c363fa39bcbf",
+    "packages/workflow-designer-model/README.md": "6d34a264ab5abe9fa164be3ebc669e43db9757f790f4149f54479db28b71a0e4",
+    "packages/workflow-designer-playground/README.md": "6f6ba8e08e1f3231149a1817eb9266c97d232e763a987e6548b0bcdb4281f386",
+    "packages/workflow-designer-profile/README.md": "f9b5ea47acccf09a9f308dcc16b0f2716ac16593e93d2ce2c96aadac085e8a94",
+    "packages/workflow-designer-react/README.md": "a7061d649981822bda222f483b280c70661584fc9c66e7bc102ba28e19a48fc6",
+    "packages/workflow-designer-sources/README.md": "f970b8c7f2590e0a92388d1cae6acad7679d72b3c3c93d6f805e67326fb05485",
+    "packages/workflow-designer-vanilla/README.md": "3c389273546edda75525b6c9c45df100f8860ce43cc7e7b7153ee340f4a81678",
+    "packages/workflow-designer-vscode/README.md": "cac7ee6179d3ce2d3e0c8e393246e487992e4c166f7662458a629b5a60856144",
+    "packages/workflow-designer-vue/README.md": "c3568ecddcf1178f2812b96e7bf818c341506cd5f47ca049140822da124808fb",
+    "packages/workflow-designer-core/LICENSE": "9475149e76ebe7c0460350ffbb66e2b28f2d96be1f7dc9275f867b2eaad2673b",
+    "packages/workflow-designer-core/package.json": "d0d43f181875c897127d235181f55df8fdab56836297ce84450da8a3b0b066f8",
+    "packages/workflow-designer-core/src/__tests__/builtInThemes.atdd.spec.ts": "dbdcb14ae43fe980a143e189eabb7f409b5b99dca2f9f873ce61f55a5b473f11",
+    "packages/workflow-designer-core/src/__tests__/coreEntrypoint.atdd.spec.ts": "a04108bd72a7a1c4d3f09edf1843a9179feb08a43761b28be569598b7d5d6255",
+    "packages/workflow-designer-core/src/__tests__/customThemeInheritance.atdd.spec.ts": "9b2b66fffbc5b21ec5c900de9336d25b8d073c9b43b5f3306161bf24a6c00287",
+    "packages/workflow-designer-core/src/__tests__/designerProfileContract.atdd.spec.ts": "de13aa714afdb2a8c60fcdda7bbba1fe71a33fa3b52e60d0e51de3051283af4c",
+    "packages/workflow-designer-core/src/__tests__/dynamicStepClassification.atdd.spec.ts": "143bf3ae4026abab2bae0fd12a8856d45ea29aecf67c26fececcfcb36d419253",
+    "packages/workflow-designer-core/src/__tests__/endpointAwareConnectionStyling.atdd.spec.ts": "16aa7721ef06094787094bebfc2320c6270cd35256937357baf91a3b332415df",
+    "packages/workflow-designer-core/src/__tests__/evaluatorFinalizationRace.atdd.spec.ts": "56db4f4a88b98cd7aebade17d26249f6780c2b270c06a40f360f17af34d8a212",
+    "packages/workflow-designer-core/src/__tests__/jsonataEvaluatorMessageContract.atdd.spec.ts": "b8ca273cb7288568992d7414b450d638af95948207dd2bfdb6837f2de04c3f37",
+    "packages/workflow-designer-core/src/__tests__/rendererProjectionSnapshot.atdd.spec.ts": "8072e60e90e88110cd6df53f02e35177b69ff95d9563b8ed0bc86351bb62e902",
+    "packages/workflow-designer-core/src/__tests__/semanticNodeContent.atdd.spec.ts": "9f34e44226878c6f8c94c8f308798cefc24d77647e170053d77e631ee86e3cc5",
+    "packages/workflow-designer-core/src/__tests__/sharedNodeShapes.atdd.spec.ts": "b2eb8a0aa10d4ba9994ed189b145da352a3f0f85b1bf8f725b926609e67eed7d",
+    "packages/workflow-designer-core/src/__tests__/simpleStepClassification.atdd.spec.ts": "7434c9f3b2d29bff7173ec788f2c64715c400057cf4909c674c806dd1da112de",
+    "packages/workflow-designer-core/src/__tests__/themeStylePropertyCoverage.atdd.spec.ts": "45b6f517205d85f8b5d38fd66831fb4c564ed9c3571d981a66c180cc2ee918e9",
+    "packages/workflow-designer-core/src/__tests__/themeStyleRegionDisposition.atdd.spec.ts": "2d4fbfe8367502d73d3f36f0bbb272190d6cbb5b4f134ab80ca2f663ac4649cc",
+    "packages/workflow-designer-core/src/__tests__/themeStyleUnprojectableDiagnostics.atdd.spec.ts": "75572543b0cee0a24e8ea3028e65c7d83b030cf92a1734a6da8da0e5effeaa2b",
+    "packages/workflow-designer-core/src/index.ts": "a0521e8c402bbb350fc9f70a6a272e4fb52873ea8f764cbc1da48a84f871d6d3",
+    "packages/workflow-designer-core/src/jsonataEvaluationTier.ts": "2d968a56595154617f063950a2e8e51baf69f69491662a2a648fd63c3d1e1a39",
+    "packages/workflow-designer-core/src/jsonataEvaluator.ts": "d3f8e1e4f6ac8fa73c249c4f9bba6cafcb357ac7924fd54ec75611962c84f224",
+    "packages/workflow-designer-core/src/packageVersion.ts": "accf82381b48c53098fe49fc3bfce159c58ae7481ab0dd59cf6bcae8c1a49b8d",
+    "packages/workflow-designer-core/src/profileCompiler.ts": "ab6b0a235c423ed0d78c1d2f1ebb21db36947a98ec973f7964ca00860e8c0af8",
+    "packages/workflow-designer-core/src/qaClassificationBudgetObservation.ts": "e06dbdafc8136ac50dd0ab9cd97ff1a5a40aae2f4d61ca77d6fffef404f2df0a",
+    "packages/workflow-designer-core/src/qaPipelineObservation.ts": "fd5cb9f70e6a9f07d9de9f4793de2ae1f1318db8528f639dd33754ff6a423b08",
+    "packages/workflow-designer-core/src/releaseIdentity.ts": "dfed23cb89902a5139013cb57049bc6267269c8f0a6869398d0f66de004feac6",
+    "packages/workflow-designer-core/src/rendererNodeGeometry.ts": "63e81bd74031c17cd0f3a4200d49553b1b0a03b6933fc483593ad71b2cf8b333",
+    "packages/workflow-designer-core/src/rendererProjectionSnapshot.ts": "cd7e1bd900ecc494913a0e023eaca9c54c857f21e6f61aeab0f5ebb9b491b484",
+    "packages/workflow-designer-core/src/rendererScene.ts": "52c8b6ff7386e371974928d87b572a5ba3d45ebbf5af047d926b01068e505ec9",
+    "packages/workflow-designer-core/src/themeStyleContract.ts": "b6b2d992061bfff787284a87cbd1fb035d5276fef052c252932a6b4a247956ea",
+    "packages/workflow-designer-core/src/themeStyleProjection.ts": "0ad22a80b44382b2d0b3500a7bb1d9ad8f7dd95ea9cd5883680e20f565ffdf06",
+    "packages/workflow-designer-core/tsconfig.build.json": "4624d55880653f3f2e983a7ff6816debee6c69235fd07ce81aec784a4fb3cdb2",
+    "packages/workflow-designer-core/tsconfig.json": "e68ebe5c5239de67a7a3971c3ca66b46a736beb6f8323b23c12e96c9ced35a59",
+    "packages/workflow-designer-docs/LICENSE": "9475149e76ebe7c0460350ffbb66e2b28f2d96be1f7dc9275f867b2eaad2673b",
+    "packages/workflow-designer-docs/package.json": "2da9cd4a2c6cc2e6ca1b2cca07dadba4c88d78505bc099e91256b42d039a9c3f",
+    "packages/workflow-designer-docs/release/canonical-guidelines.json": "25caafbcdf732c362a1b4984e376963d6b19c523471374f68a97c828d76c9aff",
+    "packages/workflow-designer-docs/release/diagnostic-catalog-history.json": "719ed82cf9d453a3a9ae266a4ef574c85e5c90ecb65820174b89770f7d8e571a",
+    "packages/workflow-designer-docs/release/diagnostic-reference.md": "73bfd32fc11798b3e47de6f7e7fcce8a15125ec181ed1a432a3ff2dff0c569bc",
+    "packages/workflow-designer-docs/release/public-change-impact.json": "a133bc46d00bb264a304d3f23feba859bbd6de3d367fe35cbb571c5cd75479c6",
+    "packages/workflow-designer-docs/release/vocabulary-reference.md": "d3123e2f4f205d1d55c54b721e6b0bf5c78ae1215201339639b0d8f6f404d624",
+    "packages/workflow-designer-docs/scripts/check-release.mjs": "fac6b8b0646aad3bdf7088513cc4c3873706b3fb860b9871389ecb915149792f",
+    "packages/workflow-designer-docs/scripts/check-version-statements.mjs": "73653e7ca6215c28164178caa4c804e5cdbc7739d4b127e8aa1b53267fb1cb98",
+    "packages/workflow-designer-docs/scripts/lib/diagnosticHistoryBase.d.mts": "843b6b1eac6306c0a1f822d09d7744c7fcd6e74af49a3242782fe87c4004214a",
+    "packages/workflow-designer-docs/scripts/lib/diagnosticHistoryBase.mjs": "36ba4bb999c3a70688dd61b8ee41c8c9299e5f8ddceea7cb25946b0b2deeda7c",
+    "packages/workflow-designer-docs/scripts/lib/hostCommandCodes.mjs": "b983f011c135c389fda033494928ce17d9ac5d8c485fc9ec82f6518d7cfe7b89",
+    "packages/workflow-designer-docs/src/__tests__/canonicalGuidelines.atdd.spec.ts": "61c80107f228ef6445dd85d44823d0dbfc71d524d85962550de1587e340df844",
+    "packages/workflow-designer-docs/src/__tests__/canonicalGuidelines.spec.ts": "235161511b646a05ac9c53e932749f75ade4ac02235e590ecafbe663fc766839",
+    "packages/workflow-designer-docs/src/__tests__/canonicalProfileExamples.schema.spec.ts": "b87bbb13a590bb86ad242e99f8088ed87e0d9fd7c0c501ee55ca12aa1ba1bbb2",
+    "packages/workflow-designer-docs/src/__tests__/consumerDocumentationGlossary.atdd.spec.ts": "0b12b9e1121e053d53858e3f4ebd642117e3eb8650abfaddca68abea6be340a0",
+    "packages/workflow-designer-docs/src/__tests__/consumerDocumentationIndex.atdd.spec.ts": "a16f88806104c57dad1111c898290510320a6c0c05d85be728040bebd0032e1e",
+    "packages/workflow-designer-docs/src/__tests__/consumerDocumentationInstallRoutes.atdd.spec.ts": "15e4f216296fb7c283d01720087f46bfbe83b310f1805645b236a5b1f58bee41",
+    "packages/workflow-designer-docs/src/__tests__/consumerDocumentationNonCodingPath.atdd.spec.ts": "eabdb94bf53c4245018e39e78a9fe86658204d454ba8a78158d68341f49453c2",
+    "packages/workflow-designer-docs/src/__tests__/consumerDocumentationOffline.atdd.spec.ts": "d6cdb7fb3a37c5487aa6de3038c09b75696569af1b40c96149bb88e24aa9b593",
+    "packages/workflow-designer-docs/src/__tests__/consumerDocumentationPackageReference.atdd.spec.ts": "d860b3e25e74281ba7a741310a38b9b6dc92b233a2493962def5558b0cb53980",
+    "packages/workflow-designer-docs/src/__tests__/consumerDocumentationProfileContract.atdd.spec.ts": "631875ed68627c39f88fe40a3e8424746d0db3d2cad91fb5543526f04596b07b",
+    "packages/workflow-designer-docs/src/__tests__/consumerDocumentationQuickstart.atdd.spec.ts": "837e4aa5ed82ab34fb2063926d7a9bb788ae7eecd749026640f6ae4868d4fb1f",
+    "packages/workflow-designer-docs/src/__tests__/consumerDocumentationReactMount.atdd.spec.ts": "9d92ef2eaf280757518318dbc11d7ab17d0cb6c4b875257ad491d3646c4a0e24",
+    "packages/workflow-designer-docs/src/__tests__/consumerDocumentationTechnicalReview.atdd.spec.ts": "cff52ab180e9f3a478aad80f29d00421f1e4d7a0f849130fcaf38a7af2f786c4",
+    "packages/workflow-designer-docs/src/__tests__/consumerDocumentationTroubleshooting.atdd.spec.ts": "4da29090b2953d687e295feca34bdc5442b1e97ded15003bd74b4159035a693c",
+    "packages/workflow-designer-docs/src/__tests__/consumerDocumentationVanillaMount.atdd.spec.ts": "9c7d5ce11dc6ab72d2341aec25db72cba2c19bcc5627497d0d3e5c96728d0450",
+    "packages/workflow-designer-docs/src/__tests__/consumerDocumentationVueMount.atdd.spec.ts": "3c178708517ddf93e232b0a347f659ba018dc8c6ed4519d7005c136092f7e15e",
+    "packages/workflow-designer-docs/src/__tests__/consumerVersionContract.atdd.spec.ts": "b9b50ae1eb9da1a677de0ea2f4d73b05e9724722886ba1902a66909aebc41662",
+    "packages/workflow-designer-docs/src/__tests__/diagnosticCatalogEvolution.atdd.spec.ts": "1ac86773a181f5b2669b64784391f80234fd3eabc5b75e245fda997b6d18e009",
+    "packages/workflow-designer-docs/src/__tests__/generatedReferences.spec.ts": "6f555a1d588949b6c26c797d493e07761679cf6ce3499f5d25256a97c73cbbc9",
+    "packages/workflow-designer-docs/src/canonicalKnowledge.ts": "4bb7bc0c2aff36c69222ada7f5e6dd527ce02d3d4b1240b40b0770bb84bda60c",
+    "packages/workflow-designer-docs/src/canonicalProfileExamples.ts": "56053a89fae9b94eba71b3d0d7c13f264f55f83650b68703f5363fe4332227ac",
+    "packages/workflow-designer-docs/src/canonicalTypeResolution.ts": "97d6619021f44d6f3a87919b41561ee5a0d79357bd3a494032b3ca53f59d5e15",
+    "packages/workflow-designer-docs/src/compileTopicDocuments.ts": "4d470d30606bb2b4ab701a8ff416dbfb0b42360a19bf8a81d33bbf66be74b4df",
+    "packages/workflow-designer-docs/src/consumerDocumentation.ts": "234d9de6ffa3fe243461b468b6e34c4ae818421e5d9ab541d4f0571e0af5bb31",
+    "packages/workflow-designer-docs/src/consumerDocumentationAssets.ts": "f330194dc3d67de7dd5caca8a5d7bafdc05ec548eb300d470e60ae1fc639a2ae",
+    "packages/workflow-designer-docs/src/contracts.ts": "ba6251f542d523b502e50f02ed5f0419d0b9c8da351161168e98c9962fc9b3f5",
+    "packages/workflow-designer-docs/src/diagnosticCatalogHistory.ts": "e75f18b7b6c6d3b8ecf950fff0cf4d7d78535ccad476bcb4cf8901aa9c8e7a3f",
+    "packages/workflow-designer-docs/src/diagnosticGlossary.ts": "7dffa458d9d39e84f2094727b9dd7d07238fd7b36ccb60049454258bd0f11053",
+    "packages/workflow-designer-docs/src/index.ts": "8b94899935a017f5b398cd8c68587658fb92c4bbed273707b15d58bd944ffe05",
+    "packages/workflow-designer-docs/src/integrationContract.ts": "597f1654236f682f843339a42a8eb9a4c5d4f61ebc1d5a8371a1cad1bd612d14",
+    "packages/workflow-designer-docs/src/packageReadmeIndex.generated.ts": "a314fba8a10f4a8e7fab76488044a101e73256b8ee2b63a2f849bfd9ebc30d7d",
+    "packages/workflow-designer-docs/src/packageVersion.ts": "5d041690ea5f89acfd16e8a71dbc35cd7ecdbd6eb47e9445abf7bba1174d914a",
+    "packages/workflow-designer-docs/src/renderDiagnosticReference.ts": "c594dd6284df4df67b2ee1a5ecd1de88a4d5f5d2e8dd99a5f5db81381a2ef0df",
+    "packages/workflow-designer-docs/src/renderGuidelines.ts": "972cc6e50f2c2b5fcd90f23c2cec91c7863cf9f2228893aee7cf07f00744d84f",
+    "packages/workflow-designer-docs/src/renderTroubleshooting.ts": "96ed9d7c62f7455311ab277274186afbdd80bd589f6e464c345e70b8e2762eca",
+    "packages/workflow-designer-docs/src/renderVocabularyReference.ts": "f48a0f7151d67cda337577ff7e67f43b9e07ff19fee4a3b7c6107f8dfcc477d6",
+    "packages/workflow-designer-docs/src/topicRecords.ts": "cfb2bf5575893175ba08ccd20004bdde2b9d368db7193afd63a2dd4d5cd93fc3",
+    "packages/workflow-designer-docs/src/troubleshootingGuidance.ts": "85d4f1ab39b6799fcb1011e4014c0d4dce6739376b9e01a1e16f3c8d2c1bd5e7",
+    "packages/workflow-designer-docs/src/validateDocumentationRelease.ts": "47e3f54f73d6a5def5a2ab2bb01b7cc761329095ab7c93ddc1c496239df2347a",
+    "packages/workflow-designer-docs/tsconfig.build.json": "4624d55880653f3f2e983a7ff6816debee6c69235fd07ce81aec784a4fb3cdb2",
+    "packages/workflow-designer-docs/tsconfig.json": "e68ebe5c5239de67a7a3971c3ca66b46a736beb6f8323b23c12e96c9ced35a59",
+    "packages/workflow-designer-intellisense/LICENSE": "9475149e76ebe7c0460350ffbb66e2b28f2d96be1f7dc9275f867b2eaad2673b",
+    "packages/workflow-designer-intellisense/assets/intellisense/designer-profile.schema.json": "d9177c21c0b3c21d80955722050dbe70e71e5b89f38035df2286bdc24b72bb7d",
+    "packages/workflow-designer-intellisense/assets/intellisense/sample-workflow.schema.json": "b1571bed95611b5b62e0d747f65ad4e90655877eb05e64af9882db4021eea1ef",
+    "packages/workflow-designer-intellisense/package.json": "95a1026c4dfe94b480988d0c59b371595b28314dfcef28ec46bd348a57c6dcc3",
+    "packages/workflow-designer-intellisense/scripts/generate-schemas.mjs": "9ef80d3f31a490e94137650662424d73e44215a033bb5687170f9af819af114c",
+    "packages/workflow-designer-intellisense/src/__tests__/intellisensePack.spec.ts": "7cf608e4b04b2fb2c3b1c199ae7f616f113c548fa42f5db95f0260f7d03e66e1",
+    "packages/workflow-designer-intellisense/src/associationTable.ts": "74c48bb5e8c4e1a3af2987da3310537743a854cab9451eb7a48833bafad33d03",
+    "packages/workflow-designer-intellisense/src/index.ts": "54dbef287c18ddf0701c073ab2c824ed3d4543cf95b06da50a6c91b9c8feb88a",
+    "packages/workflow-designer-intellisense/src/packageVersion.ts": "243f4243978e130613f2bd8802a8bc42350d922ae85adeee4b0a79e17eb0e1a3",
+    "packages/workflow-designer-intellisense/src/settingsMerge.ts": "c29dd471175218bdfc69760747190b2794087e3dd3a33125c4db79f2d69519b1",
+    "packages/workflow-designer-intellisense/src/yamlLanguageService.ts": "ca1a545da7d65cfc55c6ac5629cfb4fafc36efdc36a65eed800ae56292a08f61",
+    "packages/workflow-designer-intellisense/tsconfig.build.json": "4624d55880653f3f2e983a7ff6816debee6c69235fd07ce81aec784a4fb3cdb2",
+    "packages/workflow-designer-intellisense/tsconfig.json": "e68ebe5c5239de67a7a3971c3ca66b46a736beb6f8323b23c12e96c9ced35a59",
+    "packages/workflow-designer-mcp/LICENSE": "9475149e76ebe7c0460350ffbb66e2b28f2d96be1f7dc9275f867b2eaad2673b",
+    "packages/workflow-designer-mcp/evidence/client-matrix.json": "2cbf8cfb82d24faf9fcb73d879d5b3218c7c4f13497b3ae568a778bd1cc6f214",
+    "packages/workflow-designer-mcp/evidence/designer-knowledge-inventory.json": "6a3936274f46a399f58e0e0fc16cf6c5610ee095c7dd06f39fddb1d36d89513a",
+    "packages/workflow-designer-mcp/evidence/fixtures/claude-code.config.json": "d30906f1f76f8d977866569932a989d7a686dcd94881c25baf51036b4036be9c",
+    "packages/workflow-designer-mcp/evidence/fixtures/codex.config.toml": "fc199d3bd435bf6ab758c7850f67dfc4fbe5cb0f829fd8b7d2607ce732c61b1d",
+    "packages/workflow-designer-mcp/evidence/fixtures/cursor.config.json": "26e9fb8a1c9311ab602fbc85068e1b92ceb3e4e4116dde19475cc73193fd6ff9",
+    "packages/workflow-designer-mcp/evidence/fixtures/qwencode.config.json": "6a2bf14ba1193ce9eb65a1c421226756181f84f202a22fe1270048c3c8d65e2e",
+    "packages/workflow-designer-mcp/evidence/fixtures/vscode-copilot.config.json": "ccd376d91a60545d0dbe2f89377847d29ea93b0cbac5b650ccaa3e300708fefe",
+    "packages/workflow-designer-mcp/evidence/fixtures/windsurf.config.json": "2b9b4fcbc35a81d3b4afd3eb9c11794763b6cba3031b924eea7a603d3c94275b",
+    "packages/workflow-designer-mcp/evidence/story-3.2-evidence.json": "bb9f75588556bfdbcc99b3e7f0237d3bef7cf644185a287d197672f3d93fb7ca",
+    "packages/workflow-designer-mcp/evidence/story-3.3-evidence.json": "aa77f065ecf3f8b4d0b190941a61ed4a371a801816cb527fd1deb6f4f67040e1",
+    "packages/workflow-designer-mcp/evidence/story-3.4-evidence.json": "71ca92f050b03dfed835b6792d459338675981c4edf948054d42c84bc85b1ef1",
+    "packages/workflow-designer-mcp/evidence/story-3.5-evidence.json": "ba619949cee2a701a0eeb1f7a29ec417980fc01483522aa8a59e1217160818aa",
+    "packages/workflow-designer-mcp/evidence/workflow-designer-mcp-1ee5fbb7f0f82366d5d64f62374bc353db4cb9e452f421bf77900449f444cab2.tgz": "1ee5fbb7f0f82366d5d64f62374bc353db4cb9e452f421bf77900449f444cab2",
+    "packages/workflow-designer-mcp/evidence/workflow-designer-mcp-6f285916d318a4e1816ea8f42dd885883bc3d9a95c653e5e84b14aa1d06fe0f6.tgz": "6f285916d318a4e1816ea8f42dd885883bc3d9a95c653e5e84b14aa1d06fe0f6",
+    "packages/workflow-designer-mcp/evidence/workflow-designer-mcp-945c072bd24a8c4f0bfe2445ff05310112b0cab7f60488c1613607bdaef539d9.tgz": "945c072bd24a8c4f0bfe2445ff05310112b0cab7f60488c1613607bdaef539d9",
+    "packages/workflow-designer-mcp/evidence/workflow-designer-mcp-aa8ac8dc951d4deb8dd7d88eccd315ac08b9a184d1704eddf229068149fceb18.tgz": "aa8ac8dc951d4deb8dd7d88eccd315ac08b9a184d1704eddf229068149fceb18",
+    "packages/workflow-designer-mcp/evidence/workflow-designer-mcp-ffdebb8a30e9c472bb6fabb17f01215d6fca0cd32118ca9f3d49949deb38e216.tgz": "ffdebb8a30e9c472bb6fabb17f01215d6fca0cd32118ca9f3d49949deb38e216",
+    "packages/workflow-designer-mcp/package.json": "0e6f14371414cef7079996113124866eb09b0f4b4d3d514f3a7f18f50757d185",
+    "packages/workflow-designer-mcp/release-cohort.json": "8ef0b217d3fce66d0bac9642de224dc6844bd07b20a57f5b57693db02ae1976f",
+    "packages/workflow-designer-mcp/scripts/collect-client-evidence.mjs": "a134f26272006afb35df4058878b5d891c491c3eb999350621f2afc045f9b98c",
+    "packages/workflow-designer-mcp/scripts/collect-evidence.mjs": "f85cc7bcdf0c51c1c5df190e08b6c59d839caf5b171e252c21c62d611056a89f",
+    "packages/workflow-designer-mcp/src/__tests__/canonicalExplanationsExamples.atdd.spec.ts": "4814d5ba4f8d8d44f115782c71a2c6a3e8f1146589d331771464c5dcca95f069",
+    "packages/workflow-designer-mcp/src/__tests__/clientMatrixEvidence.spec.ts": "39a05c53ac404c5216f62cecbe2237c5b2f1f1138b215542244253ca7d72572d",
+    "packages/workflow-designer-mcp/src/__tests__/clientMatrixHost.spec.ts": "0dc8cc737e5716bce479300967f50bf1b09ee60e8f068aaccdfe5359e0de0ec8",
+    "packages/workflow-designer-mcp/src/__tests__/clientRegistrationDoctor.atdd.spec.ts": "c33d7a18d98b6b06116ae66d88880754a8b270dc21004ffd3da402ff2dc73589",
+    "packages/workflow-designer-mcp/src/__tests__/clientStory46.atdd.spec.ts": "964364342526ad364055c50041a4d89acd30ed9c8e76274d756dc4a3b5b61246",
+    "packages/workflow-designer-mcp/src/__tests__/clientSupportMatrix.behavior.spec.ts": "b9ae52ffc63c1cff88acda3c0f21b9542e6afd1c0ce6034eecef49aa1bb03c2e",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationConnectivityCanvas.atdd.spec.ts": "d3bda78e5b1282f883de3908cb7b840ca08ea222082e64276c2bca48a112b953",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationContentOverrides.atdd.spec.ts": "815f7bafcf21c53c594c9ddccea5add2bd434111d5611e490700d94499cf5b20",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationDiagnosticsReference.atdd.spec.ts": "818e7c563b6c80b633cf630966b5a0fb1cc11a43855c28ad3608bbb5905ad0b7",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationExtensionReference.atdd.spec.ts": "450fa5f883ef2f2be628f24470d874f6421c8f5ee5be58aa9b1a6dce21c00b40",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationIntellisense.atdd.spec.ts": "721d107a47e47da728c9c4b18c786d7dd6c64eacacb9489a4dbb0e933e2a9932",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationManifest.atdd.spec.ts": "36f5f18c33dfc1dd71c7a35f6814938df842ba95d373b69782a358cfec7016a3",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationMcpContract.atdd.spec.ts": "530c6aca0878e6598c5cc95f0d89b4a356a6cf6371c05840b9cc1899dfe709e9",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationMcpDoctor.atdd.spec.ts": "e87dac0f0d7a9f746653e1b4f50360fec05f256b8266246b2a19aa6bddcc791c",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationOffline.atdd.spec.ts": "683b1fd3c5a36f21f985529a3ff40dbfe00769bbe0401a1a93437af885cbb151",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationPlayground.atdd.spec.ts": "5cc25947a2b14ef3ab4cdc26f6e31d6ccce966032bc0f01725cc1d233e6ed918",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationPracticesExamplesUseCases.atdd.spec.ts": "e5d8142fe5a63ceae795134ba7b34fd3b463a53e8f70ad226a9ba6ba23e42d66",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationProfileFolder.atdd.spec.ts": "6d48ee4b3f3ce58658aff20cfeecac384b0c3a3aca525ee418cee353f32ac44a",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationShapesSizing.atdd.spec.ts": "57c9ab3ceca9d2ce9818d27945bc29a2c6e4dfd8dd85c66419add6c1e143f4f6",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationStylingSemantics.atdd.spec.ts": "e9fd10083d4c2e76a7e905ec7e5ef13ebb91b7614a2cb8e27ca2f3ecb03aeacf",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationTroubleshooting.atdd.spec.ts": "0f18c2d307ff4870f0647aafd9a38682dfafbe2962813ec27d950f44987fd5da",
+    "packages/workflow-designer-mcp/src/__tests__/consumerDocumentationTypeResolution.atdd.spec.ts": "cbee004830b5f0d30df90a9b1cf5b0f942eda839f0af8043d75aa1bb4461cd4d",
+    "packages/workflow-designer-mcp/src/__tests__/documentationCatalogExpectation.ts": "6c25d78aa3b7bcd3f30d9d357c85a161970b022f2361dcaf6624a4c3a1fd3387",
+    "packages/workflow-designer-mcp/src/__tests__/knowledgeIndex.spec.ts": "098cc5331475b1b6903d8e0172116ef27203ec19a5d62128035ced2140c114a6",
+    "packages/workflow-designer-mcp/src/__tests__/knowledgeStory46.atdd.spec.ts": "7dd368ac92460771b3e415e8e2a6afe93c71a0dee34307bbeb9e7ad430ffb183",
+    "packages/workflow-designer-mcp/src/__tests__/launchModes.spec.ts": "b2d6971f32e65eff401cb5d6093a957a664c0dbe07f266be05cd66af34c212be",
+    "packages/workflow-designer-mcp/src/__tests__/measuredSupportPolicy.atdd.spec.ts": "e07cd0bd71746d4a85fe6e4a466cc10897ef25237c7a0cb0a8bafc748ea7e26f",
+    "packages/workflow-designer-mcp/src/__tests__/npxInstallability.spec.ts": "f3d7b19b9d6e7298c2ba17bd75a99a954c7974c24c0e7ef26d480c6d76750e1a",
+    "packages/workflow-designer-mcp/src/__tests__/profileOperationsTracing.atdd.spec.ts": "d8ada965e3ef71e5ce2e1ecc779f40bd50ad6bed164a5a12e40148acc1ec461f",
+    "packages/workflow-designer-mcp/src/__tests__/protocolConformance.atdd.spec.ts": "59c6ef4aab23c27caed5271c07307ef072c7bd0417f97f44d07cc5ab88ac831f",
+    "packages/workflow-designer-mcp/src/__tests__/protocolNegotiation.spec.ts": "86fdc5256b89555ce8171f4db01844131d8d86bb239591f55fed61b211d7f4ea",
+    "packages/workflow-designer-mcp/src/__tests__/protocolNegotiationTransport.spec.ts": "4e591b555ef85dd2adf82f11ecc54bf6c5f25b07195b36f792e58effe6911913",
+    "packages/workflow-designer-mcp/src/clientMatrixEvidence.ts": "b09595c8c99d3e089f00fb84a722c95b4055276e7eeab826c30c12be869d3408",
+    "packages/workflow-designer-mcp/src/clientRegistration.ts": "ccb55f4e18dcad8e33c965250723c503ff0e4423196653371454e628644a5d36",
+    "packages/workflow-designer-mcp/src/configCli.ts": "8847707f7c54d7da99f06018ff389b1e402d548580f24b9ec88e6211e61062ad",
+    "packages/workflow-designer-mcp/src/deferred.ts": "87b82de28190bc357f9f8fcf211832c7f6e1ff1b1511e838b1ffe8a73584bacc",
+    "packages/workflow-designer-mcp/src/index.ts": "9b9ae19b020a2c8731f19aecf4d945942bc2df0e1e7b8538b21e1477d0f061f3",
+    "packages/workflow-designer-mcp/src/knowledgeBase.generated.ts": "aac173aa51c48da57998d14c518883718d4dcca7ac29f72f44ab722d3859f10c",
+    "packages/workflow-designer-mcp/src/packageVersion.ts": "f0e6d02fea3148175f61bea926d85fd547962c35020d2b91e57815bbfafc2c21",
+    "packages/workflow-designer-mcp/src/promptRecipes.ts": "3a7e3dc66659a64947b4ba9eea4c87f84a197f56466d386596e17b6b248cb6de",
+    "packages/workflow-designer-mcp/src/protocolVersion.ts": "09337b363aec2e101b2141e475a519648cb94a8410910c4ac3805382a400506d",
+    "packages/workflow-designer-mcp/src/server.ts": "99be4bc5e4ded135f25b8646e298522e4c742f856cc99baf29f41cea7c658639",
+    "packages/workflow-designer-mcp/src/stdio.ts": "58aeac22659c6ad6fd1885f91a9a751e9fed177a076286e0e734c58c7ea0c25d",
+    "packages/workflow-designer-mcp/src/stdioTransport.ts": "66760e2d2fec3666403049b17bc08cc5e767e552e5d80c301cd7a9b64a6082b4",
+    "packages/workflow-designer-mcp/src/valueGuards.ts": "a3f57d1d135b1ea0fcc333bab835795b339c3f4d7aded0ba7b5108e0103148a7",
+    "packages/workflow-designer-mcp/tsconfig.build.json": "4624d55880653f3f2e983a7ff6816debee6c69235fd07ce81aec784a4fb3cdb2",
+    "packages/workflow-designer-mcp/tsconfig.json": "e68ebe5c5239de67a7a3971c3ca66b46a736beb6f8323b23c12e96c9ced35a59",
+    "packages/workflow-designer-model/LICENSE": "9475149e76ebe7c0460350ffbb66e2b28f2d96be1f7dc9275f867b2eaad2673b",
+    "packages/workflow-designer-model/package.json": "5560723c0abcd35a2c1b7aa54a6c6e5cabc513378358ff0cc96b34e72be34467",
+    "packages/workflow-designer-model/src/__tests__/dashboardFrontendRoutes.atdd.spec.ts": "1e02423b565605cc716bb18ba058cd12b23710027cf527fc55c3252bffe0f89f",
+    "packages/workflow-designer-model/src/__tests__/designerProfileFolderSaveViews.spec.ts": "434f618009e65129de9fcc2cccbba7bdbac021c8cc9163dcc956c33285dcf7b6",
+    "packages/workflow-designer-model/src/__tests__/dialectAdapterSeams.spec.ts": "a0627ef37fb7283e5f20f4c7c530733890a1e7f592e56768c15d81b30d4667ea",
+    "packages/workflow-designer-model/src/__tests__/edgeReadability.atdd.spec.ts": "3d8a0b98c3d8e55e28ea5455b03e78285796325e1d896749695c6b565e170543",
+    "packages/workflow-designer-model/src/__tests__/edgeRouting.atdd.spec.ts": "cf0f4613ae05dcf76743b42f6c46da52f77fa1b00b47ba5d1d540c12370379c0",
+    "packages/workflow-designer-model/src/__tests__/genericGroupsAndSubflows.atdd.spec.ts": "53f00afaaf54064309520627d7a281d5b4c263337055d09ebc6778c347e2ba2e",
+    "packages/workflow-designer-model/src/__tests__/hexasyncWorkflowsRoutes.atdd.spec.ts": "ef80017c60996179d2e57c8af495d7d7e398da6cf73e93ad33f02f235cba028b",
+    "packages/workflow-designer-model/src/__tests__/hostDesignStore.atdd.spec.ts": "484972e9737bc49d01901b1269c9fb31a0426bebed6f7cd3587397e7ba4a4fea",
+    "packages/workflow-designer-model/src/__tests__/hostRegistration.atdd.spec.ts": "35c523ff182ed21fadabd1d7212324ff49aa6ffd3b8f14612bda62c1c98cfc71",
+    "packages/workflow-designer-model/src/__tests__/initialLayout.atdd.spec.ts": "181ea07466914e57ceecda1518bb4d60da742b024bd5f24c0391186a232c8ab4",
+    "packages/workflow-designer-model/src/__tests__/legacyWorkerControlRoutes.atdd.spec.ts": "2b0b5d1cdd293339d2a142245501c39507becacb89e8b5af980fde2b6914c7c0",
+    "packages/workflow-designer-model/src/__tests__/modelFailClosedRegressions.atdd.spec.ts": "2886005d6423804be331fed7bae9aef2be307b39cf8221a4f06cbc256e5d792b",
+    "packages/workflow-designer-model/src/__tests__/neutralDiagnostics.atdd.spec.ts": "159df83f8b1a84a85992b433ca3961e37dca97b484d066e709b25cf616c29ad1",
+    "packages/workflow-designer-model/src/__tests__/neutralWorkflowInput.atdd.spec.ts": "0b18a5dacca4beaeab3189cb4f9b9506e56ae891af23dd4142cc47a0ad29df8a",
+    "packages/workflow-designer-model/src/__tests__/nodeRenderContext.atdd.spec.ts": "ec3ceb4748244a623ac1f90fa22a6b048d3247d03719bb9519c468b742afac19",
+    "packages/workflow-designer-model/src/__tests__/nodeRendering.atdd.spec.ts": "74d7f0a6c990367a190cc9d156c2c8cf16368390d01c4f68e424bcf488b2336e",
+    "packages/workflow-designer-model/src/__tests__/optInBusinessBehavior.atdd.spec.ts": "039f6307816730fc2b3d8fd552fad596fce75a5ce8daf47a7cbc03ce21fcf8c4",
+    "packages/workflow-designer-model/src/__tests__/presentationEditing.atdd.spec.ts": "c97f73f8604a6bd33aadcbb649f0bada1d4102faa528907d6e8b8553aba8fbc1",
+    "packages/workflow-designer-model/src/__tests__/presentationRules.atdd.spec.ts": "72ee927eb88e4202b38195656c432c38ed6e721799cd0035040267d09d466576",
+    "packages/workflow-designer-model/src/__tests__/recursiveStandardNextRoutes.atdd.spec.ts": "21a51a51d9ef93b8ba8a372b21a8169d2b93ff01aa120a499573580939e2e7f8",
+    "packages/workflow-designer-model/src/__tests__/recursiveWorkflowDefinition.atdd.spec.ts": "c1424ac2191cc1253c7ce706293d23d03f9b5be334e8edd55a4ab76ee23d9e2b",
+    "packages/workflow-designer-model/src/__tests__/recursiveWorkflowIdentity.atdd.spec.ts": "eb3f7239c1fb67719106eec56c01bdfa21c240f53b4a548db9a415c2d2c55219",
+    "packages/workflow-designer-model/src/__tests__/restoredDesignLayout.atdd.spec.ts": "6d3d7fa92ba6c0265c085b93467c4914762e9944d7106ae011409a6c9ba69167",
+    "packages/workflow-designer-model/src/__tests__/visualResources.atdd.spec.ts": "638d0b8a7db381e6a3236e2a17dc73981ab5e0313bbd318bdfa6d990285a205d",
+    "packages/workflow-designer-model/src/__tests__/workflowDesign.atdd.spec.ts": "90b199a2727fe856740ef3b8bab6f298ba2bb2290e52d2abd835ccf39e705581",
+    "packages/workflow-designer-model/src/__tests__/workflowDesignRoundTrip.atdd.spec.ts": "b4333c4911b3e4f71085fd6e85290a28756d21daeba6f5d9d4d181cef84d325a",
+    "packages/workflow-designer-model/src/__tests__/workflowDesignStorageIdentity.atdd.spec.ts": "9d3f71a9ca49ad6fc07c119fbce1b75486da4c990037f7cde409918405a57766",
+    "packages/workflow-designer-model/src/__tests__/workflowDesignStores.atdd.spec.ts": "a7fd019eef258e37c884b5707c51f326461c1f67df46ba2742cc13a50d7f071a",
+    "packages/workflow-designer-model/src/__tests__/workflowDesignerFacade.atdd.spec.ts": "e004d63fa4a6299409b882946d8f7b96fd67cc8053da53088c2971366ce29fde",
+    "packages/workflow-designer-model/src/__tests__/workflowEntry.atdd.spec.ts": "208d2318ea250cd4b2bd4072cb6103088b48f379431f5a82c91b24d4d7423758",
+    "packages/workflow-designer-model/src/__tests__/workflowIdentity.atdd.spec.ts": "861af5f2e6c9b59d67d28a3915e0c7d1f724ecbb62c32c5d4b8a5c62fc74159f",
+    "packages/workflow-designer-model/src/__tests__/workflowImmutability.atdd.spec.ts": "76f73d98967655da909e82a853f9c1d2af31307de268eb6a8d6f4b429e6dc938",
+    "packages/workflow-designer-model/src/__tests__/workflowInputErrors.atdd.spec.ts": "d233d095d6f941d21434748874ffbbdbbee46c8ea9b642eb3d1995a866047550",
+    "packages/workflow-designer-model/src/__tests__/workflowInteractionContexts.atdd.spec.ts": "276f63a59490762e404cce3e99efb065ae2c327caf6796713185b3717542250b",
+    "packages/workflow-designer-model/src/__tests__/workflowInteractions.atdd.spec.ts": "3ee22cac0aa4f6cc672d74a794c4f2c587608f1d12910878300ec6f2f1359951",
+    "packages/workflow-designer-model/src/__tests__/workflowNavigation.atdd.spec.ts": "7432e4a92ee0227627f655098b0c90b03d2afa615e29d99ecfc8eda530535e21",
+    "packages/workflow-designer-model/src/__tests__/workflowRouting.atdd.spec.ts": "887b29eb9b696b17289e53aed74c3466a4b38f2009a65945efed3c822d1e8dfc",
+    "packages/workflow-designer-model/src/boundedAdmission.ts": "a3d9617f4e45a4d9f2ec33ff339240fb0c6546040060814696f65c4db67fbc14",
+    "packages/workflow-designer-model/src/contracts.ts": "626ab6704ea9684cdddd5ad32f0bca25a4bfd1ce40bf43b20f05fe6eb8807ebc",
+    "packages/workflow-designer-model/src/dashboardFrontendRoutes.ts": "d3e4dd962cc5667e68bae79a26a62b1d664da5b09229430d90d2ff9ecff826b3",
+    "packages/workflow-designer-model/src/designerDiagnosticCatalog.ts": "ca94d032bb7911b42ddf339f0f6beb21b5a8fdf54f94af5ee2c5239181370617",
+    "packages/workflow-designer-model/src/designerProfileFolderSaveViews.ts": "cc62b15d99ef71d7368ca975676ec0cd95b38f55c232ccaed041630146a1610c",
+    "packages/workflow-designer-model/src/edgeReadability.ts": "405190a5f36126309be9d6b3f55273bdc3c28de8d9c1eb7815dcea8b774859d8",
+    "packages/workflow-designer-model/src/edgeReadabilityKernel.ts": "a148080e23c2a79a3f73aaee3a3557e515b5cd1f14fa0f511cce3d3b31e68454",
+    "packages/workflow-designer-model/src/edgeRouting.ts": "7128de521844f0684a4e960ffb69692444c541eeb7a747dba801b490b805edbc",
+    "packages/workflow-designer-model/src/geometrySnapshot.ts": "512d6126c6c91d85198052feb5b4814389052008d7f1609a6df8af1efff64182",
+    "packages/workflow-designer-model/src/hexasyncWorkflowsRoutes.ts": "81fe74bfb27ba23d1292d4180d8862e31ba2779ed033e3ab0256fc42217e73f0",
+    "packages/workflow-designer-model/src/hostRegistration.ts": "90f78c1fe7650a732b8246a8cbf4b4103666b267c515790e767fc036900a21ed",
+    "packages/workflow-designer-model/src/identity.ts": "1c13fae955f3176ba2ba4e524ec36d9ab2fbfca54e61681d6319f42be871acaa",
+    "packages/workflow-designer-model/src/index.ts": "745c68d666d92a9e8c7563dde5b8d67957d073ebdee957ace3c6cc1789ff970e",
+    "packages/workflow-designer-model/src/initialLayout.ts": "1ed0079553510d90e32cd5789de689b0bca3fad41a2633e3f3914c0adbcef54e",
+    "packages/workflow-designer-model/src/initialLayoutKernel.ts": "8913e343c6d3e72d41d3ca96a74f27d60d38b57f939ad3d6e2b19ba8ac9b56aa",
+    "packages/workflow-designer-model/src/legacyWorkerControlRoutes.ts": "5adc27666a0d0f2f45fbf221b3c467e0c70f59f2c01088d7b9412d17ca5fa591",
+    "packages/workflow-designer-model/src/modelDiagnosticCodes.ts": "0b84d5cea54f6ba2da4aa0ce64f8181c39bff6baaef337bd69c3b39640dbab4d",
+    "packages/workflow-designer-model/src/nodeRenderContext.ts": "1146727915c61ef7923d5c97d6799be268387e61dd3ddeb2375a0eb95e46c086",
+    "packages/workflow-designer-model/src/nodeRendering.ts": "cee17c2dd5bb254958a97b1c90463d85d5f0e6764102d2a5233b967b06d52cf0",
+    "packages/workflow-designer-model/src/normalizeWorkflowInput.ts": "b03aa8c58228e7c51c5df01d0c1c6dc395d3989549d29b29ec5070c1c5e1324e",
+    "packages/workflow-designer-model/src/ownedEdgeReadability.ts": "8b5c32735ac0b06676b90ef1a4bd316082f72af1b2528f267ac579bd6c293ff7",
+    "packages/workflow-designer-model/src/ownedInitialLayout.ts": "b589eaab71e2c5f92acfa11ac2e9528ac9d255e711e6152db65222a200ecad16",
+    "packages/workflow-designer-model/src/ownedLayoutGeometry.ts": "38cb7d35ae1d7104269f2be34f4973f42974d401d6d76c075d19b441d146d5ef",
+    "packages/workflow-designer-model/src/ownedRendererPoint.ts": "24683f5083e1e8fbbed7ffe0dff8d141374e5aae93169a533b5f77e6736ab118",
+    "packages/workflow-designer-model/src/packageVersion.ts": "94a86bad95ae82934159e7af46d51287db6164afa0d76e2321482c266b3790a0",
+    "packages/workflow-designer-model/src/presentationEditing.ts": "a4c282db7581a4929f534d4b897c176bf32f00099e69e81fbdfd2fd3c7db3e91",
+    "packages/workflow-designer-model/src/presentationRules.ts": "80eb2045bd2fd48d154ef592709ec3ec315311d09afec029ea8611d3b09a65ae",
+    "packages/workflow-designer-model/src/releaseIdentity.ts": "4e2c4be7fbcbd99b7adb41f47547baac36c0e44c1d0d9999df591ba181ea020e",
+    "packages/workflow-designer-model/src/routeProvenance.ts": "8d469f55f78bc910ef00cac69b94959cabd9e91388b57e4fe8d3a556b3b9f5aa",
+    "packages/workflow-designer-model/src/standardNextRoutes.ts": "332e4128e06fba856d7ae8f7b9cd39b780e28a82628c3adeeeab945d5798333f",
+    "packages/workflow-designer-model/src/visualResources.ts": "0e714e2c505ee7a12619dfaa631fad228d09372605c9cebef433ef1941c74296",
+    "packages/workflow-designer-model/src/workflowDefinition.ts": "8f628223a3c02ae012390d57981f74abf4d52b57fcb01f35042150e529c93f2b",
+    "packages/workflow-designer-model/src/workflowDesign.ts": "4e6a68c3d2772f301f29448cebc4fd3be2366e84646912524c73f24ad342b1b1",
+    "packages/workflow-designer-model/src/workflowDesignStorageIdentity.ts": "53bc78dcc3c1fbbe25fbb85f5f43e17679406be079087c7a426405348c8fb133",
+    "packages/workflow-designer-model/src/workflowDesignStores.ts": "e44ff450eb19eef055837eaa6940b1f8576ef7b9783ab7474e59abe998c38883",
+    "packages/workflow-designer-model/src/workflowDesignerFacade.ts": "ffc7d6e8eeea3948b2ce21a1f7f2d0cb9406160fb211ebb3f3dc28a86f4a8832",
+    "packages/workflow-designer-model/src/workflowEntry.ts": "81fc6ba6204ff50927d4024326962eb4f9dba51dbececfec38701c13cab43389",
+    "packages/workflow-designer-model/src/workflowIdentity.ts": "2df4955896102ebc38b581d20fb8916828a1f4266ceb018fc6c5f23e4e06f460",
+    "packages/workflow-designer-model/src/workflowInputError.ts": "794d1911939e4a3e815f141bace67063a49b2c702e80cb49773aa4cefe5b8dea",
+    "packages/workflow-designer-model/src/workflowInteractionAvailability.ts": "2d6adcdacb32abcd2ceac5fe836e7766e878d23d7ee2d7469b490d465e45db24",
+    "packages/workflow-designer-model/src/workflowInteractionContexts.ts": "dc60d801d73489925899976df5e191ff12681c09f07e94fb42f4666a3ebe80db",
+    "packages/workflow-designer-model/src/workflowInteractions.ts": "5c735bb9153569d067fb0236940abc07188626a1a7d0e7e93228c36ca420025d",
+    "packages/workflow-designer-model/src/workflowNavigation.ts": "fcef1793c85d0e0f482515f3d25e229bd8e09c00d471ea3fdd95a2e9b8afc5ef",
+    "packages/workflow-designer-model/src/workflowRouting.ts": "41179d2d8a01a992572d63b846288c545beaf521d9df501410dbc01120c3c913",
+    "packages/workflow-designer-model/tsconfig.build.json": "4624d55880653f3f2e983a7ff6816debee6c69235fd07ce81aec784a4fb3cdb2",
+    "packages/workflow-designer-model/tsconfig.json": "8215ba27dbb747cce76659d9b432e4d748286248208bd9164ab75e5df1368d75",
+    "packages/workflow-designer-playground/LICENSE": "9475149e76ebe7c0460350ffbb66e2b28f2d96be1f7dc9275f867b2eaad2673b",
+    "packages/workflow-designer-playground/bin/workflow-designer-playground.mjs": "92b05d999e95431439e7da7ccf0e3d30d484a4f25502b1ca4426d92d51f177d4",
+    "packages/workflow-designer-playground/package.json": "3147fd5fd61f40c1bdfae8bafa628af461ed6ed01eb6145fd12db0b84c34b874",
+    "packages/workflow-designer-playground/scripts/build-application.mjs": "dff88f07928972bd8413ef161a22ddbbc9dc88f79402a0ea0493bcd4b6aba716",
+    "packages/workflow-designer-playground/src/__tests__/accessiblePlaygroundNavigation.atdd.spec.ts": "810a97064accc7192c87d978ccc5320eb2a3b0a9aa6c76719465ecd93b18efe8",
+    "packages/workflow-designer-playground/src/__tests__/atomicFolderWorkspacePermission.spec.ts": "bd5b27ea97190ef551e555f2490ddb5b26ab7c082b05e842335c15ad06a335da",
+    "packages/workflow-designer-playground/src/__tests__/atomicFolderWorkspaceSave.atdd.spec.ts": "cfc7c6ba9abefd166a2dd0c8a7d7641d3cce7ae2ad8a8138a983c0cc294d39ec",
+    "packages/workflow-designer-playground/src/__tests__/canvasGridReachAdapters.atdd.spec.ts": "a49027794468a9cee75b084373679646572060931d8d603b2be6d2125c6a9704",
+    "packages/workflow-designer-playground/src/__tests__/configurationExchange.atdd.spec.ts": "2ab1df3be9a00fd07de5d2a94106c5a54d65705111241dce0eeab60c48f3caca",
+    "packages/workflow-designer-playground/src/__tests__/connectionMarkerReachAdapters.atdd.spec.ts": "bbfe486540d65cf41f0568b1d7b36953becf691b035378acdaabcdd9b2e853fb",
+    "packages/workflow-designer-playground/src/__tests__/connectivityStudioAuthoring.atdd.spec.ts": "6b3d29ae8d8fe00659e690c6d2f88076084b9689523b04b200f66152095247c4",
+    "packages/workflow-designer-playground/src/__tests__/consumerDocumentationPlayground.atdd.spec.ts": "3667ca299e33b4ba945c74d622ca4c571e54cbc30150b1fde7cba568eb344335",
+    "packages/workflow-designer-playground/src/__tests__/consumerDocumentationProfileFolder.atdd.spec.ts": "9234a6e6fe27e4b30a99191179a04e2314a22c7a28c960f8bdb0cba37da30c23",
+    "packages/workflow-designer-playground/src/__tests__/diagnosticError114.fixture.ts": "a1358d928064f25f0566e608c6b355dedae52e6ef9ecc6c55323fd57a205f589",
+    "packages/workflow-designer-playground/src/__tests__/diagnosticErrorReachAdapters.atdd.spec.ts": "f8981b701113c66d8365df38737eac339e1eaff98ecd89e9e0a7849d848da0af",
+    "packages/workflow-designer-playground/src/__tests__/guidelines.spec.ts": "dc23c8f4c3f1224e6fc459235c2b821f7852eea1f99c3e1780d25b55af83174d",
+    "packages/workflow-designer-playground/src/__tests__/hexasyncSourceAdapter.fixture.ts": "64153bf28a2787499413c50936e70fcb0586abb810f03990fa556cf9f6ae40fd",
+    "packages/workflow-designer-playground/src/__tests__/interactionOutline114.fixture.ts": "f175ef5f74d22c3988f8011d30f014cca810daff05172fa55e397dbebe89cc1f",
+    "packages/workflow-designer-playground/src/__tests__/interactionOutlineReachAdapters.atdd.spec.ts": "3e4b2fa7c891852054608f73b587182e10e955300c2c02fcedfe5170aaf8e418",
+    "packages/workflow-designer-playground/src/__tests__/localWorkspacePersistence.atdd.spec.ts": "397e717285008d6e7c5307c406bc4d8cb88f24285036c79b64a44702c8547b02",
+    "packages/workflow-designer-playground/src/__tests__/nodeContentRegionControls.atdd.spec.ts": "9c5385af873cfb94596633ab4ca5f67ac642aad80d3e365351c72e29f9a9aa24",
+    "packages/workflow-designer-playground/src/__tests__/nodeContentRegionPaint.atdd.spec.ts": "c003ee4257ebec89e9829fb772481b6debfa2571e4b5b1f84316936ab8658f8f",
+    "packages/workflow-designer-playground/src/__tests__/nodeContentRegionSurface.atdd.spec.ts": "acb4cf47be90bd2c4a6c02310db9a581be81fdec0a6ec79c62d159aed9132429",
+    "packages/workflow-designer-playground/src/__tests__/nodeContentRegionTransitions.atdd.spec.ts": "0726b48e6442434608ccd5e077dfe4aca15414ad3cf133a0cf9577c1da9d4a9c",
+    "packages/workflow-designer-playground/src/__tests__/nodeContentRegions113.fixture.ts": "a00943d1fd932207114f95c78743e4b73639b69b95945b4eca2fca7151946c15",
+    "packages/workflow-designer-playground/src/__tests__/nodeRuleStudioAuthoring.atdd.spec.ts": "25f359ffef6cd4e04b13259f0e3da243a7f35334a5d5212eae4c17f98de7641f",
+    "packages/workflow-designer-playground/src/__tests__/optionalSourceAdapter.atdd.spec.ts": "dbfd596051849dbdbf998a048363131feb4be5c874f13d7a4212712f5ffe3e03",
+    "packages/workflow-designer-playground/src/__tests__/plainBundlerFolders.atdd.spec.ts": "3d63b84425fe0c1f0752661f863b5795091652aaadea942f39760f793cb72193",
+    "packages/workflow-designer-playground/src/__tests__/playgroundCanvasRenderer.atdd.spec.ts": "cb0619ef68eb2ea8d9562eaa04364796b7e76a768ecb849f8ec0c419f5f6bb10",
+    "packages/workflow-designer-playground/src/__tests__/profileFolderAdapters.atdd.spec.ts": "e573e4a92538ef4462871a092f841783ca1e309175bb093330d2db1a8b7b75f2",
+    "packages/workflow-designer-playground/src/__tests__/profileFolderAtomicPublicationAdapters.spec.ts": "a6986193edac0782189dbb62bdc1b5c24f686932af331ffd7ef03351bc002353",
+    "packages/workflow-designer-playground/src/__tests__/profileFolderSaveViewShapes.spec.ts": "9689ac0cc3ff4e73ed452038a0ef8e5989b43de6b6816dc5b50f79fe58136f37",
+    "packages/workflow-designer-playground/src/__tests__/profileSampleBundles.atdd.spec.ts": "3d16e3ed76ff413e27b941112aef301cb4feca4418bb4383061093f4d43547f2",
+    "packages/workflow-designer-playground/src/__tests__/profileStudios.atdd.spec.ts": "7b1cb97c81f0f5a9e607524b63544023062a920e6220def3f728a2f41a08460c",
+    "packages/workflow-designer-playground/src/__tests__/realWorkflowPlayground.atdd.spec.ts": "dc975af04f2aa2deba44dbcca35ebbc228bbec8643ec2e65e0ab94e4e7424cfb",
+    "packages/workflow-designer-playground/src/__tests__/registeredContentParity.atdd.spec.ts": "8aa3221800aae2113bb2db5bd79799ca796190fccc43064156b405eab495c510",
+    "packages/workflow-designer-playground/src/__tests__/rendererParitySideBySide.atdd.spec.ts": "765a26d728ae9f5a7355f19c0d563dab4f6e56b5bd52fddfb4d4f232804c910d",
+    "packages/workflow-designer-playground/src/__tests__/sampleWorkflowComposition.atdd.spec.ts": "ed30dfc142318877d60717410ddd46d68fbb3f1e3f348c7d9019088d57e0f19e",
+    "packages/workflow-designer-playground/src/__tests__/shapeStudioAuthoring.atdd.spec.ts": "111799bfb78d11fe7bd4da8ea3d76f2c1cd4209e1bad1ed88e44fd0b86be287f",
+    "packages/workflow-designer-playground/src/__tests__/sharedPlaygroundState.atdd.spec.ts": "7e39ff57e7a64070dcb7d534de9f9e5f78519136c752fb32f0fd013e4d27c3b5",
+    "packages/workflow-designer-playground/src/__tests__/story115VisualParityCorpus.fixture.ts": "ee28a821d6df2eaf85934a8875e83a7ea4f3c7bde0310905da89567481fbe4d8",
+    "packages/workflow-designer-playground/src/__tests__/themeStudioAuthoring.atdd.spec.ts": "450a03878bf2281d459d7c944dc9d6ecc5a88ca0154ad99a3eb8e529ce9e2e93",
+    "packages/workflow-designer-playground/src/__tests__/themeStyleRegionsReachAdapters.atdd.spec.ts": "abd35979cb8edae7ac1ff25404ee8a328cce608de48551ca5fe9e7f107ff3209",
+    "packages/workflow-designer-playground/src/__tests__/transactionalWorkspace.atdd.spec.ts": "fe2b46dd91810c045a3b5f72861ff57223a7298deee224b9124346a6b109357a",
+    "packages/workflow-designer-playground/src/__tests__/workflowDesignAuthoring.atdd.spec.ts": "85adcdc308d82e9eb407813e2a46c07b3779360324b63a9b8d43a974bbb7d39e",
+    "packages/workflow-designer-playground/src/__tests__/workspaceHistory.atdd.spec.ts": "2c6b43e7b0bcf473c9c2d0acfdfb0bb645102dd5bed242182f6593d6498b5875",
+    "packages/workflow-designer-playground/src/accessiblePlaygroundNavigation.ts": "50c7a6803ecd36e47a45de550e122ddc801490221401ee5dafdaff82098012be",
+    "packages/workflow-designer-playground/src/application.css": "1b55b57e844b119063cbcb76b3b84411b7e2f3bf00a2a3f0e02fb9aabfa60a8e",
+    "packages/workflow-designer-playground/src/application.html": "fc6f3b66e4a393bb7857a2505bfbd80b781b5e8361145c9bfb114fd537143e29",
+    "packages/workflow-designer-playground/src/application.ts": "63572b8f80fe12c505218fa491d81693c65d715b9b932fb46e85974a699106b6",
+    "packages/workflow-designer-playground/src/atomicFolderWorkspaceSave.ts": "9070a75f4f80c6d376a03f117e704f8ac574aa6de47e5f42099e88f836659fec",
+    "packages/workflow-designer-playground/src/canvasAuthoring.ts": "a5c48a050ce7c208d909733debbba31edaa0c12a20ccb6e2c8a049c9dd0d7f17",
+    "packages/workflow-designer-playground/src/configurationExchange.ts": "c71c63a8c8409f5d567469afd7ed8145fca73c45a5c71c1cc783bbf89021f7b3",
+    "packages/workflow-designer-playground/src/configurationExchangePanel.ts": "46b78b85f4c6a5e01a91eb0d1e0385603787fe4a9b8270499a1bb86a65b0c5ba",
+    "packages/workflow-designer-playground/src/connectivityRuleAuthoring.ts": "dc06d85ddf71327ff35f446079367ccd00fea807aa1594661141ffdf219946e9",
+    "packages/workflow-designer-playground/src/connectivityRuleAuthoringPanel.ts": "1a9778e9164dfbf13b32d5a3db1617f8aadf3ccd6aa0276743a9d931f50618bb",
+    "packages/workflow-designer-playground/src/guidelines.ts": "b33a02d8d7c303f576de2c0b1fa74ebe7c0c1fa8401f4efc8951fcdbd4213874",
+    "packages/workflow-designer-playground/src/index.ts": "c6cfc12840129b78a6042550e9dc6686a90bac9a7bf5bdd951afb0f0b1a92889",
+    "packages/workflow-designer-playground/src/localWorkspacePersistence.ts": "77e15b6e44ab544046096936ed626926f3345c66e418b156f393d52cea684dc0",
+    "packages/workflow-designer-playground/src/nodeRuleAuthoring.ts": "6659734f6ab7a8efee589ed2c5c4d14c7fa3d2c6df2115df5d857aec09c4dcf4",
+    "packages/workflow-designer-playground/src/nodeRuleAuthoringPanel.ts": "0ff9b20a6d2d4781162a168cc5daeb80e40abf469667b51bee8bcbe319b1391b",
+    "packages/workflow-designer-playground/src/ownedData.ts": "59b9b9ed8ed28df18b56b9a6a6ad547f38a8790eb67771251334f20c5f17d5a5",
+    "packages/workflow-designer-playground/src/packageVersion.ts": "821ab2b58c235d9fe47fb8090548d5f1b78568fbcf781967f6f57ce21e40cbb7",
+    "packages/workflow-designer-playground/src/playgroundSession.ts": "2552629b36394523379c01ba8b3b60d0575d6583b9698153798ead787ad237d2",
+    "packages/workflow-designer-playground/src/playgroundSurface.ts": "734998815703d181a31ecd29c173bc2d2c7cc1e5e124dc8500d494b4761d7e4d",
+    "packages/workflow-designer-playground/src/playgroundWorkspace.ts": "761333fd098f28ca1a0794b40deee63ae66f30a280bdbd2577ca06a0747c12d8",
+    "packages/workflow-designer-playground/src/profileBundleCodec.ts": "e6eadd4f53f076419f27c481c1bcfdee7c6ab23504aa56efba0e96be126a31c0",
+    "packages/workflow-designer-playground/src/profileFolderAdapters.ts": "1a2e5842a689e6491e7ca83c7226278e88ca8ceb24d27521127e52d72232b074",
+    "packages/workflow-designer-playground/src/profileFolderAtomicPublicationAdapters.ts": "39ecedda5dd16bf57ff9bd44482d219bb35930f3934930b8eb020d2558ef81f5",
+    "packages/workflow-designer-playground/src/profileFolderSession.ts": "f343f58a22c037124d938f33a044b8dcff7a8821cc751f010762a3956a2c819d",
+    "packages/workflow-designer-playground/src/profileFolderWorkspace.ts": "cb389ee60ae4e433e948a15a7a750f7a995d28b80f5ef8a294cf533c0b7d98ab",
+    "packages/workflow-designer-playground/src/profileSampleBundles.ts": "383baab16abc706fdfaec75c61937d192f66006eb7fd36c5196d27750aad2e02",
+    "packages/workflow-designer-playground/src/profileStudios.ts": "d5395aac5be877b75e15ba4c5f014d6ff70d023d9e9564e9104fbe2ef07cb678",
+    "packages/workflow-designer-playground/src/react.ts": "b994a5deffeee3f8cbc7e2fcf818fd0ec7cbcc5c466ad3b123621d4281d4db0d",
+    "packages/workflow-designer-playground/src/reactPlaygroundAdapters.ts": "fdac940e3c44dc79a347d652681473bedc4318cd58f0fcf6ca19275608b45944",
+    "packages/workflow-designer-playground/src/rendererAdapterSupport.ts": "b40863f86360d4a88d4272708c50129a614d54df5b7409a2ee4a56daa026cb07",
+    "packages/workflow-designer-playground/src/sampleWorkflowComposition.ts": "2338307165ed755fd65c99c4af9d56c78195758eb2c75e6e1dbb736c87707a6b",
+    "packages/workflow-designer-playground/src/shapeAuthoring.ts": "cae29e0ac69dad7da24a54e2449ba6ffb743b756532a3616f342c8bddbc5def0",
+    "packages/workflow-designer-playground/src/shapeAuthoringPanel.ts": "53975951acf505ff335c404d81467ee0b926552b30b4fff7b1dea798538bd26c",
+    "packages/workflow-designer-playground/src/themeAuthoring.ts": "bb300bcd4bd4e304c31610a521666b7ee6fc888d2abd26acd4a031625dac862e",
+    "packages/workflow-designer-playground/src/themeAuthoringPanel.ts": "d0af0faac0d85218ec287b50cd2e0dee32f3320b90ac346e12da2cb23b6bd82c",
+    "packages/workflow-designer-playground/src/vanilla.ts": "555407481b8a61e973eeb602033d71333cb1531b7cb75f0b79858b3a75b4e625",
+    "packages/workflow-designer-playground/src/vanillaPlaygroundAdapters.ts": "c6fc2638439ff4683b317590e888321f17d8dafc577d9ded6e9183b762341a45",
+    "packages/workflow-designer-playground/src/vue.ts": "1489bfc32c1ccf7720d24ea6e9ec570a97ead048a0ae0cfca43717cc899f1e56",
+    "packages/workflow-designer-playground/src/vuePlaygroundAdapters.ts": "fea8eaa11a489a9d70662bb1305f8288091a7c8dff755f91eaba6898efa542d5",
+    "packages/workflow-designer-playground/src/workflowAuthoringPanel.ts": "1d13de428c8b41d14cc689f9210d9c75b98e61f4f4ae98228b154b83ffa2ce89",
+    "packages/workflow-designer-playground/src/workflowFixtures.ts": "0c8675d7bdd82985199487d41822109b61d585f0e0bef87c98c39af7388c5019",
+    "packages/workflow-designer-playground/src/workspaceHistory.ts": "4f7de59e529c5fe3f0dbfd49332981a4a5f634e34807e2cb0bc937caef2edfd2",
+    "packages/workflow-designer-playground/src/workspaceSessionCoordination.ts": "f8bc78ceca0d3fe42d2449c7c8e23f13ff7863288edcec957ff39b15c65c2504",
+    "packages/workflow-designer-playground/tsconfig.build.json": "cd8fec81a5e7d5f092aa0e01d06c37c490576d89b221fb0763fac081395ea068",
+    "packages/workflow-designer-playground/tsconfig.json": "4b2e92999922a5bb565911ce140b87a36a1b3cb553769b3e6dc58b753f825fff",
+    "packages/workflow-designer-profile/LICENSE": "9475149e76ebe7c0460350ffbb66e2b28f2d96be1f7dc9275f867b2eaad2673b",
+    "packages/workflow-designer-profile/package.json": "ff21e1ab6b6e58f8429d2d06add5cda3095b7a8eab0bd32b488f34c8df6274e5",
+    "packages/workflow-designer-profile/src/__tests__/designerProfile.atdd.spec.ts": "7c1e9aab0133a4ab4ba2dd55117ba77b260c3666b4426b7304390f3a7d4bbaa7",
+    "packages/workflow-designer-profile/src/__tests__/designerProfileSchema.spec.ts": "0c8591f50084a099d8eeeb1a30195a77cfb4faa633f0d8ead978d7b73d994ed9",
+    "packages/workflow-designer-profile/src/__tests__/designerProfileYaml.atdd.spec.ts": "d50554c6bacee56a8322a222feb38b0cc2464b87b073c2481edc018ad84a033a",
+    "packages/workflow-designer-profile/src/__tests__/themeStyleResolution.atdd.spec.ts": "0314bed01b71bb8b3ffabe3fa18a8f1f53acafe0178291714c723a53fbadf25a",
+    "packages/workflow-designer-profile/src/catalogBoundary.ts": "237176783e8b0de4b59b72e7d0fb9a5dafd2f34ee74fc0fef080354a257e1f1b",
+    "packages/workflow-designer-profile/src/designerAuthoringVocabulary.ts": "dbea5d816d253b16cc67ff0e8f54ad0a5ba4fa2914d0aa1e0eb1c7d390b881e0",
+    "packages/workflow-designer-profile/src/designerConnectivityRule.ts": "5056438677c0b6db2406780714a2a527992daaf31c17280caf01699293fa7100",
+    "packages/workflow-designer-profile/src/designerDiagnosticCatalog.ts": "681559f3b5c7f780eb40a70b4114b28298991707a7f0408258ed79d5250c5866",
+    "packages/workflow-designer-profile/src/designerNodeRule.ts": "9da35b279c54b8624981fc3fab241057d3df8a1cd787071cc30f0b5613ff5061",
+    "packages/workflow-designer-profile/src/designerProfile.ts": "9caeedbbf9ee646f3c567060ba1598f299bfe44a751551b975fd1758aab7fdb0",
+    "packages/workflow-designer-profile/src/designerProfileSchema.ts": "d9ad9abeda565b054b650ee021a48b6516deaf48eb5c3fe460e0b024adc49318",
+    "packages/workflow-designer-profile/src/designerProfileYaml.ts": "f724430cbb9bf3af32b41567f1eed90bd67fc7451524e56087e6a30088f9d73d",
+    "packages/workflow-designer-profile/src/designerShape.ts": "44b0868af2e98232dc7d8239f1d45ce2b1eca990a97148766e66dad2c131548b",
+    "packages/workflow-designer-profile/src/designerTheme.ts": "b415f22a2835a661a9096f02bb972a1b839675230fd3c7dd0e56cd0d06d0c9a4",
+    "packages/workflow-designer-profile/src/designerThemeStyleDisposition.ts": "f8c7a332bb06ee9a34f8adefcdcfd9f32bd5df918eb1414bba93427c766e1898",
+    "packages/workflow-designer-profile/src/index.ts": "7d36355e974e11d6bfcce195323119c4dc3b02d0fd6b6cb1960889fc19c88835",
+    "packages/workflow-designer-profile/src/packageVersion.ts": "0241b67b90a49940cbcf43a421fb886e773d19b5282cbc709a5e33d18e34676c",
+    "packages/workflow-designer-profile/src/profileBoundaryTraversal.ts": "df6b8df6b6663f948a281025c22b2b0a5e9a817ded2c8c9fe51abb6e7d0310a8",
+    "packages/workflow-designer-profile/src/protocolVersions.ts": "eecb7f221119e7f591e98bc15dafa3b348a1deab4b79cca20a5cef8a383205e6",
+    "packages/workflow-designer-profile/src/qaPipelineObservation.ts": "fd5cb9f70e6a9f07d9de9f4793de2ae1f1318db8528f639dd33754ff6a423b08",
+    "packages/workflow-designer-profile/src/releaseIdentity.ts": "617f3edb0c05ae60a765d66d35778d26753dcccfc6d8b928d93495c47054b68c",
+    "packages/workflow-designer-profile/src/themeFieldVocabulary.ts": "bc73a2407344874f995158836625069b9815a2fb8bb05e67a99dafaa3c63293e",
+    "packages/workflow-designer-profile/tsconfig.build.json": "4624d55880653f3f2e983a7ff6816debee6c69235fd07ce81aec784a4fb3cdb2",
+    "packages/workflow-designer-profile/tsconfig.json": "e68ebe5c5239de67a7a3971c3ca66b46a736beb6f8323b23c12e96c9ced35a59",
+    "packages/workflow-designer-react/LICENSE": "9475149e76ebe7c0460350ffbb66e2b28f2d96be1f7dc9275f867b2eaad2673b",
+    "packages/workflow-designer-react/package.json": "0f1e2e4d6809a240e130298e1ed92813f14fd800cadf88bd22a4dbefd1e29b49",
+    "packages/workflow-designer-react/src/__tests__/reactWorkflowRenderer.atdd.spec.ts": "e299bd4743d24f9f2e79ba49806f01162dd80f065e40f11211886c8c511e885a",
+    "packages/workflow-designer-react/src/index.ts": "d14d33ebace53077b9435f4c5864cefc49a877d4066ef955a9d2c5f682a6b60d",
+    "packages/workflow-designer-react/src/packageVersion.ts": "ccb28f14e0d2d15b0b3951cecc3bdc7468a8115cf5dd6c1f513e43fe3c1f9e9c",
+    "packages/workflow-designer-react/src/qaProjectionObservation.ts": "43a2df65aae7cc9be8bd0fbfca97d65396acbedc5567cf1c0f24d9caf716e1ea",
+    "packages/workflow-designer-react/tsconfig.build.json": "adb02a9e6de9066e6dcae6d60ac68529aa452ac47b013f245aba77c2c94529a5",
+    "packages/workflow-designer-react/tsconfig.json": "905dd6b7d4039d157f8d0e410f14c6d1863b02522e37d74fbbd275e8fba0631c",
+    "packages/workflow-designer-sources/LICENSE": "9475149e76ebe7c0460350ffbb66e2b28f2d96be1f7dc9275f867b2eaad2673b",
+    "packages/workflow-designer-sources/package.json": "747adb7c53fff902f3c2d67b9cb4ce3f6db289ace16418be5c8bcd02f0caad01",
+    "packages/workflow-designer-sources/src/__tests__/fixtures/workflowsAutomationRoutingMismatch.ts": "6e7327a411e50fd6042ae23cdc9117909c10bb1446c8a2b3b9bdd3f62ac2cf42",
+    "packages/workflow-designer-sources/src/__tests__/frontendWorkflowDefinitionAdapter.spec.ts": "6f60f6e7ab602d837c814c8eb773018616bfcfba661f69c683581bec93bc7e4f",
+    "packages/workflow-designer-sources/src/__tests__/vnextNeutralProjection.atdd.spec.ts": "d62e507413535f7630ec04583705d7ce52bec64e57d714171839052015f4bdf4",
+    "packages/workflow-designer-sources/src/__tests__/workerWorkflowDefinitionAdapter.spec.ts": "5b0be00b54cfe4b1bac735d7d9d862d7601f5b85a345938e9be3dabfede9914b",
+    "packages/workflow-designer-sources/src/__tests__/workflowDefinitionAdapter.spec.ts": "b45139c54d6ba46efb8f9a66f8e70f013eeeac39ed55b8deb34c9f22e565440d",
+    "packages/workflow-designer-sources/src/frontendWorkflowDefinitionAdapter.ts": "c891c4592313e8ef6801a4dc6ba5a329eef531329d694a204adbc8ea54bbd407",
+    "packages/workflow-designer-sources/src/hexasync.ts": "1597531f3f9baa4a0d42799850d09eddc7db64954dab0552ce31460ae1b20dd6",
+    "packages/workflow-designer-sources/src/index.ts": "7374adfbd94cf0fa224062f1ddae4e75e64a9f9a856aa9b02a737b3439aa5e71",
+    "packages/workflow-designer-sources/src/workerWorkflowDefinitionAdapter.ts": "0f44d7af3af0aeedb1518cd2c79e896d3975469d25269bcb0add157b3598fb6f",
+    "packages/workflow-designer-sources/tsconfig.build.json": "4624d55880653f3f2e983a7ff6816debee6c69235fd07ce81aec784a4fb3cdb2",
+    "packages/workflow-designer-sources/tsconfig.json": "e68ebe5c5239de67a7a3971c3ca66b46a736beb6f8323b23c12e96c9ced35a59",
+    "packages/workflow-designer-vanilla/LICENSE": "9475149e76ebe7c0460350ffbb66e2b28f2d96be1f7dc9275f867b2eaad2673b",
+    "packages/workflow-designer-vanilla/package.json": "7ffdcebde35dffc052c913df4ee82e3985beea37d4f759bd113f289a08557d76",
+    "packages/workflow-designer-vanilla/src/__tests__/vanillaWorkflowRenderer.atdd.spec.ts": "e78d83c43219032d69dfe2d305d6525d66cb1fee97a2226a891b717edefd2cb9",
+    "packages/workflow-designer-vanilla/src/index.ts": "36fd7bb7a558dcfa46908436cbb2cc7d143700f60bb100cc134ad5432853ac01",
+    "packages/workflow-designer-vanilla/src/packageVersion.ts": "298be145cd1360b364900c2edbdc50f48ed306cd6c9b0726fbcfbb6b6d1b188e",
+    "packages/workflow-designer-vanilla/src/qaProjectionObservation.ts": "43a2df65aae7cc9be8bd0fbfca97d65396acbedc5567cf1c0f24d9caf716e1ea",
+    "packages/workflow-designer-vanilla/tsconfig.build.json": "cd8fec81a5e7d5f092aa0e01d06c37c490576d89b221fb0763fac081395ea068",
+    "packages/workflow-designer-vanilla/tsconfig.json": "4b2e92999922a5bb565911ce140b87a36a1b3cb553769b3e6dc58b753f825fff",
+    "packages/workflow-designer-vue/LICENSE": "9475149e76ebe7c0460350ffbb66e2b28f2d96be1f7dc9275f867b2eaad2673b",
+    "packages/workflow-designer-vue/package.json": "7ede57d856836c47747bb92942669417b64e5466e9c621b2e54615d18ed804f4",
+    "packages/workflow-designer-vue/src/__tests__/vueWorkflowRenderer.atdd.spec.ts": "cdc23edb2aea9e4622a6c01bf902fa1dd1f0cd5409ca92e1ddbc14383be01225",
+    "packages/workflow-designer-vue/src/index.ts": "1964a766b6db6bb75c8ce09d679245f6eeabbab5978751ba69a104f2972103d6",
+    "packages/workflow-designer-vue/src/packageVersion.ts": "82564829945969d88f128835399121fd69f15fa5594c4cd09642acf1a871e28a",
+    "packages/workflow-designer-vue/src/qaProjectionObservation.ts": "43a2df65aae7cc9be8bd0fbfca97d65396acbedc5567cf1c0f24d9caf716e1ea",
+    "packages/workflow-designer-vue/tsconfig.build.json": "4624d55880653f3f2e983a7ff6816debee6c69235fd07ce81aec784a4fb3cdb2",
+    "packages/workflow-designer-vue/tsconfig.json": "ffa5531f7850f86b41ab0f7880b604ec5d3e35fbd7065d6b35590c43de84bad6",
+    "examples/workflow-designer/shared/configuration.js": "fc65a805e945ef401803c7291ee097002698824bef4c52b069211fbf446252bd",
+    "examples/workflow-designer/shared/designer.yaml": "056011577150be40dffe444239aac8d87dc589f647ffcfca9cfe2d7b72168a26",
+    "examples/workflow-designer/shared/workflow-design.json": "160ac3372bce3af3fefa56230c9603f4f26329de15ad3c4f4d400d74ae521d76",
+    "examples/workflow-designer/shared/workflow.json": "3961f3be80f1a9e82aa97c1a2c4b05c9574b10b989e85294cf814c8f9617c157",
+    "examples/workflow-designer/vue/build.mjs": "fbff63e82227148363f246b252371a7afdfe8c882ae0e442daa55cd1effc3e5b",
+    "examples/workflow-designer/vue/index.html": "2a4ed30a10671fdf95a23f32f6dfdae24b3219a9ce16f9eb0fd688036a1984fc",
+    "examples/workflow-designer/vue/main.js": "b5fa5f52d2abbd7eb997059976e7c7f29a7c450eece04bb85eabaddec31925de",
+    "examples/workflow-designer/vue/package.json": "e1c5c3ada60b17cdc97f0654be7430c048b7c14881f3cedd061d34ab1d812bf4",
+    "examples/workflow-designer/react/build.mjs": "d303c5d01c6261bdf780f4e52169e9c0c6e32523d5cd0d230231eb1a9e4e3cbf",
+    "examples/workflow-designer/react/index.html": "4c69fae11cfac7a022253cb05b9d861dc1762c385767c20a5f44b1232fb89005",
+    "examples/workflow-designer/react/main.js": "f6ebf2dbbb290438350b93a875f383080258fe3431cbe5a8b1c41d567e5f6286",
+    "examples/workflow-designer/react/package.json": "937ccc4e92667b8a110759a593eeb45549fbc1cd692cfc51479d51ff5b182d85",
+    "examples/workflow-designer/vanilla/build.mjs": "d483d73ee94fbd56269ee6997751470088121376edb7fdfe680fcf99bfeeaa87",
+    "examples/workflow-designer/vanilla/index.html": "b6e04b292646780f19ddd5a4092cafa5e042921168c4438c135f49eb42fd9ec3",
+    "examples/workflow-designer/vanilla/main.js": "57a02dd647aafd8ce78755c41f0a374d0fc08d010704e6a5ef02456646f676b4",
+    "examples/workflow-designer/vanilla/package.json": "bb756ddc066ec19e8e1d0430c1e1e9db2d87c39ee8660a030219423f3bb25f6b",
+    "scripts/verify-designer-mount-examples.mjs": "a48815eaeec897af66aaa0d2e0698aae149ac142ebdaaaaa25fd5d65c1895ced",
+    "CHANGELOG.md": "50a59404acddedc8829ebc7d198cd5752c08d08fa8fa2b8501eaf39ab15bb921",
+    ".github/workflows/designer-profile-pipeline.yml": "e871c2b387a37f6a4e0b370cd154da634ab0cee224342999c0047d08ef8dcc02",
+    "test/designerMountExamples.atdd.spec.ts": "b9e4bcef8daf35e8fe0c294a32d41d63af845c1f59747c2e4d9e68bf08ba280b",
+    "LICENSE-WORKFLOW-DESIGNER": "9475149e76ebe7c0460350ffbb66e2b28f2d96be1f7dc9275f867b2eaad2673b",
+    "config/elk-source-provenance.json": "cc2e211c88401ad3e9b8f744575be7890fb620bef03e764e03cb16727aac6f80",
+    "config/knowledge-non-step-field-authority.json": "2a3e08ca0eb5e4140144ed0b063b868cd2439e54f83e228e72e0464603ef47d7",
+    "config/public-knowledge-evidence.json": "b3243ae254f8d0017acb642630280d88d81e0441c2619aec1c0e606a21f754f5",
+    "config/upstream-parity.json": "70b7a5a02174e8a753d5567b15e7035f0e3a32b9abd45a292df482fd770f1035",
+    "package.json": "e9aa3318221cf2cacd09ea6a6be904ad97ccc3bf4c4961c5e473cb581b89812c",
+    "scripts/assemble-elk-corresponding-source.mjs": "cf63cf852f6f9756c190337a4e061d0a8db97aebd4fd3bb380cc8b1938635ab3",
+    "scripts/build-agent-tools.mjs": "bda5d73400a5945cb4a01f953637aa308e252c79d91335b837d10d111908eb64",
+    "scripts/build-ai-examples.mjs": "06286e442c271eec1b0d6f92fc465aa076f5e6417ceef8a1ea259af03b850c04",
+    "scripts/build-ai-index.mjs": "95e025319f235ac8574cc7c4d054abaf74afac372cd26d0f8b2c4c0b3ebe4291",
+    "scripts/build-asset-readme.mjs": "908ed41950dd9ece30ffcad363ea2663b598463870d3923069f360f1ae033b4e",
+    "scripts/build-designer-knowledge-survey.mjs": "57b0a4227ee11d70e046c39f979cf56db5240636260e24d1459b8fc043c5285b",
+    "scripts/build-designer-package.d.mts": "8935183ecfacec82ef79a3749d1cb56f80aa0393c146f547e6a4d0e8bb3fe943",
+    "scripts/build-designer-package.mjs": "149faf025b747ddb540927120eacc21c6e3f56120209e134c5c88a8b14e60a85",
+    "scripts/build-knowledge-artifact-survey.mjs": "05b47e612fcb40058c508045971049d8cc2beac5b85178d4e9c3cd193523a505",
+    "scripts/build-knowledge-fields.mjs": "4478e09617e89ae3532b5498a5c8e2af1316bbb7e01d1c22d2992ec52d2c87d1",
+    "scripts/build-prose.mjs": "c99f6d995613d7ae67c27a010bff5adb862f2312e8806f36a60cb6f3ea3d97b1",
+    "scripts/build-public-knowledge.mjs": "36f88678d13174f9971a3f689667d2eea383b651fc457e38e9c7bff2461a11cd",
+    "scripts/check-asset-version.mjs": "f03955361fd83c6d4740489c89fbe9b79e0cbd53ab58b92902985203616b4fac",
+    "scripts/check-bmad-boundary.mjs": "cf25a3032239806523a4550e3ead1636de295fd38704b66e7ee10caba4a2030f",
+    "scripts/check-consumer-entry-frameworks.mjs": "7746409fe5f97b254666c28ad2ca273afdcf5d583765059b182939b27c1e12d5",
+    "scripts/check-coverage.mjs": "02fd577c218965d117b7e6e10a6dad3b6327c888d1ef8119a6a3853d884802c7",
+    "scripts/check-dependabot-alerts.d.mts": "3e2fa03c28e10f4ab31bc147399501a010e40992a9c8b94ca827a20e152514a6",
+    "scripts/check-dependabot-alerts.mjs": "80ed0b891ac4c79a3023781a0a5132a487f83bdae3a78b2f97c8c0cc29dceca0",
+    "scripts/check-designer-api-stability.mjs": "3f6d26fa11a9400442e7a68555685cdfa9d637eeac42259e11e3f8f942fcb8f4",
+    "scripts/check-designer-knowledge-contract.mjs": "1ec7e4a9617ea305c1e5e322383f398fe9a688e7ef8f4b7ee0a9f8c8dbb50f8c",
+    "scripts/check-failure-modes.mjs": "309485455441a97d872eb79006334c98fe745561a528154d7b83c8960bc26832",
+    "scripts/check-jsonata-review.d.mts": "a783656f669bc9d1b87b566889dbe12f54d5ade9d2d29a095fd2984b24b23826",
+    "scripts/check-jsonata-review.mjs": "aa6093e2945ce4dcc8ea0945a23d32d7c6adcb2f2bdb30fdc58de690ee511589",
+    "scripts/check-knowledge-artifact-contract.mjs": "40669f7a06cb7a5c26c7b41a28acdb0033bf2eabcec472af0633215b0e6cfaef",
+    "scripts/check-knowledge-tool-inputs.mjs": "e54d85a99f8f8296c643d4947f3cc08186ca7f706ced370ecda3482b51eaa6db",
+    "scripts/check-license-scope.mjs": "3d6692a4fea88bafd828518e5d3243eff2ef79b520ff45bda24cd8fee966ce0a",
+    "scripts/check-shipped-deps.mjs": "61b74298a697d42e90baa1decc75b36294e2ed71e8d6dba0e76e7370498152f5",
+    "scripts/check-upstream-parity.mjs": "2b8397f015aa1e622340c83777d038009c776f14e1c1999d3dc3cca3381820de",
+    "scripts/check-web-bundle.d.mts": "beb03a0b6d765161d75975944bb67a4616dc1f03d4976093345fe2baf1c53530",
+    "scripts/check-web-bundle.mjs": "53bb3d6977354ceea0006ce17a0fcd1e0d3d8e595a87669900e0465f065c8b7f",
+    "scripts/contract-version-guard.mjs": "2fc36252341c7f5e4307151e3fe95097958315af858833bfc41ea63d6892cf92",
+    "scripts/extract-corresponding-source-offline.py": "e7817dcac96bcba06b00604fba6d31c6e5cd7055089dd690d539993a2b81476e",
+    "scripts/generate-designer-licensing.d.mts": "a71e4829039caa516cf6f98c2eba7038166e5334a02740b08748f92466c7339d",
+    "scripts/generate-designer-licensing.mjs": "d808d1e534e56d1fd397ba7fa648432f6f43f49ffcc725a102c575da0beba74f",
+    "scripts/install-extension.mjs": "e6635db096a5ae28e6818ab65229cb4aec4539fdd489450ca848e77d4b0481c8",
+    "scripts/lib/artifactLicensing.d.mts": "6c1e1ce2e05bbddf44fffbf92a8e357a53e65e166db2fc8077be2dbdc4c79b07",
+    "scripts/lib/artifactLicensing.mjs": "c3bb8352bbf13a44a8b9df479e56ab17a5f51b129f4b735d87e1110d16a7ab84",
+    "scripts/lib/assetReadmeAuthority.d.mts": "e17336d3a2657a654a1c6ebd2290e11101755bc832e9105c9cdea01084da39c2",
+    "scripts/lib/assetReadmeAuthority.mjs": "4b13c9e7b02b5cb979c69d9634c279110ae7ba777e213688e1c12bd6cbae96c7",
+    "scripts/lib/assetVersion.d.mts": "0fa3577cb591af6cee64efa0664f223d29839e3f710a01b2c790ec876836deb6",
+    "scripts/lib/assetVersion.mjs": "a924d0a5b56f9a63ca6704dac5351a88d921b4168e0c89197ebc44c79e776f44",
+    "scripts/lib/atomicOutputTransaction.d.mts": "04db79cb24b44f9f57793f8c42099cea22d79318f93b5df5c7090bd6e09563b5",
+    "scripts/lib/atomicOutputTransaction.mjs": "9c49890180e4146e53e81d56370ed9cc17e9d8067747b3deaeb5930a5d9d0212",
+    "scripts/lib/bmadDocumentBoundary.d.mts": "6d83eba1bdc584ada7c20fdbcfb100e16dbc54f2843fd506869d37e8b949a0a6",
+    "scripts/lib/bmadDocumentBoundary.mjs": "677b75944cfc653168530084cc9b195c238e418a864d6ea2c503b3a3f2fe0782",
+    "scripts/lib/browserTargetApis.mjs": "d2d215afba0d7c8016a6a59d2df50396c0fcdf4809ca9477da6ce8fc6b4da7f4",
+    "scripts/lib/canonicalKnowledgeGraph.d.mts": "6ff634c4d967cd60a4a45ff9276cb2b04c82c15980669961d1fc5e665243a335",
+    "scripts/lib/canonicalKnowledgeGraph.mjs": "75e2ac806316d5ce0d000175f39a5fed9e5ed6798d5ef64ee357fa95256c950c",
+    "scripts/lib/consumerEntryFrameworks.d.mts": "d5404eb886745410d0ca9e8dcde0a0d9f928aaab572fecc3299c0cd3ee619cd0",
+    "scripts/lib/consumerEntryFrameworks.mjs": "5daf82de2785f19508edcacb217c2b7322a28573103d4e9f426949ae1d73a3df",
+    "scripts/lib/contractSemanticPatterns.d.mts": "ae5250160cb4b215980ee37a466491c79f2d767d78c4e9c01d0ceaf422c557e5",
+    "scripts/lib/contractSemanticPatterns.mjs": "47763d52b91f87b623b2c022da63bc07956f3e2c1d45f97645a503bc2e5ec8ad",
+    "scripts/lib/contractVersionGuard.d.mts": "27ec88667e00ea98811a170a36da25c38e2b07becfe080d5fa807dd401177a8e",
+    "scripts/lib/contractVersionGuard.mjs": "c9c16ea136c3b20ba3eedeb92d33cbb41d273e66b60a49d2a3869e72d9ec784f",
+    "scripts/lib/coverage.mjs": "3fba7c640697825305e83ab0f59737231fdbba1c0fbbef72360ef5f35d626e04",
+    "scripts/lib/dependabotAlerts.d.mts": "0973e089fe6f87e2c0f06d8639306de8f24a2974521c6ab2c1661a1a5b16c8f0",
+    "scripts/lib/dependabotAlerts.mjs": "47381738170b92ab712b3c4fa6747190bea21a9556bb91e7ea012182cd83cc26",
+    "scripts/lib/designerApiStability.mjs": "152eb23e24a949acfec105a67d1663ef2445318b2cfa2ad2c997cbf52ea44085",
+    "scripts/lib/designerKnowledgeGraph.d.mts": "7d7f55555426ab5364d83df609559cf8bc8c67f87a5bfb61e820fc75e93c3c34",
+    "scripts/lib/designerKnowledgeGraph.mjs": "8b2a2144f6fa9d0ade259815bc2eb5f6a1de817cbb5a5119d3655c07db9aa1cf",
+    "scripts/lib/designerKnowledgePathContract.mjs": "7c75645e30046f46bba6756723538638a53763e030b744fc2168be52c7831fe8",
+    "scripts/lib/documentationScenarioAuthority.d.mts": "6e945862c2dccc504ef9173a0925edc59b74f563b4180f46891b137e2d5e33f3",
+    "scripts/lib/documentationScenarioAuthority.mjs": "078c75eee167034af10d13318237da95b925c718e05810f2dea5e6e3b85811b6",
+    "scripts/lib/epic9Reconciliation.mjs": "71159557326d3248808406307636c81918a6495b3009a6135acfc4267157b6c8",
+    "scripts/lib/facets.d.mts": "fd5e70bf641ce547a6f1a475365ae3b0b9554144b00a825a5f6698b1c61551a5",
+    "scripts/lib/facets.mjs": "fb6fafd7c09236ec3200910226689671b7448ca1eb105a026d906b364ab05303",
+    "scripts/lib/jsonataReview.d.mts": "96784b771b8ff96198a90086f181f7b8e650b2147800756bc478ede8e852f147",
+    "scripts/lib/jsonataReview.mjs": "e89e00b3d9b3df4446a3ad97ebae7f27016582727d2f968872ac23576dc4a755",
+    "scripts/lib/knowledgeArtifactContract.d.mts": "5a6585047e9511e9745df412f6c9dded929ffb91c6927007ca9161a66c791efd",
+    "scripts/lib/knowledgeArtifactContract.mjs": "cd2f907c0aa8bbf066ae66dc07ca92ead3471fa17668fc7bf513a3ccbee6acab",
+    "scripts/lib/knowledgeArtifactPathContract.d.mts": "2c720f9f075f54be766da69fd6a49bef4ca67f0913a9bef69f528866214550df",
+    "scripts/lib/knowledgeArtifactPathContract.mjs": "154760802d47916e026b0c3fb04945d846e78b19d4aee718f76c9a900a3a5b75",
+    "scripts/lib/knowledgeArtifactProvenance.d.mts": "630e14895a80d6e2d4a6569b581341c16f2831c7d370119af16f981ee62dc8f7",
+    "scripts/lib/knowledgeArtifactProvenance.mjs": "c933a99ba2f5031c7a0cb36c00b5b865a2dd141ebd4257457fc86f1502617e05",
+    "scripts/lib/knowledgeArtifactSurvey.d.mts": "c35d35a28f9c94b8ed104667a64c4280d125d1c2b44f507ad751f4a99833761d",
+    "scripts/lib/knowledgeArtifactSurvey.mjs": "b101ba1c55604247321922298d3c959394ab989249c5636bb5726260d6c90447",
+    "scripts/lib/knowledgeExampleContract.d.mts": "13d9526a404fa593daadf08d59a18ef93eed5e1426007e9470e961d4194df409",
+    "scripts/lib/knowledgeExampleContract.mjs": "403f8c86fb77dd96a4918732dba5208a568023b9c659c6c46ec7b2b41284ecb4",
+    "scripts/lib/knowledgeFieldContract.d.mts": "8129a7189a1c8f1a518fe44c3ab41f32e7426256339aa2e17b76569aaff35748",
+    "scripts/lib/knowledgeFieldContract.mjs": "4235e0c0993022c5d01470e80c99ea58a7f4923b6799202f5fe480bbeadc24f4",
+    "scripts/lib/knowledgeToolInputPolicy.d.mts": "4aa4ba419a02262309649a49610f93d7c73364bf9a860978349ac9c0506bca13",
+    "scripts/lib/knowledgeToolInputPolicy.mjs": "7f1f7eef874a7c8f5ae9c8837876e94d94927df93723c2f958bdc5d9695b2c1a",
+    "scripts/lib/linkMode.d.mts": "47ffd7da7bb1b12395cd44ed5352a65b5407cde4aee5841542b204beea182155",
+    "scripts/lib/linkMode.mjs": "6bfc3d9b939328e77d0cae67185bc539d30a3e8fe4c705cd406d067788094560",
+    "scripts/lib/prose.d.mts": "765cc682678cf15f3caf15b1ab1b47becf192746ce61049f959b83e5a18a54fb",
+    "scripts/lib/prose.mjs": "0a91a23ba21b780c819404af2d3f151a74742753c73c931dc7224acb7c31a022",
+    "scripts/lib/publishedDocumentation.d.mts": "e19613bdd9b176b192e92a4befc0f1efbc01b8968743a03b5582e520f6a9449b",
+    "scripts/lib/publishedDocumentation.mjs": "903942af36afed6a74478a13ee65f3f8e7630b04247bc8c26f577ea618d07649",
+    "scripts/lib/shippedSet.d.mts": "4b52d7a52dc6b2bf5f093c413c8ac9cd5857c6b1d20ae75e15f33bcbef170086",
+    "scripts/lib/shippedSet.mjs": "ac3a0bff72cf0ee1a249f55de5072d3cc1ca23592ef7f5579c5147e32bde739d",
+    "scripts/lib/stepInputContractAuthorship.d.mts": "6922ac0711c0e564dcdd95558d2d2460630d7f77774d55b076c65534ff201795",
+    "scripts/lib/stepInputContractAuthorship.mjs": "0d4e22d690dd4770ee22b898f6bcb15645247950f97947dc81cc933a4c603681",
+    "scripts/lib/stepShapeFacts.d.mts": "f13a6e6f4b8aab1dd1198981fe58d894f4eff294514a96538ddaab1b85f071e6",
+    "scripts/lib/stepShapeFacts.mjs": "c7f8aa22d324f0c32cd24302143a54270ec0195fbfce02fc951d3d2129541236",
+    "scripts/lib/transformationShapeFacts.d.mts": "11f08718c5ac8df0449fb20224c8df0689c3c397ed4f17b1620344dcac45679e",
+    "scripts/lib/transformationShapeFacts.mjs": "96c89e9bdb1e1cc1c33115c05516c19a980ab348c2ef5ade68cd2e27d933647f",
+    "scripts/lib/trivy.mjs": "123935a23303ab4721fc6cced87ad61f2eb7729825e30d88b8b9f697b4e2ce44",
+    "scripts/lib/upstreamParity.d.mts": "8d44efb4077b8cc187e4a27d3594f6ae7e644f7bef01b2aa15a913c893c7fa3f",
+    "scripts/lib/upstreamParity.mjs": "d9e39f94f994cca5f21b466233a88d9811aec41e40bb773a3eb2a5620990c221",
+    "scripts/make-icon.mjs": "9dbfa00e4846eafee23a1dbafcb568a396b5f6f74dcba5cc6d7134a52ebf408a",
+    "scripts/prepare-designer-hosts.mjs": "8845b546ecdb3a33cf21cf29b5b240ff472f31bfe6e701a5f318f781efafe369",
+    "scripts/prepare-documentation-sandbox.sh": "c0aa0692f1866e2c98e5274e28a77df3f239dba1ccf1a0b7853e6c38d518395a",
+    "scripts/prepare-visual-fonts.mjs": "51a220f178b311dcaedda79c6321be51e763061004038ecca5af119676a3bdeb",
+    "scripts/releaseVersion.d.mts": "1b1b71b5a04156cbd6b4b573a91c756136f3ff51804d8c830289862565032964",
+    "scripts/releaseVersion.mjs": "cf26f79b76d6cd4f2c8deb39e4c4fbb0f313329a753a60d309db54637cf3533d",
+    "scripts/resolve-upstream-parity.mjs": "c600fa6322a095d9dab622300ad74740b9913a80d65a89a44c3f57bcdb32a976",
+    "scripts/stamp-release-version.d.mts": "8ec1945ef0036d2f9ee6b1ce019cca374f5a6aff5c705916cea52c7d61142fa5",
+    "scripts/stamp-release-version.mjs": "b793bb6d4cc291557a144a96142610bd42eb43fe1bdf591712c9a82838a1c858",
+    "scripts/typecheck.mjs": "bec69d0a35a7e8766a4f14eb4d03d6283de6ac9e817c458e368f40ec7ece9a97",
+    "scripts/vendor/elkjs-0.9.3.tar.gz": "c388eb687aa197793f3d7e7dca17e55f99b7f01a6e0d5d77aeb370580749cfba",
+    "scripts/verify-designer-api-support.mjs": "b5e1e48fd542167b55a8d59e130c59966713775e9494cc11aece7682a842ae5a",
+    "scripts/verify-designer-integration-contract.mjs": "9a809e8a57cd55195726826616d12a30c101865740c1aa9fba04b963866a4379",
+    "scripts/verify-designer-landing.mjs": "fb294461d35eaaad64b891829d7d3af054569a15e7f792458051bb3a44b090aa",
+    "scripts/verify-designer-licensing.mjs": "f94328c2f0f1df3f930b411601751e953495501ebae8c6dd0f4d9aeb5f7b9286",
+    "scripts/verify-designer-package-pack.d.mts": "b12b80961609f6ce10f1929fe5ea6312024695a384b24600093cc89de4a27dd2",
+    "scripts/verify-designer-package-pack.mjs": "9236f32fe1d8f0d11490f984187fa911225581f0f8ab345eefb479c1e70120b9",
+    "scripts/verify-designer-profile-pipeline.mjs": "66f6df3a640983f14b037a619d12068e9dd110dcf8ccc4c09e73c13a1e3964f7",
+    "scripts/verify-designer-version-contract.mjs": "6301e20215b1381398462709d55d53703d01e5bda688c61890eb46c97b684c19",
+    "scripts/verify-designer-visual-parity.mjs": "fa058b9c7820efcccfcccb66d0dd366e8444912497c9b4e1114f769d2f0b4db0",
+    "scripts/verify-scan-coverage.mjs": "627e42935eb773e725ae1aee0b74ffad0ad3019878cf7ae48cb1ee96ed510ba5",
+    "tsconfig.packages.json": "081735257489e70f4ea39425cf126e5a60681065d420d713290c4cbc7f50b465",
+    "yarn.lock": "9004c9d6c0d7827696fb78a8c7dd4ef718e4a6546102e0e828592ad45856541c"
+  },
+  "commands": [
+    {
+      "command": "yarn",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-model",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-1.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-model",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-2.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-profile",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-3.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-profile",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-4.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-core",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-5.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-core",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-6.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vue",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-7.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vue",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-8.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-react",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-9.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-react",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-10.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vanilla",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-11.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vanilla",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-12.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "pack",
+        "--out",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-core.tgz"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-core",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-13.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-core.tgz",
+        "package/LICENSE"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-14.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-core.tgz",
+        "package/THIRD-PARTY-NOTICES"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-15.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-core.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/licensing/workflow-designer-core"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-16.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-core.tgz",
+        "package/README.md"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-17.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-core.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-core"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-18.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-czf",
+        "/tmp/designer-mount-installed-VXZngh/workflow-designer-core-missing-readme.tgz",
+        "package"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-core",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-19.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "pack",
+        "--out",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-docs.tgz"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-docs",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-20.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-docs.tgz",
+        "package/LICENSE"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-21.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-docs.tgz",
+        "package/THIRD-PARTY-NOTICES"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-22.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-docs.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/licensing/workflow-designer-docs"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-23.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-docs.tgz",
+        "package/README.md"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-24.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-docs.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-docs"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-25.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-czf",
+        "/tmp/designer-mount-installed-VXZngh/workflow-designer-docs-missing-readme.tgz",
+        "package"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-docs",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-26.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "pack",
+        "--out",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-intellisense.tgz"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-intellisense",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-27.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-intellisense.tgz",
+        "package/LICENSE"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-28.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-intellisense.tgz",
+        "package/THIRD-PARTY-NOTICES"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-29.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-intellisense.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/licensing/workflow-designer-intellisense"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-30.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-intellisense.tgz",
+        "package/README.md"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-31.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-intellisense.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-intellisense"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-32.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-czf",
+        "/tmp/designer-mount-installed-VXZngh/workflow-designer-intellisense-missing-readme.tgz",
+        "package"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-intellisense",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-33.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "pack",
+        "--out",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-mcp.tgz"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-mcp",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-34.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-mcp.tgz",
+        "package/LICENSE"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-35.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-mcp.tgz",
+        "package/THIRD-PARTY-NOTICES"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-36.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-mcp.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/licensing/workflow-designer-mcp"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-37.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-mcp.tgz",
+        "package/README.md"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-38.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-mcp.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-mcp"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-39.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-czf",
+        "/tmp/designer-mount-installed-VXZngh/workflow-designer-mcp-missing-readme.tgz",
+        "package"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-mcp",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-40.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "pack",
+        "--out",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-model.tgz"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-model",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-41.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-model.tgz",
+        "package/LICENSE"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-42.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-model.tgz",
+        "package/THIRD-PARTY-NOTICES"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-43.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-model.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/licensing/workflow-designer-model"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-44.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-model.tgz",
+        "package/README.md"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-45.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-model.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-model"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-46.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-czf",
+        "/tmp/designer-mount-installed-VXZngh/workflow-designer-model-missing-readme.tgz",
+        "package"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-model",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-47.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "pack",
+        "--out",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-playground.tgz"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-playground",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-48.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-playground.tgz",
+        "package/LICENSE"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-49.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-playground.tgz",
+        "package/THIRD-PARTY-NOTICES"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-50.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-playground.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/licensing/workflow-designer-playground"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-51.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-playground.tgz",
+        "package/README.md"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-52.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-playground.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-playground"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-53.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-czf",
+        "/tmp/designer-mount-installed-VXZngh/workflow-designer-playground-missing-readme.tgz",
+        "package"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-playground",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-54.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "pack",
+        "--out",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-profile.tgz"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-profile",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-55.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-profile.tgz",
+        "package/LICENSE"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-56.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-profile.tgz",
+        "package/THIRD-PARTY-NOTICES"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-57.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-profile.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/licensing/workflow-designer-profile"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-58.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-profile.tgz",
+        "package/README.md"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-59.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-profile.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-profile"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-60.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-czf",
+        "/tmp/designer-mount-installed-VXZngh/workflow-designer-profile-missing-readme.tgz",
+        "package"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-profile",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-61.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "pack",
+        "--out",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-react.tgz"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-react",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-62.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-react.tgz",
+        "package/LICENSE"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-63.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-react.tgz",
+        "package/THIRD-PARTY-NOTICES"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-64.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-react.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/licensing/workflow-designer-react"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-65.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-react.tgz",
+        "package/README.md"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-66.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-react.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-react"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-67.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-czf",
+        "/tmp/designer-mount-installed-VXZngh/workflow-designer-react-missing-readme.tgz",
+        "package"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-react",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-68.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "pack",
+        "--out",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-sources.tgz"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-sources",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-69.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-sources.tgz",
+        "package/LICENSE"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-70.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-sources.tgz",
+        "package/THIRD-PARTY-NOTICES"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-71.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-sources.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/licensing/workflow-designer-sources"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-72.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-sources.tgz",
+        "package/README.md"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-73.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-sources.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-sources"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-74.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-czf",
+        "/tmp/designer-mount-installed-VXZngh/workflow-designer-sources-missing-readme.tgz",
+        "package"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-sources",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-75.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "pack",
+        "--out",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vanilla.tgz"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vanilla",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-76.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vanilla.tgz",
+        "package/LICENSE"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-77.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vanilla.tgz",
+        "package/THIRD-PARTY-NOTICES"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-78.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vanilla.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/licensing/workflow-designer-vanilla"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-79.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vanilla.tgz",
+        "package/README.md"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-80.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vanilla.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-vanilla"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-81.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-czf",
+        "/tmp/designer-mount-installed-VXZngh/workflow-designer-vanilla-missing-readme.tgz",
+        "package"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-vanilla",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-82.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "pack",
+        "--out",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vue.tgz"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/packages/workflow-designer-vue",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-83.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vue.tgz",
+        "package/LICENSE"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-84.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vue.tgz",
+        "package/THIRD-PARTY-NOTICES"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-85.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vue.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/licensing/workflow-designer-vue"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-86.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xOzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vue.tgz",
+        "package/README.md"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-87.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-xzf",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vue.tgz",
+        "-C",
+        "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-vue"
+      ],
+      "cwd": "/config/feats/workflow-designer/hexasync-templates-vscode-ext",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-88.log"
+    },
+    {
+      "command": "tar",
+      "args": [
+        "-czf",
+        "/tmp/designer-mount-installed-VXZngh/workflow-designer-vue-missing-readme.tgz",
+        "package"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/missing-readme/workflow-designer-vue",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-89.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "add",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vue.tgz"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vue",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-90.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/vue",
+        "vue"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vue",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-91.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/vue",
+        "vue"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vue",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-92.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/vue",
+        "vue"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vue",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-93.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/vue",
+        "vue"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vue",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-94.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/vue",
+        "vue"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vue",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-95.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/vue",
+        "vue"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vue",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-96.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vue",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-97.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vue",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-98.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vue",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-99.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vue",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-100.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vue",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-101.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vue",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-102.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "add",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-react.tgz"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/react",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-103.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/react",
+        "react"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/react",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-104.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/react",
+        "react"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/react",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-105.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/react",
+        "react"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/react",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-106.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/react",
+        "react"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/react",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-107.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/react",
+        "react"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/react",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-108.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/react",
+        "react"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/react",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-109.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/react",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-110.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/react",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-111.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/react",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-112.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/react",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-113.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/react",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-114.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/react",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-115.log"
+    },
+    {
+      "command": "yarn",
+      "args": [
+        "add",
+        "/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-vanilla.tgz"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vanilla",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-116.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/vanilla",
+        "vanilla"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vanilla",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-117.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/vanilla",
+        "vanilla"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vanilla",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-118.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/vanilla",
+        "vanilla"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vanilla",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-119.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/vanilla",
+        "vanilla"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vanilla",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-120.log"
+    },
+    {
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { qualifyInstalledConsumer } from \"file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs\"; await qualifyInstalledConsumer(process.argv[1], process.argv[2]);",
+        "/tmp/designer-mount-installed-VXZngh/vanilla",
+        "vanilla"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vanilla",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-121.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vanilla",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-122.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vanilla",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-123.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vanilla",
+      "exitCode": 1,
+      "expectedFailure": true,
+      "log": "command-124.log"
+    },
+    {
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "/tmp/designer-mount-installed-VXZngh/vanilla",
+      "exitCode": 0,
+      "expectedFailure": false,
+      "log": "command-125.log"
+    }
+  ],
+  "archives": [
+    {
+      "package": "@beehexa/workflow-designer-core",
+      "version": "2608.7.4",
+      "privateExtension": false,
+      "sha256": "sha256:2020c0b3861fa20923d14e039995045f41efb8f5acad6cc677ec63023558f683",
+      "licensing": {
+        "artifact": "@beehexa/workflow-designer-core",
+        "packageCount": 2,
+        "spdxTotals": {
+          "MIT": 1,
+          "ISC": 1
+        },
+        "failures": [],
+        "pass": true
+      },
+      "readme": {
+        "name": "package/README.md",
+        "size": 14533,
+        "sha256": "sha256:45037b54d4da21a6d83cf2b8d95583d6bf999c25aa9a61a35b555642b5bc8d7b"
+      },
+      "archivePath": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/qa/designer-mount-examples/evidence/workflow-designer-core.tgz"
+    },
+    {
+      "package": "@beehexa/workflow-designer-docs",
+      "version": "2608.20.17",
+      "privateExtension": false,
+      "sha256": "sha256:2180d9fb2babbbc5cdc4177e0ccbcfb40a3458fd6acb9815ffaeabcd2db4f64c",
+      "licensing": {
+        "artifact": "@beehexa/workflow-designer-docs",
+        "packageCount": 1,
+        "spdxTotals": {
+          "ISC": 1
+        },
+        "failures": [],
+        "pass": true
+      },
+      "readme": {
+        "name": "package/README.md",
+        "size": 11775,
+        "sha256": "sha256:cf309b2473d105e7e8eee05005acd5dfd8d38989c2aa341a4d3405a418c12185"
+      },
+      "archivePath": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/qa/designer-mount-examples/evidence/workflow-designer-docs.tgz"
+    },
+    {
+      "package": "@beehexa/workflow-designer-intellisense",
+      "version": "2608.20.17",
+      "privateExtension": false,
+      "sha256": "sha256:c88985b645332567698941413ba769b47c86d010a2db88fe5c6f5a88e49abbc2",
+      "licensing": {
+        "artifact": "@beehexa/workflow-designer-intellisense",
+        "packageCount": 0,
+        "spdxTotals": {},
+        "failures": [],
+        "pass": true
+      },
+      "readme": {
+        "name": "package/README.md",
+        "size": 12107,
+        "sha256": "sha256:a99371749249117aa64f4e7db4702e861608b5971cfcc38c50b49822a7c538ba"
+      },
+      "archivePath": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/qa/designer-mount-examples/evidence/workflow-designer-intellisense.tgz"
+    },
+    {
+      "package": "@beehexa/workflow-designer-mcp",
+      "version": "2608.20.17",
+      "privateExtension": false,
+      "sha256": "sha256:5400bb977ba6238c12c66b9dd479a8b2313da86dcd3760df375a35f4109d786f",
+      "licensing": {
+        "artifact": "@beehexa/workflow-designer-mcp",
+        "packageCount": 11,
+        "spdxTotals": {
+          "MIT": 7,
+          "BSD-3-Clause": 2,
+          "ISC": 2
+        },
+        "failures": [],
+        "pass": true
+      },
+      "readme": {
+        "name": "package/README.md",
+        "size": 16212,
+        "sha256": "sha256:3c0f3e14bb2437084eba541b7dbce7b84fe15588091fb35b2fe9c363fa39bcbf"
+      },
+      "archivePath": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/qa/designer-mount-examples/evidence/workflow-designer-mcp.tgz"
+    },
+    {
+      "package": "@beehexa/workflow-designer-model",
+      "version": "2608.7.4",
+      "privateExtension": false,
+      "sha256": "sha256:defc222a723fb81f4dabf9e8cd5d070859ce9b65d914494a95504827ae534f9e",
+      "licensing": {
+        "artifact": "@beehexa/workflow-designer-model",
+        "packageCount": 0,
+        "spdxTotals": {},
+        "failures": [],
+        "pass": true
+      },
+      "readme": {
+        "name": "package/README.md",
+        "size": 13930,
+        "sha256": "sha256:6d34a264ab5abe9fa164be3ebc669e43db9757f790f4149f54479db28b71a0e4"
+      },
+      "archivePath": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/qa/designer-mount-examples/evidence/workflow-designer-model.tgz"
+    },
+    {
+      "package": "@beehexa/workflow-designer-playground",
+      "version": "2608.20.17",
+      "privateExtension": false,
+      "sha256": "sha256:a1d8a3bc04320262ce93608ae33d6af1d23ec22be326487d1a82ec382304758d",
+      "licensing": {
+        "artifact": "@beehexa/workflow-designer-playground",
+        "packageCount": 31,
+        "spdxTotals": {
+          "MIT": 19,
+          "ISC": 9,
+          "BSD-3-Clause": 2,
+          "BSD-2-Clause": 1
+        },
+        "failures": [],
+        "pass": true
+      },
+      "readme": {
+        "name": "package/README.md",
+        "size": 24705,
+        "sha256": "sha256:6f6ba8e08e1f3231149a1817eb9266c97d232e763a987e6548b0bcdb4281f386"
+      },
+      "archivePath": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/qa/designer-mount-examples/evidence/workflow-designer-playground.tgz"
+    },
+    {
+      "package": "@beehexa/workflow-designer-profile",
+      "version": "2608.7.4",
+      "privateExtension": false,
+      "sha256": "sha256:3a8d2a57892ebcaa55f2934f61827ed67e54a905b5c89b7c78cefb3ce7f75a36",
+      "licensing": {
+        "artifact": "@beehexa/workflow-designer-profile",
+        "packageCount": 1,
+        "spdxTotals": {
+          "ISC": 1
+        },
+        "failures": [],
+        "pass": true
+      },
+      "readme": {
+        "name": "package/README.md",
+        "size": 12033,
+        "sha256": "sha256:f9b5ea47acccf09a9f308dcc16b0f2716ac16593e93d2ce2c96aadac085e8a94"
+      },
+      "archivePath": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/qa/designer-mount-examples/evidence/workflow-designer-profile.tgz"
+    },
+    {
+      "package": "@beehexa/workflow-designer-react",
+      "version": "2608.20.17",
+      "privateExtension": false,
+      "sha256": "sha256:99706b0a6087409202ee10c46353fe15d440beee4811e617fba0b7ace840ed58",
+      "licensing": {
+        "artifact": "@beehexa/workflow-designer-react",
+        "packageCount": 17,
+        "spdxTotals": {
+          "MIT": 8,
+          "ISC": 8,
+          "BSD-3-Clause": 1
+        },
+        "failures": [],
+        "pass": true
+      },
+      "readme": {
+        "name": "package/README.md",
+        "size": 15739,
+        "sha256": "sha256:a7061d649981822bda222f483b280c70661584fc9c66e7bc102ba28e19a48fc6"
+      },
+      "archivePath": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/qa/designer-mount-examples/evidence/workflow-designer-react.tgz"
+    },
+    {
+      "package": "@beehexa/workflow-designer-sources",
+      "version": "2608.20.17",
+      "privateExtension": false,
+      "sha256": "sha256:9562354097b7d868b23bd7f0a128c06a26a002f25cc91e7710f1565d01e5afaa",
+      "licensing": {
+        "artifact": "@beehexa/workflow-designer-sources",
+        "packageCount": 2,
+        "spdxTotals": {
+          "ISC": 1,
+          "MIT": 1
+        },
+        "failures": [],
+        "pass": true
+      },
+      "readme": {
+        "name": "package/README.md",
+        "size": 12742,
+        "sha256": "sha256:f970b8c7f2590e0a92388d1cae6acad7679d72b3c3c93d6f805e67326fb05485"
+      },
+      "archivePath": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/qa/designer-mount-examples/evidence/workflow-designer-sources.tgz"
+    },
+    {
+      "package": "@beehexa/workflow-designer-vanilla",
+      "version": "2608.20.17",
+      "privateExtension": false,
+      "sha256": "sha256:6830c23e1ec32edfbc9bf09e309778d99bd9c1c0e60e5564b6c4827b0d08e049",
+      "licensing": {
+        "artifact": "@beehexa/workflow-designer-vanilla",
+        "packageCount": 1,
+        "spdxTotals": {
+          "MIT": 1
+        },
+        "failures": [],
+        "pass": true
+      },
+      "readme": {
+        "name": "package/README.md",
+        "size": 16081,
+        "sha256": "sha256:3c389273546edda75525b6c9c45df100f8860ce43cc7e7b7153ee340f4a81678"
+      },
+      "archivePath": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/qa/designer-mount-examples/evidence/workflow-designer-vanilla.tgz"
+    },
+    {
+      "package": "@beehexa/workflow-designer-vue",
+      "version": "2608.20.17",
+      "privateExtension": false,
+      "sha256": "sha256:d13904033c8edbbd4e960fbba4d2d9d32f35968116c31d19eb3d074105a1fee2",
+      "licensing": {
+        "artifact": "@beehexa/workflow-designer-vue",
+        "packageCount": 13,
+        "spdxTotals": {
+          "MIT": 11,
+          "BSD-2-Clause": 1,
+          "BSD-3-Clause": 1
+        },
+        "failures": [],
+        "pass": true
+      },
+      "readme": {
+        "name": "package/README.md",
+        "size": 16063,
+        "sha256": "sha256:c3568ecddcf1178f2812b96e7bf818c341506cd5f47ca049140822da124808fb"
+      },
+      "archivePath": "/config/feats/workflow-designer/hexasync-templates-vscode-ext/qa/designer-mount-examples/evidence/workflow-designer-vue.tgz"
+    }
+  ],
+  "examples": [
+    {
+      "mode": "vue",
+      "installWarnings": [],
+      "installedVersions": {
+        "vue": "3.5.43",
+        "@vue-flow/core": "1.48.2"
+      },
+      "closure": [
+        {
+          "expected": "@beehexa/workflow-designer-model",
+          "name": "@beehexa/workflow-designer-model",
+          "peers": {},
+          "imports": []
+        },
+        {
+          "expected": "@beehexa/workflow-designer-profile",
+          "name": "@beehexa/workflow-designer-profile",
+          "dependencies": {
+            "@beehexa/workflow-designer-model": "2608.7.4",
+            "yaml": "^2.8.0"
+          },
+          "peers": {},
+          "imports": [
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            }
+          ]
+        },
+        {
+          "expected": "@beehexa/workflow-designer-core",
+          "name": "@beehexa/workflow-designer-core",
+          "dependencies": {
+            "@beehexa/workflow-designer-model": "2608.7.4",
+            "@beehexa/workflow-designer-profile": "2608.7.4",
+            "jsonata": "2.2.2"
+          },
+          "peers": {},
+          "imports": [
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/scoped-routing",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/edgeRouting.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/edge-readability",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/ownedEdgeReadability.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/initial-layout",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/ownedInitialLayout.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/renderer-point",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/ownedRendererPoint.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/workflow-design",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/workflowDesign.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/renderer-point",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/ownedRendererPoint.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            }
+          ]
+        },
+        {
+          "expected": "@beehexa/workflow-designer-vue",
+          "name": "@beehexa/workflow-designer-vue",
+          "dependencies": {
+            "@beehexa/workflow-designer-core": "2608.7.4",
+            "@beehexa/workflow-designer-model": "2608.7.4"
+          },
+          "peers": {
+            "@vue-flow/core": "^1.47.0",
+            "vue": "^3.5.0"
+          },
+          "imports": [
+            {
+              "specifier": "@beehexa/workflow-designer-core",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-core/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-core",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-core/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/renderer-design-commit",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-model/dist/workflowDesignerFacade.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-core/internal/renderer-node-geometry",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-core/dist/rendererNodeGeometry.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-core/internal/renderer-projection-snapshot",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vue/node_modules/@beehexa/workflow-designer-core/dist/rendererProjectionSnapshot.js"
+            }
+          ]
+        }
+      ],
+      "consumer": "/tmp/designer-mount-installed-VXZngh/vue",
+      "url": "http://127.0.0.1:46207/",
+      "module": "module",
+      "peerVersions": {
+        "vue": "3.5.43",
+        "@vue-flow/core": "1.48.2"
+      },
+      "declaredDependencies": {
+        "@beehexa/workflow-designer-core": "file:/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-core.tgz",
+        "vue": "^3.5.0",
+        "@vue-flow/core": "^1.47.0"
+      },
+      "glueLines": 32,
+      "sharedGlueLines": 25,
+      "mountGlueLines": 7,
+      "geometry": {
+        "width": 1280,
+        "height": 900,
+        "nodes": [
+          {
+            "label": "Start",
+            "x": 310,
+            "y": 206,
+            "width": 160,
+            "height": 80,
+            "position": "absolute",
+            "authoredX": 310,
+            "authoredY": 145,
+            "paints": [
+              "rgb(34, 197, 94)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(148, 163, 184)"
+            ]
+          },
+          {
+            "label": "Done",
+            "x": 288,
+            "y": 93,
+            "width": 160,
+            "height": 80,
+            "position": "absolute",
+            "authoredX": 288,
+            "authoredY": 32,
+            "paints": [
+              "rgb(34, 197, 94)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(148, 163, 184)"
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "failures": [],
+      "screenshot": "vue.png",
+      "emittedSha256": "bf1bcfc079997f8ac05b8e04c9ece7a5e2e29abcc2ecd508b033430af6529bf3"
+    },
+    {
+      "mode": "react",
+      "installWarnings": [],
+      "installedVersions": {
+        "react": "19.3.0",
+        "react-dom": "19.3.0",
+        "@xyflow/react": "12.12.0"
+      },
+      "closure": [
+        {
+          "expected": "@beehexa/workflow-designer-model",
+          "name": "@beehexa/workflow-designer-model",
+          "peers": {},
+          "imports": []
+        },
+        {
+          "expected": "@beehexa/workflow-designer-profile",
+          "name": "@beehexa/workflow-designer-profile",
+          "dependencies": {
+            "@beehexa/workflow-designer-model": "2608.7.4",
+            "yaml": "^2.8.0"
+          },
+          "peers": {},
+          "imports": [
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            }
+          ]
+        },
+        {
+          "expected": "@beehexa/workflow-designer-core",
+          "name": "@beehexa/workflow-designer-core",
+          "dependencies": {
+            "@beehexa/workflow-designer-model": "2608.7.4",
+            "@beehexa/workflow-designer-profile": "2608.7.4",
+            "jsonata": "2.2.2"
+          },
+          "peers": {},
+          "imports": [
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/scoped-routing",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/edgeRouting.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/edge-readability",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/ownedEdgeReadability.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/initial-layout",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/ownedInitialLayout.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/renderer-point",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/ownedRendererPoint.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/workflow-design",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/workflowDesign.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/renderer-point",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/ownedRendererPoint.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            }
+          ]
+        },
+        {
+          "expected": "@beehexa/workflow-designer-react",
+          "name": "@beehexa/workflow-designer-react",
+          "dependencies": {
+            "@beehexa/workflow-designer-core": "2608.7.4",
+            "@beehexa/workflow-designer-model": "2608.7.4"
+          },
+          "peers": {
+            "@xyflow/react": "^12.11.6",
+            "react": "^19.0.0",
+            "react-dom": "^19.0.0"
+          },
+          "imports": [
+            {
+              "specifier": "@beehexa/workflow-designer-core",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-core/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-core",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-core/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/renderer-design-commit",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-model/dist/workflowDesignerFacade.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-core/internal/renderer-node-geometry",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-core/dist/rendererNodeGeometry.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-core/internal/renderer-projection-snapshot",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/react/node_modules/@beehexa/workflow-designer-core/dist/rendererProjectionSnapshot.js"
+            }
+          ]
+        }
+      ],
+      "consumer": "/tmp/designer-mount-installed-VXZngh/react",
+      "url": "http://127.0.0.1:37381/",
+      "module": "module",
+      "peerVersions": {
+        "react": "19.3.0",
+        "react-dom": "19.3.0",
+        "@xyflow/react": "12.12.0"
+      },
+      "declaredDependencies": {
+        "@beehexa/workflow-designer-core": "file:/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-core.tgz",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0",
+        "@xyflow/react": "^12.11.6"
+      },
+      "glueLines": 33,
+      "sharedGlueLines": 25,
+      "mountGlueLines": 8,
+      "geometry": {
+        "width": 1280,
+        "height": 900,
+        "nodes": [
+          {
+            "label": "Start",
+            "x": 310,
+            "y": 206,
+            "width": 160,
+            "height": 80,
+            "position": "absolute",
+            "authoredX": 310,
+            "authoredY": 145,
+            "paints": [
+              "rgb(34, 197, 94)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(148, 163, 184)"
+            ]
+          },
+          {
+            "label": "Done",
+            "x": 288,
+            "y": 93,
+            "width": 160,
+            "height": 80,
+            "position": "absolute",
+            "authoredX": 288,
+            "authoredY": 32,
+            "paints": [
+              "rgb(34, 197, 94)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(148, 163, 184)"
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "failures": [],
+      "screenshot": "react.png",
+      "emittedSha256": "d5f5141160a9e468ea0f213fbc0f0ff887316ef4c058164994050f4064ac4ba7"
+    },
+    {
+      "mode": "vanilla",
+      "installWarnings": [],
+      "installedVersions": {},
+      "closure": [
+        {
+          "expected": "@beehexa/workflow-designer-model",
+          "name": "@beehexa/workflow-designer-model",
+          "peers": {},
+          "imports": []
+        },
+        {
+          "expected": "@beehexa/workflow-designer-profile",
+          "name": "@beehexa/workflow-designer-profile",
+          "dependencies": {
+            "@beehexa/workflow-designer-model": "2608.7.4",
+            "yaml": "^2.8.0"
+          },
+          "peers": {},
+          "imports": [
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            }
+          ]
+        },
+        {
+          "expected": "@beehexa/workflow-designer-core",
+          "name": "@beehexa/workflow-designer-core",
+          "dependencies": {
+            "@beehexa/workflow-designer-model": "2608.7.4",
+            "@beehexa/workflow-designer-profile": "2608.7.4",
+            "jsonata": "2.2.2"
+          },
+          "peers": {},
+          "imports": [
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/scoped-routing",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/edgeRouting.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/edge-readability",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/ownedEdgeReadability.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/initial-layout",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/ownedInitialLayout.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/renderer-point",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/ownedRendererPoint.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/workflow-design",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/workflowDesign.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/renderer-point",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/ownedRendererPoint.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-profile",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-profile/dist/index.js"
+            }
+          ]
+        },
+        {
+          "expected": "@beehexa/workflow-designer-vanilla",
+          "name": "@beehexa/workflow-designer-vanilla",
+          "dependencies": {
+            "@beehexa/workflow-designer-core": "2608.7.4",
+            "@beehexa/workflow-designer-model": "2608.7.4"
+          },
+          "peers": {},
+          "imports": [
+            {
+              "specifier": "@beehexa/workflow-designer-core",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-core/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-core",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-core/dist/index.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-model/internal/renderer-design-commit",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-model/dist/workflowDesignerFacade.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-core/internal/renderer-node-geometry",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-core/dist/rendererNodeGeometry.js"
+            },
+            {
+              "specifier": "@beehexa/workflow-designer-core/internal/renderer-projection-snapshot",
+              "resolved": "/tmp/designer-mount-installed-VXZngh/vanilla/node_modules/@beehexa/workflow-designer-core/dist/rendererProjectionSnapshot.js"
+            }
+          ]
+        }
+      ],
+      "consumer": "/tmp/designer-mount-installed-VXZngh/vanilla",
+      "url": "http://127.0.0.1:43817/",
+      "module": "module",
+      "peerVersions": {},
+      "declaredDependencies": {
+        "@beehexa/workflow-designer-core": "file:/tmp/designer-mount-installed-VXZngh/artifacts/workflow-designer-core.tgz"
+      },
+      "glueLines": 29,
+      "sharedGlueLines": 25,
+      "mountGlueLines": 4,
+      "geometry": {
+        "width": 1280,
+        "height": 900,
+        "nodes": [
+          {
+            "label": "Start",
+            "x": 230,
+            "y": 206,
+            "width": 162,
+            "height": 82,
+            "position": "absolute",
+            "authoredX": 310,
+            "authoredY": 145,
+            "paints": [
+              "rgb(34, 197, 94)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(148, 163, 184)"
+            ]
+          },
+          {
+            "label": "Done",
+            "x": 208,
+            "y": 93,
+            "width": 162,
+            "height": 82,
+            "position": "absolute",
+            "authoredX": 288,
+            "authoredY": 32,
+            "paints": [
+              "rgb(34, 197, 94)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(148, 163, 184)"
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "failures": [],
+      "screenshot": "vanilla.png",
+      "emittedSha256": "deb8e4609da9f1b57dfdb7c93e7b723c6f45d8812660fee9b10b2a43195fe227"
+    }
+  ],
+  "negativeControls": [
+    {
+      "mode": "missing-source-readme",
+      "package": "@beehexa/workflow-designer-core",
+      "failures": [
+        "@beehexa/workflow-designer-core: README missing in source"
+      ]
+    },
+    {
+      "mode": "missing-source-readme",
+      "package": "@beehexa/workflow-designer-docs",
+      "failures": [
+        "@beehexa/workflow-designer-docs: README missing in source"
+      ]
+    },
+    {
+      "mode": "missing-source-readme",
+      "package": "@beehexa/workflow-designer-intellisense",
+      "failures": [
+        "@beehexa/workflow-designer-intellisense: README missing in source"
+      ]
+    },
+    {
+      "mode": "missing-source-readme",
+      "package": "@beehexa/workflow-designer-mcp",
+      "failures": [
+        "@beehexa/workflow-designer-mcp: README missing in source"
+      ]
+    },
+    {
+      "mode": "missing-source-readme",
+      "package": "@beehexa/workflow-designer-model",
+      "failures": [
+        "@beehexa/workflow-designer-model: README missing in source"
+      ]
+    },
+    {
+      "mode": "missing-source-readme",
+      "package": "@beehexa/workflow-designer-playground",
+      "failures": [
+        "@beehexa/workflow-designer-playground: README missing in source"
+      ]
+    },
+    {
+      "mode": "missing-source-readme",
+      "package": "@beehexa/workflow-designer-profile",
+      "failures": [
+        "@beehexa/workflow-designer-profile: README missing in source"
+      ]
+    },
+    {
+      "mode": "missing-source-readme",
+      "package": "@beehexa/workflow-designer-react",
+      "failures": [
+        "@beehexa/workflow-designer-react: README missing in source"
+      ]
+    },
+    {
+      "mode": "missing-source-readme",
+      "package": "@beehexa/workflow-designer-sources",
+      "failures": [
+        "@beehexa/workflow-designer-sources: README missing in source"
+      ]
+    },
+    {
+      "mode": "missing-source-readme",
+      "package": "@beehexa/workflow-designer-vanilla",
+      "failures": [
+        "@beehexa/workflow-designer-vanilla: README missing in source"
+      ]
+    },
+    {
+      "mode": "missing-source-readme",
+      "package": "@beehexa/workflow-designer-vscode",
+      "failures": [
+        "@beehexa/workflow-designer-vscode: README missing in source"
+      ]
+    },
+    {
+      "mode": "missing-source-readme",
+      "package": "@beehexa/workflow-designer-vue",
+      "failures": [
+        "@beehexa/workflow-designer-vue: README missing in source"
+      ]
+    },
+    {
+      "mode": "missing-archive-readme",
+      "package": "@beehexa/workflow-designer-core",
+      "failures": [
+        "@beehexa/workflow-designer-core: README missing inside archive"
+      ]
+    },
+    {
+      "mode": "missing-archive-readme",
+      "package": "@beehexa/workflow-designer-docs",
+      "failures": [
+        "@beehexa/workflow-designer-docs: README missing inside archive"
+      ]
+    },
+    {
+      "mode": "missing-archive-readme",
+      "package": "@beehexa/workflow-designer-intellisense",
+      "failures": [
+        "@beehexa/workflow-designer-intellisense: README missing inside archive"
+      ]
+    },
+    {
+      "mode": "missing-archive-readme",
+      "package": "@beehexa/workflow-designer-mcp",
+      "failures": [
+        "@beehexa/workflow-designer-mcp: README missing inside archive"
+      ]
+    },
+    {
+      "mode": "missing-archive-readme",
+      "package": "@beehexa/workflow-designer-model",
+      "failures": [
+        "@beehexa/workflow-designer-model: README missing inside archive"
+      ]
+    },
+    {
+      "mode": "missing-archive-readme",
+      "package": "@beehexa/workflow-designer-playground",
+      "failures": [
+        "@beehexa/workflow-designer-playground: README missing inside archive"
+      ]
+    },
+    {
+      "mode": "missing-archive-readme",
+      "package": "@beehexa/workflow-designer-profile",
+      "failures": [
+        "@beehexa/workflow-designer-profile: README missing inside archive"
+      ]
+    },
+    {
+      "mode": "missing-archive-readme",
+      "package": "@beehexa/workflow-designer-react",
+      "failures": [
+        "@beehexa/workflow-designer-react: README missing inside archive"
+      ]
+    },
+    {
+      "mode": "missing-archive-readme",
+      "package": "@beehexa/workflow-designer-sources",
+      "failures": [
+        "@beehexa/workflow-designer-sources: README missing inside archive"
+      ]
+    },
+    {
+      "mode": "missing-archive-readme",
+      "package": "@beehexa/workflow-designer-vanilla",
+      "failures": [
+        "@beehexa/workflow-designer-vanilla: README missing inside archive"
+      ]
+    },
+    {
+      "mode": "missing-archive-readme",
+      "package": "@beehexa/workflow-designer-vue",
+      "failures": [
+        "@beehexa/workflow-designer-vue: README missing inside archive"
+      ]
+    },
+    {
+      "mode": "vue",
+      "label": "wrong resolved family",
+      "offender": "@beehexa/hexasync-workflow-vue",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113\n    if (failures.length) throw new Error(failures.join('\\n'));\n                               ^\n\nError: @beehexa/workflow-designer-vue: wrong resolved name @beehexa/hexasync-workflow-vue\n    at qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113:32)\n    at async file:///tmp/designer-mount-installed-VXZngh/vue/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "vue",
+      "label": "wrong sibling family",
+      "offender": "@beehexa/hexasync-workflow-core",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113\n    if (failures.length) throw new Error(failures.join('\\n'));\n                               ^\n\nError: @beehexa/workflow-designer-vue: wrong-family specifier @beehexa/hexasync-workflow-core\n    at qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113:32)\n    at async file:///tmp/designer-mount-installed-VXZngh/vue/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "vue",
+      "label": "workspace residue",
+      "offender": "@beehexa/workflow-designer-core@workspace:*",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113\n    if (failures.length) throw new Error(failures.join('\\n'));\n                               ^\n\nError: @beehexa/workflow-designer-vue: unresolved specifier @beehexa/workflow-designer-core@workspace:*\n    at qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113:32)\n    at async file:///tmp/designer-mount-installed-VXZngh/vue/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "vue",
+      "label": "wrong-family installed import",
+      "offender": "@beehexa/hexasync-workflow-core",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:123\n            if (specifier.startsWith('@beehexa/hexasync-workflow-')) throw new Error(`${expected}: wrong-family specifier ${specifier}`);\n                                                                           ^\n\nError: @beehexa/workflow-designer-vue: wrong-family specifier @beehexa/hexasync-workflow-core\n    at scan (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:123:76)\n    at async qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:132:5)\n    at async file:///tmp/designer-mount-installed-VXZngh/vue/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "vue",
+      "label": "missing installed framework peer",
+      "offender": "vue@^3.5.0",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113\n    if (failures.length) throw new Error(failures.join('\\n'));\n                               ^\n\nError: @beehexa/workflow-designer-vue: missing peer vue@^3.5.0\n    at qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113:32)\n    at async file:///tmp/designer-mount-installed-VXZngh/vue/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "vue",
+      "label": "incompatible installed framework peer",
+      "offender": "vue@0.0.1",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113\n    if (failures.length) throw new Error(failures.join('\\n'));\n                               ^\n\nError: @beehexa/workflow-designer-vue: incompatible peer vue@0.0.1 requires ^3.5.0\n    at qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113:32)\n    at async file:///tmp/designer-mount-installed-VXZngh/vue/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "vue",
+      "omission": "@vue-flow/core/dist/style.css",
+      "geometry": {
+        "width": 1280,
+        "height": 900,
+        "nodes": [
+          {
+            "label": "Start",
+            "x": 310,
+            "y": 362,
+            "width": 166,
+            "height": 86,
+            "position": "static",
+            "authoredX": 310,
+            "authoredY": 145,
+            "paints": [
+              "rgb(34, 197, 94)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(148, 163, 184)"
+            ]
+          },
+          {
+            "label": "Done",
+            "x": 288,
+            "y": 335,
+            "width": 166,
+            "height": 86,
+            "position": "static",
+            "authoredX": 288,
+            "authoredY": 32,
+            "paints": [
+              "rgb(34, 197, 94)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(148, 163, 184)"
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failures": [
+        "vue: required graph stylesheet missing: native node is static",
+        "vue: required graph stylesheet missing: native node is static",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "mode": "vue",
+      "brokenImportBuildRefused": true
+    },
+    {
+      "mode": "vue",
+      "malformedYamlRefused": true,
+      "unsupportedDesignVersionRefused": true
+    },
+    {
+      "mode": "react",
+      "label": "wrong resolved family",
+      "offender": "@beehexa/hexasync-workflow-react",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113\n    if (failures.length) throw new Error(failures.join('\\n'));\n                               ^\n\nError: @beehexa/workflow-designer-react: wrong resolved name @beehexa/hexasync-workflow-react\n    at qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113:32)\n    at async file:///tmp/designer-mount-installed-VXZngh/react/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "react",
+      "label": "wrong sibling family",
+      "offender": "@beehexa/hexasync-workflow-core",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113\n    if (failures.length) throw new Error(failures.join('\\n'));\n                               ^\n\nError: @beehexa/workflow-designer-react: wrong-family specifier @beehexa/hexasync-workflow-core\n    at qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113:32)\n    at async file:///tmp/designer-mount-installed-VXZngh/react/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "react",
+      "label": "workspace residue",
+      "offender": "@beehexa/workflow-designer-core@workspace:*",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113\n    if (failures.length) throw new Error(failures.join('\\n'));\n                               ^\n\nError: @beehexa/workflow-designer-react: unresolved specifier @beehexa/workflow-designer-core@workspace:*\n    at qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113:32)\n    at async file:///tmp/designer-mount-installed-VXZngh/react/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "react",
+      "label": "wrong-family installed import",
+      "offender": "@beehexa/hexasync-workflow-core",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:123\n            if (specifier.startsWith('@beehexa/hexasync-workflow-')) throw new Error(`${expected}: wrong-family specifier ${specifier}`);\n                                                                           ^\n\nError: @beehexa/workflow-designer-react: wrong-family specifier @beehexa/hexasync-workflow-core\n    at scan (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:123:76)\n    at async qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:132:5)\n    at async file:///tmp/designer-mount-installed-VXZngh/react/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "react",
+      "label": "missing installed framework peer",
+      "offender": "react@^19.0.0",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113\n    if (failures.length) throw new Error(failures.join('\\n'));\n                               ^\n\nError: @beehexa/workflow-designer-react: missing peer react@^19.0.0\n    at qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113:32)\n    at async file:///tmp/designer-mount-installed-VXZngh/react/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "react",
+      "label": "incompatible installed framework peer",
+      "offender": "react@0.0.1",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113\n    if (failures.length) throw new Error(failures.join('\\n'));\n                               ^\n\nError: @beehexa/workflow-designer-react: incompatible peer react@0.0.1 requires ^19.0.0\n    at qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113:32)\n    at async file:///tmp/designer-mount-installed-VXZngh/react/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "react",
+      "omission": "@xyflow/react/dist/style.css",
+      "geometry": {
+        "width": 1280,
+        "height": 900,
+        "nodes": [
+          {
+            "label": "Start",
+            "x": 310,
+            "y": 206,
+            "width": 162,
+            "height": 82,
+            "position": "static",
+            "authoredX": 310,
+            "authoredY": 145,
+            "paints": [
+              "rgb(34, 197, 94)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(148, 163, 184)"
+            ]
+          },
+          {
+            "label": "Done",
+            "x": 288,
+            "y": 175,
+            "width": 162,
+            "height": 82,
+            "position": "static",
+            "authoredX": 288,
+            "authoredY": 32,
+            "paints": [
+              "rgb(34, 197, 94)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(148, 163, 184)"
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failures": [
+        "react: required graph stylesheet missing: native node is static",
+        "react: required graph stylesheet missing: native node is static",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "mode": "react",
+      "brokenImportBuildRefused": true
+    },
+    {
+      "mode": "react",
+      "malformedYamlRefused": true,
+      "unsupportedDesignVersionRefused": true
+    },
+    {
+      "mode": "vanilla",
+      "label": "wrong resolved family",
+      "offender": "@beehexa/hexasync-workflow-vanilla",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113\n    if (failures.length) throw new Error(failures.join('\\n'));\n                               ^\n\nError: @beehexa/workflow-designer-vanilla: wrong resolved name @beehexa/hexasync-workflow-vanilla\n    at qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113:32)\n    at async file:///tmp/designer-mount-installed-VXZngh/vanilla/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "vanilla",
+      "label": "wrong sibling family",
+      "offender": "@beehexa/hexasync-workflow-core",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113\n    if (failures.length) throw new Error(failures.join('\\n'));\n                               ^\n\nError: @beehexa/workflow-designer-vanilla: wrong-family specifier @beehexa/hexasync-workflow-core\n    at qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113:32)\n    at async file:///tmp/designer-mount-installed-VXZngh/vanilla/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "vanilla",
+      "label": "workspace residue",
+      "offender": "@beehexa/workflow-designer-core@workspace:*",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113\n    if (failures.length) throw new Error(failures.join('\\n'));\n                               ^\n\nError: @beehexa/workflow-designer-vanilla: unresolved specifier @beehexa/workflow-designer-core@workspace:*\n    at qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113:32)\n    at async file:///tmp/designer-mount-installed-VXZngh/vanilla/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "vanilla",
+      "label": "unexpected vanilla peer",
+      "offender": "must declare no peerDependencies",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113\n    if (failures.length) throw new Error(failures.join('\\n'));\n                               ^\n\nError: @beehexa/workflow-designer-vanilla: missing peer vue@^3.5.0\n@beehexa/workflow-designer-vanilla: must declare no peerDependencies\n    at qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:113:32)\n    at async file:///tmp/designer-mount-installed-VXZngh/vanilla/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "vanilla",
+      "label": "wrong-family installed import",
+      "offender": "@beehexa/hexasync-workflow-core",
+      "nonzeroExit": true,
+      "diagnostic": "file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:123\n            if (specifier.startsWith('@beehexa/hexasync-workflow-')) throw new Error(`${expected}: wrong-family specifier ${specifier}`);\n                                                                           ^\n\nError: @beehexa/workflow-designer-vanilla: wrong-family specifier @beehexa/hexasync-workflow-core\n    at scan (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:123:76)\n    at async qualifyInstalledConsumer (file:///config/feats/workflow-designer/hexasync-templates-vscode-ext/scripts/verify-designer-mount-examples.mjs:132:5)\n    at async file:///tmp/designer-mount-installed-VXZngh/vanilla/[eval1]:1:157\n\nNode.js v22.23.1\n"
+    },
+    {
+      "mode": "vanilla",
+      "brokenImportBuildRefused": true
+    },
+    {
+      "mode": "vanilla",
+      "malformedYamlRefused": true,
+      "unsupportedDesignVersionRefused": true
+    }
+  ],
+  "scratch": "/tmp/designer-mount-installed-VXZngh",
+  "failures": [],
+  "sourceTree": "ddc7234929151396554a3db9e12e9e5f64dce527",
+  "sourceBindingExclusions": [
+    "packages/workflow-designer-vscode/evidence/production-bundle-ownership.json"
+  ],
+  "readmeSources": [
+    {
+      "package": "@beehexa/workflow-designer-core",
+      "privateExtension": false
+    },
+    {
+      "package": "@beehexa/workflow-designer-docs",
+      "privateExtension": false
+    },
+    {
+      "package": "@beehexa/workflow-designer-intellisense",
+      "privateExtension": false
+    },
+    {
+      "package": "@beehexa/workflow-designer-mcp",
+      "privateExtension": false
+    },
+    {
+      "package": "@beehexa/workflow-designer-model",
+      "privateExtension": false
+    },
+    {
+      "package": "@beehexa/workflow-designer-playground",
+      "privateExtension": false
+    },
+    {
+      "package": "@beehexa/workflow-designer-profile",
+      "privateExtension": false
+    },
+    {
+      "package": "@beehexa/workflow-designer-react",
+      "privateExtension": false
+    },
+    {
+      "package": "@beehexa/workflow-designer-sources",
+      "privateExtension": false
+    },
+    {
+      "package": "@beehexa/workflow-designer-vanilla",
+      "privateExtension": false
+    },
+    {
+      "package": "@beehexa/workflow-designer-vscode",
+      "privateExtension": true
+    },
+    {
+      "package": "@beehexa/workflow-designer-vue",
+      "privateExtension": false
+    }
+  ]
+}
