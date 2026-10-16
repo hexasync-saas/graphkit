@@ -9,6 +9,9 @@ import { generateLicensing } from '../../../scripts/lib/artifactLicensing.mjs';
 import { bundleStandaloneDeclarations } from '../../../scripts/bundle-standalone-declarations.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+// Knowledge generation introspects the MCP API; bootstrap it from committed
+// sources before regenerating and compiling the final embedded knowledge.
+execFileSync(process.platform === 'win32' ? 'yarn.cmd' : 'yarn', ['tsc', '-p', 'tsconfig.build.json'], { cwd: root, stdio: 'inherit' });
 execFileSync(process.execPath, ['tools/bundle-designer-knowledge.mjs'], {
   cwd: fileURLToPath(new URL('../../../', import.meta.url)), stdio: 'inherit',
 });
