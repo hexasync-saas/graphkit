@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added GitHub Actions PR verification and tag-triggered VSIX releases. Release assets are built and checked before publication; no Marketplace/npm publication or deployment is performed.
 - Extracted all twelve Workflow Designer packages, owned assets, examples, tests, and local development tooling into the independent Graphkit repository. Existing public package names and extension command IDs remain unchanged.
 - Added standalone workspace build, stdio MCP, playground, and local VSIX packaging commands. None requires the HexaSync Templates extension or a sibling checkout.
 - Bundled every MCP JavaScript entrypoint for independent local archive installation; only the published JSONata worker runtime remains an npm dependency.
