@@ -2,6 +2,14 @@
 
 Standalone workflow-design packages, a local authoring playground, a stdio MCP server, an AI toolkit and a dedicated VS Code extension. Community consumers do not need the HexaSync Templates extension or its repository.
 
+## Install in VS Code
+
+Install [Beehexa Workflow Designer](https://marketplace.visualstudio.com/items?itemName=beehexa-corp.workflow-designer-vscode) from Extensions, or run `code --install-extension beehexa-corp.workflow-designer-vscode`.
+
+Reload VS Code, open a trusted project folder, then run **Beehexa Workflow Designer: Start Playground** and **Beehexa Workflow Designer: Open Playground** from the Command Palette. Click **Open Workflow Authoring** to begin configuring themes, shapes, node rules and connections. No npm packages or HexaSync Templates extension are required.
+
+Authoring changes stay in the tab until exported. Use **Import/Export** to download both `designer.yaml` and `workflow-design.json` before closing or reloading.
+
 ## Installation boundaries
 
 | Surface | Use without an extension | Included in the Workflow Designer extension |

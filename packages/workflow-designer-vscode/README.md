@@ -1,6 +1,6 @@
 # `@beehexa/workflow-designer-vscode`
 
-The private dedicated Beehexa Workflow Designer workspace extension. It owns the shipped playground app, editor commands, IntelliSense installation, and native MCP registration, and is the consumer entrypoint for VS Code users.
+The dedicated Beehexa Workflow Designer workspace extension. It owns the shipped playground app, editor commands, IntelliSense installation, and native MCP registration, and is the consumer entrypoint for VS Code users. Its npm workspace is private; the extension is distributed through VS Code Marketplace and GitHub release VSIX assets.
 
 ## Product: design and inspect, not execute
 
@@ -82,11 +82,13 @@ The `workspace:*` values above are source-manifest facts; Yarn may rewrite works
 
 ## Install and minimum launch
 
-This private package is the VS Code extension, not an npm renderer library. Obtain the local `.vsix` artifact and install it into the host you run:
+Install [Beehexa Workflow Designer](https://marketplace.visualstudio.com/items?itemName=beehexa-corp.workflow-designer-vscode) from VS Code Extensions, or use:
 
 ```sh
-code --install-extension ./workflow-designer-vscode.vsix
+code --install-extension beehexa-corp.workflow-designer-vscode
 ```
+
+Reload the window after installation. Alternatively, install the `.vsix` attached to the GitHub release using **Extensions → … → Install from VSIX…**.
 
 ### One-command local development install
 
@@ -135,7 +137,7 @@ and activation are separate from the CLI inventory verification.
 
 Open a trusted workspace, then run **Beehexa Workflow Designer: Start Playground** followed by **Open Playground** from the Command Palette. The browser application mounts the designer; VS Code supplies workspace filesystem and process capabilities. Restricted/virtual workspaces have the declared read-only limitations. Stop with **Stop Playground**. Profile/sample commands retain their sample bundle format; finished configuration uses two separately versioned files in the design UI.
 
-No npm peers are required by extension users; framework dependencies are bundled by the extension. Active YAML IntelliSense requires `redhat.vscode-yaml >=1.22.0`. VS Code `^1.90.0` is required. Library consumers choose one renderer instead. No Marketplace publication is claimed.
+No npm peers are required by extension users; framework dependencies are bundled by the extension. Active YAML IntelliSense requires `redhat.vscode-yaml >=1.22.0`. VS Code `^1.90.0` is required. Library consumers choose one renderer instead.
 
 This README and the accompanying CHANGELOG are shipped in the locally built VSIX
 and are readable in the installed extension’s **Details** and **Changelog** tabs.
