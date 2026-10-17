@@ -1,14 +1,15 @@
-name: Release VSIX
+name: Release and publish VSIX
 
 on:
   push:
-    tags: ['v*']
+    tags: ['v*', 'marketplace/v*']
 
 permissions:
   contents: read
 
 jobs:
   release:
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -33,3 +34,62 @@ jobs:
             packages/workflow-designer-vscode/evidence/workflow-designer-vscode.vsix \
             --verify-tag --title "Workflow Designer $GITHUB_REF_NAME" \
             --notes 'Install the attached VSIX using VS Code Extensions → … → Install from VSIX. Reload the window, open a trusted folder, then run Beehexa Workflow Designer: Start Playground and Open Playground. Click Open Workflow Authoring to configure the design. No npm packages or HexaSync Templates extension are required.'
+
+  marketplace:
+    needs: release
+    if: always() && (needs.release.result == 'success' || (needs.release.result == 'skipped' && startsWith(github.ref, 'refs/tags/marketplace/v')))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require Marketplace credentials
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if [ -z "$VSCE_PAT" ]; then
+            echo "::error::Configure the VSCE_PAT Actions secret for the beehexa-corp Marketplace publisher in this repository. GitHub release upload is not Marketplace publication."
+            exit 1
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13.1'
+      - name: Download the verified release artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          RELEASE_TAG="${GITHUB_REF_NAME#marketplace/}"
+          echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
+          gh release download "$RELEASE_TAG" --pattern workflow-designer-vscode.vsix
+          unzip -t workflow-designer-vscode.vsix
+          unzip -p workflow-designer-vscode.vsix extension/package.json > manifest.json
+          VERSION="$(jq -r .version manifest.json)"
+          test "$RELEASE_TAG" = "v$VERSION"
+          test "$(jq -r .publisher manifest.json)" = beehexa-corp
+          test "$(jq -r .name manifest.json)" = workflow-designer-vscode
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - name: Publish the checked bytes and verify Marketplace availability
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          ASSET="https://beehexa-corp.gallery.vsassets.io/_apis/public/gallery/publisher/beehexa-corp/extension/workflow-designer-vscode/$VERSION/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage"
+          live() {
+            curl --fail --silent --show-error --location --max-time 120 "$ASSET" --output marketplace.vsix &&
+              cmp --silent workflow-designer-vscode.vsix marketplace.vsix
+          }
+          if live; then
+            echo "The exact release VSIX is already live on Marketplace."
+            exit 0
+          fi
+          for attempt in 1 2 3; do
+            if npx --yes @vscode/vsce@4.0.0 publish --no-dependencies --packagePath workflow-designer-vscode.vsix; then
+              for probe in 1 2 3 4 5 6; do
+                if live; then exit 0; fi
+                sleep 20
+              done
+              echo "::error::Publish returned success but the exact VSIX is not available on Marketplace."
+              exit 1
+            fi
+            if live; then exit 0; fi
+            sleep "$((attempt * 20))"
+          done
+          echo "::error::Marketplace publication failed; the GitHub release alone does not constitute a successful release."
+          exit 1
