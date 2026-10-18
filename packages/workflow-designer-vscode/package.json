@@ -2,7 +2,7 @@
   "name": "@beehexa/workflow-designer-vscode",
   "displayName": "Beehexa Workflow Designer",
   "description": "Dedicated workspace extension for Beehexa Workflow Designer.",
-  "version": "2608.20.17",
+  "version": "2610.18.1",
   "private": true,
   "publisher": "beehexa-corp",
   "license": "SEE LICENSE IN LICENSE",

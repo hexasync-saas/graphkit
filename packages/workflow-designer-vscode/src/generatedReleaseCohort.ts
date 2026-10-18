@@ -13,7 +13,7 @@ export const EMBEDDED_WORKFLOW_DESIGNER_RELEASE_COHORT = {
     "mcp": "2608.20.17",
     "intellisense": "2608.20.17",
     "playground": "2608.20.17",
-    "extension": "2608.20.17",
+    "extension": "2610.18.1",
     "parityCorpus": "sha256:68c8727bbf1f6a16ca0aa0bdf57a7983db8f9007753ed78a8e2c09dceddfa30f"
   },
   "protocols": {
@@ -22,5 +22,5 @@ export const EMBEDDED_WORKFLOW_DESIGNER_RELEASE_COHORT = {
     "diagnostics": "1",
     "mcp": "2025-06-18"
   },
-  "bomHash": "sha256:bb78ff3b1e8e8bfa1186630583ab7088fa02814f120f9188cc674dfba0212d3f"
+  "bomHash": "sha256:c9c3bb50bb20c962ace8bb393ace224d237e4808ebf8cc30c71a10129f3c5089"
 } as const satisfies WorkflowDesignerReleaseCohort;

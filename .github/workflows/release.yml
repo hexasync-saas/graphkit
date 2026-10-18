@@ -33,7 +33,13 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             packages/workflow-designer-vscode/evidence/workflow-designer-vscode.vsix \
             --verify-tag --title "Workflow Designer $GITHUB_REF_NAME" \
-            --notes 'Install the attached VSIX using VS Code Extensions → … → Install from VSIX. Reload the window, open a trusted folder, then run Beehexa Workflow Designer: Start Playground and Open Playground. Click Open Workflow Authoring to configure the design. No npm packages or HexaSync Templates extension are required.'
+            --notes "Install Beehexa Workflow Designer from VS Code Marketplace: https://marketplace.visualstudio.com/items?itemName=beehexa-corp.workflow-designer-vscode
+
+          Consumer guide: https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/packages/workflow-designer-vscode/README.md
+
+          Reload VS Code, open a trusted project folder, run Beehexa Workflow Designer: Start Playground, then Open Playground and Open Workflow Authoring. Playground is bundled; no npm packages or HexaSync Templates extension are required. Optional AI tools: Install AI Toolkit. Optional YAML completion: install YAML by Red Hat, then Install IntelliSense Pack. Export both configuration files before closing the authoring tab.
+
+          Marketplace publication is a separate required job in this release workflow; check that job before assuming a new version is available. The attached VSIX is an alternative for manual installation."
 
   marketplace:
     needs: release

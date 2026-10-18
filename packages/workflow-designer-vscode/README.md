@@ -1,35 +1,133 @@
-# `@beehexa/workflow-designer-vscode`
+# Beehexa Workflow Designer
 
-The dedicated Beehexa Workflow Designer workspace extension. It owns the shipped playground app, editor commands, IntelliSense installation, and native MCP registration, and is the consumer entrypoint for VS Code users. Its npm workspace is private; the extension is distributed through VS Code Marketplace and GitHub release VSIX assets.
+Design workflow appearance in a visual Playground: themes, node shapes, rules, connections and layout. Use this extension without cloning a repository, running a build or installing npm packages.
 
-## Product: design and inspect, not execute
+**Start here:** [Install](#1-install-the-extension) → [Open Playground](#2-open-the-playground) → [Configure](#3-create-your-first-configuration) → [Save](#4-save-and-reopen-your-work) → [Optional tools](#5-install-optional-tools).
 
-Workflow Designer renders workflow structure and lets you author presentation profiles
-and design configuration in a bundled local playground. Its configuration controls
-node shapes, themes, classification, connections and layout. Workflow source remains
-separate from the profile and saved design; this extension does not run your business
-workflow, supply a hosted service or perform application-specific writeback.
+## 1. Install the extension
 
-The dedicated extension coordinates its bundled Model, Profile, Core, renderer,
-Playground, Docs, IntelliSense and MCP components as one recorded release cohort.
-You do not install renderer npm packages to use this VSIX. Its playground and MCP
-runtime are included locally; reading Guidelines does not require a network download
-or another checkout. External client registration still needs the client you select.
+1. In VS Code, open **Extensions** (`Ctrl+Shift+X`, or `Cmd+Shift+X` on macOS).
+2. Search for `@id:beehexa-corp.workflow-designer-vscode`.
+3. Install **Beehexa Workflow Designer** by **Beehexa Corp** from [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=beehexa-corp.workflow-designer-vscode).
+4. Run **Developer: Reload Window** from the Command Palette.
+5. Use **File → Open Folder…** to open your project. Trust the folder only if you trust its contents.
 
-### Included authoring and AI toolkit
+Use VS Code 1.90 or newer within the 1.x release line. For Remote SSH, containers or a remote browser editor, install into the workspace's remote extension host when VS Code offers that target. Playground needs a desktop or remote Node-capable host; a browser-only virtual workspace cannot launch it.
 
-This VSIX includes the standalone Workflow Designer authoring application and the AI toolkit;
-neither the HexaSync Templates extension nor separately installed Graphkit packages are required.
-Run **Beehexa Workflow Designer: Start Playground**, open its authenticated workspace preview,
-and click **Open Workflow Authoring** to reach Theme/Shape/Node Rule/Connectivity Studios and
-Workflow Composer. The existing workspace profile preview and folder synchronization remain
-available; authoring changes stay in the authoring tab until you export their configuration.
-The authoring document and its assets use the same bridge session protection as the preview.
+### What do I need to install?
 
-Run **Beehexa Workflow Designer: Install AI Toolkit** to preview and explicitly install bundled
-skills/MCP configuration for your selected client. The bundled toolkit and stdio MCP run locally,
-without runtime package downloads. Standalone MCP, toolkit and playground packages remain
-independently installable outside VS Code.
+| What you want | What to install or run |
+| --- | --- |
+| Visual Playground | Just this extension. Playground and its runtime are already included. |
+| Edit profile YAML with completion and validation | Install **YAML** by **Red Hat** (`redhat.vscode-yaml`, version 1.22.0 or newer), then run **Install IntelliSense Pack**. |
+| Give an AI assistant Designer skills or MCP tools | Install your preferred AI client separately, then run **Install AI Toolkit** as described below. |
+| Read usage and configuration reference | Run **Open Guidelines**; the documentation is bundled. |
+
+You do **not** need HexaSync Templates, Node/npm/Yarn installed separately for these extension commands, renderer packages, or a separately installed Playground/MCP server. The extension does not install or authenticate an AI client for you.
+
+## 2. Open the Playground
+
+1. Open the Command Palette: `Ctrl+Shift+P` (macOS: `Cmd+Shift+P`).
+2. Run **Beehexa Workflow Designer: Start Playground**. It starts the bundled local server and opens the workspace preview in your browser.
+3. If the browser did not open, or you closed the tab, run **Beehexa Workflow Designer: Open Playground**.
+4. In the preview page, click **Open Workflow Authoring**.
+
+The authoring page contains the studios and live canvas. You do not run a terminal command or install a second application to reach it.
+
+To inspect an existing profile folder in the workspace preview, run **Beehexa Workflow Designer: Open Profile Folder** and select its workspace folder. This is separate from the authoring tab's two-file import described below.
+
+For remote editors, use **Open Playground** so VS Code supplies its forwarded address. Do not copy the server's remote `127.0.0.1` address into your local browser, share the authenticated link, or make the port public. Run **Beehexa Workflow Designer: Stop Playground** when finished.
+
+## 3. Create your first configuration
+
+1. Open **Theme Studio**.
+2. Enter a new theme ID and click **Create theme**.
+3. Edit `node.background value`. The new theme becomes active and the live canvas reflects the change.
+4. Use **Undo** and **Redo** to review or restore edits.
+5. Continue with the other studios:
+
+| Studio | What you configure |
+| --- | --- |
+| Theme Studio | Colors and shared presentation styles. |
+| Shape Studio | Node shapes and sizing. |
+| Node Rule Studio | Rules that select a node's presentation. |
+| Connectivity Studio | Visual connection rules. |
+| Workflow Composer | The workflow used in the authoring session. |
+| Diagnostics | Problems reported while authoring. |
+
+Designer is an authoring and presentation tool, **not a workflow execution engine**. It does not execute business actions or automatically write changes into your application's backend.
+
+## 4. Save and reopen your work
+
+**Authoring changes stay in the browser tab. Closing or reloading it discards changes you have not exported. Storage is not implemented; do not assume autosave.**
+
+### Save
+
+1. Open **Import/Export** in the authoring page.
+2. Click **Download designer.yaml** to save the profile (themes, shapes and rules).
+3. Click **Download workflow-design.json** to save the design (positions, sizes, waypoints and viewport).
+4. Keep both files together in your project or chosen storage.
+
+### Reopen
+
+1. Open the authoring page and its **Import/Export** panel.
+2. Select **both** `designer.yaml` and `workflow-design.json` together in the paired upload control.
+3. Review the preview, then click **Activate configuration**. Cancel leaves the current configuration unchanged; activation is undoable.
+
+The pair must match the workflow in the current application/session. It does **not** export the current workflow source, custom framework components or host callbacks. Changes to workflow structure in Composer are not saved by these two downloads. Your consuming application owns that workflow and any business integration.
+
+The VS Code **Import Profile / Export Profile** commands use a separate profile/sample bundle format; they are not substitutes for the authoring page's two-file configuration exchange.
+
+## 5. Install optional tools
+
+### YAML IntelliSense
+
+1. Install **YAML** by **Red Hat** (`redhat.vscode-yaml`) from Extensions, version 1.22.0 or newer.
+2. Open your project folder.
+3. Run **Beehexa Workflow Designer: Install IntelliSense Pack** from the Command Palette.
+4. In a multi-root workspace, select the target folder when prompted.
+5. Open the profile/sample YAML in the editor. The pack adds workspace schema associations; the Red Hat extension provides completion and validation.
+
+This is optional for Playground. Installing the pack without a compatible YAML extension does not enable active YAML IntelliSense.
+
+### AI skills and MCP tools
+
+1. Install and sign in to the AI client you intend to use.
+2. In your trusted project, run **Beehexa Workflow Designer: Install AI Toolkit**.
+3. Select your client: `claude`, `codex`, `cursor`, `antigravity`, `pi`, `openclaw`, `vscode`, or `all`. Choose your actual client rather than `all` unless you need every configuration.
+4. Choose scope: **project** for this project, or **user** for your account on the extension-host machine. Project scope requires a filesystem workspace; in a multi-root window the installer uses the first workspace folder.
+5. Choose **Skills and MCP**, **Skills only**, or **MCP only**.
+6. Read the paths and proposed changes in the **Workflow Designer AI Toolkit** Output channel. This first run is a preview; it writes nothing.
+7. Click **Install** in the confirmation dialog only after reviewing the preview.
+8. Reload the selected AI client so it reads its new configuration.
+
+Skills provide Designer-specific instructions to your assistant. MCP provides Designer tools and bundled reference resources. These components are optional and independent of the visual Playground; the toolkit installer does **not** install Playground. It preserves unrelated client settings and backs up existing configuration. If preview fails, nothing is installed; inspect the named Output channel instead of assuming success.
+
+External AI clients launch the bundled MCP entry with `node` on their own `PATH` (Node 20.9 or newer). That runtime must be available where the client runs; the extension-host runtime does not install Node for a separate client. In a remote workspace, the generated bundled-server path belongs to the remote machine: run the client there or configure its separately installed local MCP server instead. Skills-only installation does not require an MCP runtime.
+
+For the extension's native VS Code MCP integration, avoid configuring a second copy of the same server. **Install MCP Knowledge Base** is the separate client-configuration route; **Run MCP Doctor** diagnoses that route. Client/version combinations without measured automatic support may require manual configuration; a successful configuration write alone does not prove an AI client connected.
+
+### Read the bundled guide
+
+Run **Beehexa Workflow Designer: Open Guidelines** for the canonical configuration reference. MCP-aware clients can discover the bundled documentation through `bwd://index`; this is an MCP resource URI, not a browser URL.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Start Playground is missing or unavailable | Reload after installation; use a trusted desktop/remote filesystem workspace with a Node-capable extension host. Browser-only virtual workspaces cannot start processes. |
+| Playground tab is closed, stale or has an invalid session | Run **Open Playground** for a fresh authenticated URL. If the server was stopped, run **Start Playground** first. |
+| Workspace preview says no profile folder is open | Use **Open Profile Folder** for an existing profile workspace, or use **Open Workflow Authoring** to enter the separate authoring application. |
+| Changes disappeared after closing the tab | Authoring has no autosave. Reimport the last exported two-file pair. Unsaved edits cannot be recovered from these exports. |
+| YAML has no completion | Check the Red Hat YAML extension version, run **Install IntelliSense Pack**, and verify the selected workspace folder. |
+| AI tools are missing | Check the **Workflow Designer AI Toolkit** Output channel, the selected client/scope/components and its reload state. For the separate MCP client route, run **Run MCP Doctor**. |
+| Two Workflow Designer entries are installed | The supported extension ID is **`beehexa-corp.workflow-designer-vscode`**. The legacy local ID **`beehexa-corp.beehexa-workflow-designer-vscode`** is a different extension; remove only that legacy entry if present, then reload. |
+
+Use **Beehexa Workflow Designer: Show Status** when reporting a problem. Include VS Code version, extension version, host type, the command you ran and its diagnostic message. Do not share authentication links, credentials or private workflow data.
+
+## Technical and maintainer reference
+
+The sections below describe package versions, API/support policy and source-development installation. They are not prerequisites for the consumer steps above. The npm workspace remains private; the VS Code extension is distributed through Marketplace and GitHub release assets.
 
 ## Package facts
 

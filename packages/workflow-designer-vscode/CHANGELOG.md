@@ -1,5 +1,12 @@
 # Workflow Designer extension changelog
 
+## 2610.18.1 — Consumer getting started
+
+- Replaced the technical opening of Details with a consumer-first installation and Playground walkthrough.
+- Documented first theme configuration, two-file export/import and the lack of authoring autosave.
+- Added step-by-step YAML IntelliSense and AI skills/MCP installation, client/scope/component choices, preview approval and troubleshooting.
+- Kept package/API policy and source-development installation below the consumer guide.
+
 ## Unreleased — Independent Graphkit product
 
 - Moved the extension and its owned packages into Graphkit without requiring HexaSync Templates.
