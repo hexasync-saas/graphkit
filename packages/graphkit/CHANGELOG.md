@@ -13,6 +13,13 @@ what it draws. Names change; see [MIGRATION.md](./MIGRATION.md).
   `teal`, `magenta` and `purple` are no longer built in; supply them as host
   tones.
 - `@beehexa/graphkit/theme.css` provides the default beehexa.design look.
+- `layoutWorkflowStaged` keeps each node level with its layout neighbours in the
+  adjacent stages: each stage column of a cluster is reordered by barycentre and
+  placed by isotonic regression, keeping the stage x positions and the 56 px
+  column gap. A pinned node no longer turns off cluster packing: clusters
+  without a pinned node are packed around the clusters with one, which are laid
+  out on their own and never move. An empty `pinned` set now lays out exactly
+  like no `pinned` option.
 - The editor-host bridge and the serializable renderer projection
   (`createVsCodeHostBridge`, `createVanillaRenderer` and their types) are
   removed; they belong to the host.

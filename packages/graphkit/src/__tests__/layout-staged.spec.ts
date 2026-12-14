@@ -1,8 +1,10 @@
 // Ported from the extension's `test/profileOverview/layout.spec.ts` (staged layout, cluster packing and the fallback
-// grid) with neutral names; the fixtures are the graphs that spec projected, and every expected value is kept. The
-// exact placements are what the extension's layout returned for the same input before the move.
+// grid) with neutral names; the fixtures are the graphs that spec projected. The exact placements are what the
+// extension's layout returned for the same input before the move, except where a stage column is now lined up with its
+// layout neighbours (backorder and arrangement, 2026-12-14): there only the y inside a column changed.
 import { describe, expect, it } from 'vitest';
 import type { WorkflowCanvasGraph } from '../canvas.js';
+import { createWorkflowLayeredLayout } from '../layout-layered.js';
 import { layoutWorkflowFallbackGrid, layoutWorkflowStaged, type WorkflowStagedLayoutInput } from '../layout-staged.js';
 
 /** Fixtures the extension projected (`profileOverviewCanvasGraph`) for its layout spec, with order-preserving neutral IDs: nodes [id, label], edges [id, source, target, layout?], one stage per `ids` entry. */
@@ -13,10 +15,15 @@ const FIXTURES = {
   arrangement: {"nodes":[["n0","a"],["n1","b"],["n2","c"],["n3","d"],["n4","e"],["n5","f"],["n6","g"],["n7","n7"],["n8","n8"],["n9","n9"],["n10","n10"],["n11","n11"]],"edges":[["e0","n0","n7"],["e1","n8","n0"],["e2","n9","n0"],["e3","n1","n9"],["e4","n7","n1"],["e5","n2","n9"],["e6","n7","n2"],["e7","n3","n10"],["e8","n11","n4"],["e9","n3","n5",false]],"stages":[1,3,3,1,1,1,1,2,0,4,2,0],"ids":["n0","n1","n2","n3","n4","n5","n6","n7","n8","n9","n10","n11"]},
   ten: {"nodes":[["n0","a"],["n1","b"],["n2","c"],["n3","d"],["n4","e"],["n5","f"],["n6","g"],["n7","h"],["n8","i"],["n9","j"]],"edges":[],"stages":[1,1,1,1,1,1,1,1,1,1],"ids":["n0","n1","n2","n3","n4","n5","n6","n7","n8","n9"]},
 } as const;
-/** [x, y, width, height] per node that the extension's `layoutProfileOverview` returned for the same input. */
+/**
+ * [x, y, width, height] per node. `ten` is what the extension's `layoutProfileOverview` returned for the same input.
+ * In `backorder` the stage-2 node fed by all three stage-1 nodes now sits level with the middle one (y 128, was 0), and
+ * its stage-3 targets follow it; in `arrangement` the core chain sits midway between its two stage-3 targets (y 374, was
+ * 316). Every x is unchanged.
+ */
 const PLACED = {
-  backorder: [[0,0,240,72],[0,128,240,72],[0,256,240,72],[592,128,240,72],[592,0,240,72],[296,0,240,72],[296,128,240,72]],
-  arrangement: [[156,316,100,60],[468,316,100,60],[468,432,100,60],[0,100,100,60],[336,0,100,60],[0,216,100,60],[0,0,100,60],[312,316,100,60],[0,316,100,60],[624,316,100,60],[156,100,100,60],[180,0,100,60]],
+  backorder: [[0,0,240,72],[0,128,240,72],[0,256,240,72],[592,213,240,72],[592,85,240,72],[296,128,240,72],[296,256,240,72]],
+  arrangement: [[156,374,100,60],[468,316,100,60],[468,432,100,60],[0,100,100,60],[336,0,100,60],[0,216,100,60],[0,0,100,60],[312,374,100,60],[0,374,100,60],[624,374,100,60],[156,100,100,60],[180,0,100,60]],
   ten: [[0,0,100,60],[180,0,100,60],[360,0,100,60],[0,100,100,60],[180,100,100,60],[360,100,100,60],[0,200,100,60],[180,200,100,60],[360,200,100,60],[0,300,100,60]],
 } as const;
 
@@ -125,13 +132,6 @@ describe('staged arrangement', () => {
     expect(placed(result)).toEqual(PLACED.ten);
   });
 
-  it('does not pack clusters when a node is pinned', async () => {
-    const input = inputOf(FIXTURES.ten);
-    const pinned = await layoutWorkflowStaged(input, { size: () => size, pinned: new Set(['n0']) });
-    expect(placed(pinned)).not.toEqual(PLACED.ten);
-    expect(pinned.nodes[0]!.position).toEqual({ x: 0, y: 0 });
-  });
-
   it('lets an excluded edge join clusters without placing any node', async () => {
     const input = inputOf(FIXTURES.arrangement); const core = input.graph.nodes.filter(node => ['a', 'b', 'c'].includes(node.label!)).map(node => node.id);
     const gated = (...gates: [number, number][]) => ({ ...input, graph: { ...input.graph, edges: [...input.graph.edges, ...gates.map(([source, target], at) => ({ id: `gate${at}`, source: core[source]!, target: core[target]!, layout: false }))] } });
@@ -151,5 +151,104 @@ describe('staged arrangement', () => {
     // The same edges do place nodes when they are not excluded, so this arrangement can tell.
     expect(await place(crossed, true)).not.toEqual(without);
     for (const gates of [crossed, [['t0', 't2'], ['t1', 't3']], [['t3', 't0']]]) expect(await place(gates, false)).toEqual(without);
+  });
+});
+
+type Node = WorkflowCanvasGraph['nodes'][number];
+const boxOf = (nodes: readonly Node[]) => ({ left: Math.min(...nodes.map(node => node.position.x)), top: Math.min(...nodes.map(node => node.position.y)), right: Math.max(...nodes.map(node => node.position.x + node.width!)), bottom: Math.max(...nodes.map(node => node.position.y + node.height!)) });
+const centre = (node: Node) => node.position.y + node.height! / 2;
+
+describe('staged columns next to their layout neighbours', () => {
+  // Three sources in stage 0 feed 3, 1 and 2 targets in stage 1; two excluded edges join them into one cluster. The
+  // layered layout stacks the six targets from the top, so the last ones end far below their source.
+  const fanInput = (): WorkflowStagedLayoutInput => {
+    const fan: [string, string[]][] = [['s0', ['t0', 't1', 't2']], ['s1', ['t3']], ['s2', ['t4', 't5']]];
+    const ids = fan.flatMap(([source, targets]) => [source, ...targets]);
+    return {
+      graph: { nodes: ids.map(id => ({ id, label: id, position: { x: 0, y: 0 } })), edges: [...fan.flatMap(([source, targets]) => targets.map(target => ({ id: `${source}${target}`, source, target }))), { id: 'gate0', source: 's0', target: 's1', layout: false }, { id: 'gate1', source: 's1', target: 's2', layout: false }] },
+      stages: ids.map(id => ({ id, stage: id.startsWith('s') ? 0 : 1 })),
+    };
+  };
+  const size = { width: 100, height: 60 };
+
+  it('keeps every target level with its source and the stage columns where they were', async () => {
+    const result = await layoutWorkflowStaged(fanInput(), { size: () => size }); const at = new Map(result.nodes.map(node => [node.id, node]));
+    expect(new Set(result.nodes.filter(node => node.id.startsWith('s')).map(node => node.position.x)).size).toBe(1);
+    expect(new Set(result.nodes.filter(node => node.id.startsWith('t')).map(node => node.position.x)).size).toBe(1);
+    // A single target sits exactly level with its source; a fan is centred on it.
+    expect(centre(at.get('t3')!)).toBe(centre(at.get('s1')!));
+    expect(centre(at.get('t1')!)).toBe(centre(at.get('s0')!));
+    expect((centre(at.get('t4')!) + centre(at.get('t5')!)) / 2).toBe(centre(at.get('s2')!));
+    const spans = result.edges.filter(edge => edge.layout !== false).map(edge => Math.abs(centre(at.get(edge.source)!) - centre(at.get(edge.target)!)));
+    expect(Math.max(...spans)).toBe(size.height + 56);
+    for (let i = 0; i < result.nodes.length; i++) for (let j = i + 1; j < result.nodes.length; j++) expect(disjoint(result.nodes[i]!, result.nodes[j]!)).toBe(true);
+    // Each column keeps the layered layout's 56 px gap between consecutive nodes.
+    const targets = result.nodes.filter(node => node.id.startsWith('t')).map(node => node.position.y).sort((a, b) => a - b);
+    for (let i = 1; i < targets.length; i++) expect(targets[i]! - targets[i - 1]!).toBeGreaterThanOrEqual(size.height + 56);
+  });
+
+  it('gives the same output for the same input', async () => {
+    const first = await layoutWorkflowStaged(fanInput(), { size: () => size }); const second = await layoutWorkflowStaged(fanInput(), { size: () => size });
+    expect(second).toEqual(first);
+  });
+
+  it('is not moved by an excluded edge', async () => {
+    const input = fanInput(); const without = await layoutWorkflowStaged(input, { size: () => size });
+    const crossed = { ...input, graph: { ...input.graph, edges: [...input.graph.edges, { id: 'far', source: 's0', target: 't5', layout: false }] } };
+    expect((await layoutWorkflowStaged(crossed, { size: () => size })).nodes.map(node => node.position)).toEqual(without.nodes.map(node => node.position));
+  });
+});
+
+describe('staged packing around pinned clusters', () => {
+  const size = { width: 100, height: 60 };
+  /** `count` two-node clusters (stage 0 to stage 1) and a three-node chain `p0 -> p1 -> p2`. */
+  const pairs = (count: number): WorkflowStagedLayoutInput => {
+    const nodes = [...Array.from({ length: count }, (_, at) => [`a${at}`, `b${at}`]).flat(), 'p0', 'p1', 'p2'];
+    return {
+      graph: { nodes: nodes.map(id => ({ id, label: id, position: { x: 0, y: 0 } })), edges: [...Array.from({ length: count }, (_, at) => ({ id: `e${at}`, source: `a${at}`, target: `b${at}` })), { id: 'p01', source: 'p0', target: 'p1' }, { id: 'p12', source: 'p1', target: 'p2' }] },
+      stages: nodes.map(id => ({ id, stage: id.startsWith('a') ? 0 : id.startsWith('b') ? 1 : Number(id.slice(1)) })),
+    };
+  };
+  const at = (input: WorkflowStagedLayoutInput, positions: Record<string, { x: number; y: number }>) => ({ ...input, graph: { ...input.graph, nodes: input.graph.nodes.map(node => ({ ...node, position: positions[node.id] ?? node.position })) } });
+  const clear = (a: ReturnType<typeof boxOf>, b: ReturnType<typeof boxOf>, gap: number) => a.right + gap <= b.left || b.right + gap <= a.left || a.bottom + gap <= b.top || b.bottom + gap <= a.top;
+
+  it('gives the unpinned packing for an empty pinned set', async () => {
+    const input = pairs(12);
+    expect(await layoutWorkflowStaged(input, { size: () => size, pinned: new Set() })).toEqual(await layoutWorkflowStaged(input, { size: () => size }));
+  });
+
+  it('keeps pinned nodes exactly, leaves their cluster to the layered layout and packs every other cluster clear of it', async () => {
+    const input = at(pairs(12), { p1: { x: 517, y: 263 } }); const pinned = new Set(['p1']);
+    const result = await layoutWorkflowStaged(input, { size: () => size, pinned }); const byId = new Map(result.nodes.map(node => [node.id, node]));
+    expect(byId.get('p1')!.position).toEqual({ x: 517, y: 263 });
+    // The held cluster's free nodes are where the layered layout puts them around the pinned one, with that cluster
+    // laid out alone: the 12 other clusters do not push them down.
+    const stages = new Map(input.stages.map(item => [item.id, item.stage])); const chain = { nodes: input.graph.nodes.filter(node => node.id.startsWith('p')), edges: input.graph.edges.filter(edge => edge.source.startsWith('p')) };
+    const layered = await createWorkflowLayeredLayout({ components: 'cluster', pinned, stage: node => stages.get(node.id), size: () => size })(chain, { direction: 'right', signal: new AbortController().signal });
+    for (const id of ['p0', 'p2']) expect(byId.get(id)!.position).toEqual(layered.find(item => item.id === id)!.position);
+    const held = boxOf(['p0', 'p1', 'p2'].map(id => byId.get(id)!));
+    for (let pair = 0; pair < 12; pair++) expect(clear(boxOf([byId.get(`a${pair}`)!, byId.get(`b${pair}`)!]), held, 40), `pair ${pair}`).toBe(true);
+    for (let i = 0; i < result.nodes.length; i++) for (let j = i + 1; j < result.nodes.length; j++) expect(disjoint(result.nodes[i]!, result.nodes[j]!), `${result.nodes[i]!.id} / ${result.nodes[j]!.id}`).toBe(true);
+    expect(await layoutWorkflowStaged(input, { size: () => size, pinned })).toEqual(result);
+  });
+
+  it('keeps many small clusters about as low as the unpinned packing when one node is pinned, not in a column', async () => {
+    const input = pairs(60); const free = await layoutWorkflowStaged(input, { size: () => size });
+    const freeBox = boxOf(free.nodes); const p2 = free.nodes.find(node => node.id === 'p2')!;
+    // The reader drags one card a little, as in a saved view: the chain's last node, 30 px right.
+    const pinned = await layoutWorkflowStaged(at(input, { p2: { x: p2.position.x + 30, y: p2.position.y } }), { size: () => size, pinned: new Set(['p2']) });
+    const height = boxOf(pinned.nodes).bottom - boxOf(pinned.nodes).top;
+    expect(height).toBeLessThanOrEqual((freeBox.bottom - freeBox.top) * 1.25);
+    // The 60 pairs alone, one per row, would be 60 × 60 + 59 × 40 px tall.
+    expect(height).toBeLessThan((60 * 60 + 59 * 40) / 3);
+    for (let i = 0; i < pinned.nodes.length; i++) for (let j = i + 1; j < pinned.nodes.length; j++) expect(disjoint(pinned.nodes[i]!, pinned.nodes[j]!)).toBe(true);
+  });
+
+  it('moves a cluster down past a pinned cluster that spans the whole shelf', async () => {
+    const input = at(pairs(3), { p0: { x: -400, y: 0 }, p2: { x: 2400, y: 0 } }); const pinned = new Set(['p0', 'p2']);
+    const result = await layoutWorkflowStaged(input, { size: () => size, pinned }); const byId = new Map(result.nodes.map(node => [node.id, node]));
+    const held = boxOf(['p0', 'p1', 'p2'].map(id => byId.get(id)!));
+    for (let pair = 0; pair < 3; pair++) expect(clear(boxOf([byId.get(`a${pair}`)!, byId.get(`b${pair}`)!]), held, 40)).toBe(true);
+    expect(byId.get('p0')!.position).toEqual({ x: -400, y: 0 }); expect(byId.get('p2')!.position).toEqual({ x: 2400, y: 0 });
   });
 });

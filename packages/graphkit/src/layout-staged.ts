@@ -1,5 +1,6 @@
 import type { WorkflowCanvasGraph, WorkflowCanvasNode } from './canvas.js';
 import { createWorkflowLayeredLayout } from './layout-layered.js';
+import { alignStagedCluster } from './layout-staged-align.js';
 
 /** A graph and the stage (layered column) of every node; every node must have exactly one. */
 export interface WorkflowStagedLayoutInput {
@@ -9,7 +10,10 @@ export interface WorkflowStagedLayoutInput {
 
 export interface WorkflowStagedLayoutOptions {
   readonly signal?: AbortSignal;
-  /** Nodes kept where they are. When any node is pinned, clusters are not packed, so a manual arrangement never moves. */
+  /**
+   * Nodes kept where they are. A cluster with a pinned node is not moved as a whole and its other nodes are placed by
+   * the layered layout around the pinned ones; every other cluster is still aligned and packed, clear of those clusters.
+   */
   readonly pinned?: ReadonlySet<string>;
   /** Node size. Defaults to the node's width and height, else 240 × 72. */
   readonly size?: (node: Readonly<WorkflowCanvasNode>) => { readonly width: number; readonly height: number };
@@ -32,10 +36,11 @@ export function layoutWorkflowFallbackGrid(graph: WorkflowCanvasGraph, pinned: R
 
 /**
  * Lay out a graph from left to right in the supplied stages. Every edge joins a cluster, including edges excluded
- * from placement (`layout: false`) and feedback edges; edges never change the supplied stages. Without pinned nodes,
- * whole clusters are then packed into landscape shelves (see below). Returns a new graph with every node's size set;
- * the input is not changed. Rejects duplicate IDs, a missing or invalid stage, a non-positive size, and an aborted
- * signal.
+ * from placement (`layout: false`) and feedback edges; edges never change the supplied stages. Inside each cluster
+ * without a pinned node, every stage column is then ordered and placed next to its layout neighbours (see
+ * `alignStagedCluster`), and those clusters are packed into landscape shelves around the clusters that hold a pinned
+ * node (see below). Returns a new graph with every node's size set; the input is not changed. Rejects duplicate IDs, a
+ * missing or invalid stage, a non-positive size, and an aborted signal.
  */
 export async function layoutWorkflowStaged(input: WorkflowStagedLayoutInput, options: WorkflowStagedLayoutOptions = {}): Promise<WorkflowCanvasGraph> {
   const nodes = input.graph.nodes.map(node => ({ ...node, position: { ...node.position } }));
@@ -53,10 +58,34 @@ export async function layoutWorkflowStaged(input: WorkflowStagedLayoutInput, opt
     if (!Number.isFinite(size.width) || !Number.isFinite(size.height) || size.width <= 0 || size.height <= 0) throw new TypeError('Staged layout requires positive finite node dimensions.');
     return [node.id, { width: size.width, height: size.height }] as const;
   }));
-  const adapter = createWorkflowLayeredLayout({ components: 'cluster', pinned: options.pinned, stage: node => stages.get(node.id), size: node => sizes.get(node.id)! });
-  const positions = await adapter({ nodes, edges }, { direction: 'right', signal: options.signal ?? new AbortController().signal });
-  const byId = new Map(positions.map(position => [position.id, { ...position, position: { ...position.position } }]));
-  if (!options.pinned?.size) packClusters(nodes, edges, byId, sizes);
+  const clusters = clustersOf(nodes, edges); const pinned = options.pinned ?? new Set<string>();
+  const held = clusters.map(ids => ids.some(id => pinned.has(id)));
+  // Clusters with a pinned node are laid out apart from the others, so unrelated clusters never push their free nodes
+  // away from the pinned ones, and a free cluster is laid out as if nothing were pinned.
+  const heldIds = new Set(clusters.filter((_, at) => held[at]).flat());
+  const signal = options.signal ?? new AbortController().signal; const byId = new Map<string, { id: string; position: { x: number; y: number } }>();
+  for (const part of heldIds.size ? [false, true] : [false]) {
+    const members = heldIds.size ? nodes.filter(node => heldIds.has(node.id) === part) : nodes; if (!members.length) continue;
+    const inside = heldIds.size ? edges.filter(edge => heldIds.has(edge.source) === part) : edges;
+    const adapter = createWorkflowLayeredLayout({ components: 'cluster', pinned: part ? pinned : undefined, stage: node => stages.get(node.id), size: node => sizes.get(node.id)! });
+    for (const position of await adapter({ nodes: members, edges: inside }, { direction: 'right', signal })) byId.set(position.id, { ...position, position: { ...position.position } });
+  }
+  const links = new Map<string, string[]>(); const linked = new Set<string>();
+  for (const edge of edges) {
+    if (edge.layout === false || !stages.has(edge.source) || !stages.has(edge.target) || stages.get(edge.source) === stages.get(edge.target)) continue;
+    const pair = edge.source < edge.target ? `${edge.source}\u0000${edge.target}` : `${edge.target}\u0000${edge.source}`; if (linked.has(pair)) continue;
+    linked.add(pair); for (const [from, to] of [[edge.source, edge.target], [edge.target, edge.source]] as const) { const list = links.get(from); if (list) list.push(to); else links.set(from, [to]); }
+  }
+  const origin = new Map(nodes.map(node => [node.id, (node.origin?.[1] ?? 0) * sizes.get(node.id)!.height]));
+  const heights = new Map([...sizes].map(([id, size]) => [id, size.height])); const parented = new Set(nodes.filter(node => node.parentId !== undefined).map(node => node.id));
+  for (const [at, ids] of clusters.entries()) {
+    if (held[at] || ids.some(id => parented.has(id))) continue;
+    const top = new Map(ids.map(id => [id, byId.get(id)!.position.y - origin.get(id)!]));
+    alignStagedCluster(ids, stages, top, heights, links);
+    for (const id of ids) byId.get(id)!.position.y = top.get(id)! + origin.get(id)!;
+  }
+  if (options.signal?.aborted) throw new DOMException('Layout cancelled.', 'AbortError');
+  packClusters(clusters, held, byId, sizes);
   return {
     nodes: nodes.map(node => {
       const position = byId.get(node.id);
@@ -72,30 +101,62 @@ const CLUSTER_GAP = 40;
 /** World pixels a 1400 px wide view shows at a readable zoom (0.75), less the fit padding. */
 const SHELF_WIDTH = 1800;
 
-/**
- * Pack whole clusters into landscape shelves. The layered layout stacks staged clusters one per row (it shares the
- * stage columns across clusters), so a graph of many small clusters became a column thousands of pixels tall. Each
- * cluster keeps its own stage columns and its order (top first, then left); the shelves are about one view wide (at
- * most 1.8 times their height), and never narrower than the widest cluster. Positions are moved in place.
- */
-function packClusters(nodes: readonly WorkflowCanvasNode[], edges: readonly { source: string; target: string }[], at: Map<string, { position: { x: number; y: number } }>, sizes: ReadonlyMap<string, { width: number; height: number }>): void {
+/** Connected clusters over every edge (excluded and feedback edges too), in node order. */
+function clustersOf(nodes: readonly WorkflowCanvasNode[], edges: readonly { source: string; target: string }[]): string[][] {
   const parent = new Map(nodes.map(node => [node.id, node.id]));
   const root = (id: string): string => { let current = id; while (parent.get(current) !== current) current = parent.get(current)!; parent.set(id, current); return current; };
   for (const edge of edges) if (parent.has(edge.source) && parent.has(edge.target)) parent.set(root(edge.source), root(edge.target));
   const members = new Map<string, string[]>();
   for (const node of nodes) { const key = root(node.id); members.set(key, [...(members.get(key) ?? []), node.id]); }
-  if (members.size < 2) return;
-  const clusters = [...members.values()].map(ids => {
+  return [...members.values()];
+}
+
+type Rect = { left: number; top: number; right: number; bottom: number };
+
+/**
+ * Pack whole clusters into landscape shelves. The layered layout stacks staged clusters one per row (it shares the
+ * stage columns across clusters), so a graph of many small clusters became a column thousands of pixels tall. Each
+ * cluster keeps its own stage columns and its order (top first, then left); the shelves are about one view wide (at
+ * most 1.8 times their height), and never narrower than the widest cluster. Positions are moved in place.
+ *
+ * A held cluster (one with a pinned node) never moves; it is an obstacle, grown by the cluster gap on every side.
+ * The shelves then start at the held clusters' top left corner, and a cluster that would touch an obstacle moves right
+ * past it, or to the next shelf when it no longer fits the shelf width. A shelf where nothing fits moves down to the
+ * nearest bottom of an obstacle that blocked it, so every attempt makes progress. Shelves only move down and clusters
+ * on one shelf only move right, so packed clusters never meet each other, and the check keeps them off every
+ * obstacle. With H held and C free clusters: at most H + 2 shelves and H moves per shelf per cluster, each checked
+ * against H obstacles, so O(C log C + C · H³) time (O(C log C) without held clusters) and O(C + H) memory. Without
+ * held clusters this is exactly the unpinned packing.
+ */
+function packClusters(clusters: readonly (readonly string[])[], held: readonly boolean[], at: Map<string, { position: { x: number; y: number } }>, sizes: ReadonlyMap<string, { width: number; height: number }>): void {
+  const boxes = clusters.map(ids => {
     let left = Infinity; let top = Infinity; let right = -Infinity; let bottom = -Infinity;
     for (const id of ids) { const { x, y } = at.get(id)!.position; const size = sizes.get(id)!; left = Math.min(left, x); top = Math.min(top, y); right = Math.max(right, x + size.width); bottom = Math.max(bottom, y + size.height); }
     return { ids, left, top, width: right - left, height: bottom - top };
-  }).sort((a, b) => a.top - b.top || a.left - b.left);
-  const area = clusters.reduce((sum, cluster) => sum + (cluster.width + CLUSTER_GAP) * (cluster.height + CLUSTER_GAP), 0);
+  });
+  const obstacles: Rect[] = boxes.filter((_, index) => held[index]).map(box => ({ left: box.left - CLUSTER_GAP, top: box.top - CLUSTER_GAP, right: box.left + box.width + CLUSTER_GAP, bottom: box.top + box.height + CLUSTER_GAP }));
+  if (!obstacles.length && clusters.length < 2) return;
+  const free = boxes.filter((_, index) => !held[index]).sort((a, b) => a.top - b.top || a.left - b.left);
+  if (!free.length) return;
+  const area = free.reduce((sum, cluster) => sum + (cluster.width + CLUSTER_GAP) * (cluster.height + CLUSTER_GAP), 0);
   // About one view wide at a readable zoom, so the chart reads down like a list and seldom needs a sideways pan.
-  const budget = Math.max(Math.max(...clusters.map(cluster => cluster.width)), Math.min(SHELF_WIDTH, Math.sqrt(area * 1.8)));
-  let x = 0; let y = 0; let shelf = 0;
-  for (const cluster of clusters) {
-    if (x > 0 && x + cluster.width > budget) { x = 0; y += shelf + CLUSTER_GAP; shelf = 0; }
+  const budget = Math.max(Math.max(...free.map(cluster => cluster.width)), Math.min(SHELF_WIDTH, Math.sqrt(area * 1.8)));
+  const startX = obstacles.length ? Math.min(...obstacles.map(box => box.left + CLUSTER_GAP)) : 0;
+  const startY = obstacles.length ? Math.min(...obstacles.map(box => box.top + CLUSTER_GAP)) : 0;
+  const blocking = (box: Rect) => obstacles.filter(item => item.left < box.right && box.left < item.right && item.top < box.bottom && box.top < item.bottom);
+  let x = startX; let y = startY; let shelf = 0;
+  for (const cluster of free) {
+    for (;;) {
+      const fits = x === startX || x + cluster.width <= startX + budget;
+      const hits = blocking({ left: x, top: y, right: x + cluster.width, bottom: y + cluster.height });
+      if (fits && !hits.length) break;
+      // Past every obstacle it touches, when the cluster still fits the shelf there.
+      const next = hits.length ? Math.max(...hits.map(item => item.right)) : Infinity;
+      if (next + cluster.width <= startX + budget) { x = next; continue; }
+      if (shelf > 0) { x = startX; y += shelf + CLUSTER_GAP; shelf = 0; continue; }
+      // Nothing fits on this empty shelf: go down to the nearest bottom of an obstacle across its width.
+      y = Math.min(...blocking({ left: startX, top: y, right: startX + Math.max(budget, cluster.width), bottom: y + cluster.height }).map(item => item.bottom)); x = startX;
+    }
     for (const id of cluster.ids) { const position = at.get(id)!.position; position.x += x - cluster.left; position.y += y - cluster.top; }
     x += cluster.width + CLUSTER_GAP * 2; shelf = Math.max(shelf, cluster.height);
   }
