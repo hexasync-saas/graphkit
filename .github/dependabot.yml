@@ -1,9 +1,15 @@
 version: 2
 updates:
+  # Owner rule 2026-12-14: graphkit always follows beehexa.design.
+  # A new @beehexa/design-tokens release is proposed the next day as its own PR.
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
+    groups:
+      beehexa-design:
+        patterns:
+          - "@beehexa/design-tokens"
   - package-ecosystem: github-actions
     directory: /
     schedule:
