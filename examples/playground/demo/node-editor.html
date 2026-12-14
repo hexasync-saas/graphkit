@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Custom workflow node editor</title><link rel="stylesheet" href="/dist/node-editor.css"></head>
+<body>
+  <header><h1>Custom workflow node editor</h1><a href="/">Back to workflow canvas</a></header>
+  <main>
+    <p>Edit the node's message or drag the rotation handle. Focus the handle and use left/right arrows (Shift moves 15°). Move the custom content into the host panel and back; the node and connection remain in the graph, and the connection is hidden while the content is in the panel. Undo and redo restore the transfer.</p>
+    <div class="actions"><label for="node-message">Message</label><input id="node-message" value="Review order"><button id="update-data" type="button">Update message</button><button id="rotate-node" type="button">Rotate node 90°</button><label for="decision">Host decision</label><select id="decision"><option value="accept">Accept</option><option value="reject">Reject</option><option value="defer">Defer</option></select><button id="undo" type="button">Undo</button><button id="redo" type="button">Redo</button><button id="save-graph" type="button">Save graph</button><button id="restore-graph" type="button">Restore graph</button><button id="send-panel" type="button">Move content to panel</button><button id="return-canvas" type="button" disabled>Return content to canvas</button><span id="node-status" role="status" aria-live="polite"></span></div>
+    <section aria-label="Host panel"><h2>Host panel</h2><div id="host-node"><p id="empty-panel">No content in the panel.</p></div></section>
+    <div id="node-canvas" aria-label="Custom node example" style="width:100%;height:600px"></div>
+  </main>
+  <script type="module" src="/dist/node-editor.js"></script>
+</body>
+</html>

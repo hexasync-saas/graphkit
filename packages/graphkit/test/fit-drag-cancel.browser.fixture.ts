@@ -1,0 +1,4 @@
+import {createWorkflowCanvas} from '../src/canvas.js';
+const host=document.querySelector<HTMLElement>('#host')!;let canvas:ReturnType<typeof createWorkflowCanvas>;let value:string|null=null;
+const setup=(controlled:boolean)=>{canvas?.destroy();value=null;canvas=createWorkflowCanvas(host,{nodes:[{id:'a',label:'A',position:{x:70,y:80},width:100,height:60}],edges:[]},{jumps:false,controlled:{nodes:controlled}});canvas.setViewport({x:0,y:0,zoom:1});};
+const startFit=()=>{void canvas.fitViewAsync({nodes:[{id:'later'}]}).then(result=>{value=result;});};const point=()=>{const r=host.querySelector<HTMLElement>('[data-node-id=a]')!.getBoundingClientRect();return{x:r.left+30,y:r.top+30};};Object.assign(window,{fixture:{setup,point,startFit,outcome:()=>value,destroy:()=>canvas.destroy()}});document.querySelector<HTMLElement>('#result')!.textContent='ready';

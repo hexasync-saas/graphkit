@@ -1,0 +1,79 @@
+/*
+ * @beehexa/graphkit default theme: the beehexa.design look.
+ *
+ * Import it once in the host page:
+ *
+ *   import '@beehexa/graphkit/theme.css';
+ *
+ * It loads the Beehexa design tokens (`--bh-*`), which every graphkit default
+ * reads. graphkit defines no colour of its own: each visual reads a
+ * `--graphkit-*` variable first and falls back to a design token, for example
+ *
+ *   color: var(--graphkit-chrome-fg, var(--bh-diagram-node-title));
+ *
+ * so a host overrides any part of the look by setting the `--graphkit-*`
+ * variable on the canvas container or an ancestor. The `--graphkit-*`
+ * variables are deliberately left unset here: setting them would also replace
+ * the high-contrast values the canvas applies in forced-colors mode.
+ *
+ * Default look, with no styling option passed (each part is a zero-specificity
+ * `:where()` rule or a `var()` fallback, so any host rule or variable wins):
+ *
+ *   part          look                                     override
+ *   control dock  one raised surface of 32 px icon buttons  --graphkit-dock-bg, -fg, -border,
+ *                 (Lucide icons, tooltip = accessible name)  -radius, -shadow, -gap, -padding,
+ *                                                            -hover, -pressed, -selected,
+ *                                                            -fg-hover, -fg-selected,
+ *                                                            -fg-disabled, -button-size,
+ *                                                            -button-radius, -icon-size;
+ *                                                            `dockIcons` (null = text label)
+ *   node          surface, --bh-color-border, radius-card,  --graphkit-node-stroke,
+ *                 raised shadow, overlay shadow on hover    --graphkit-node-shadow, -shadow-hover
+ *   card icon     info tile with a box icon when the card   cardLook.icon ('' = no tile),
+ *                 has no icon and no tone                   --graphkit-card-tile-bg, -tile-fg,
+ *                                                            --graphkit-card-icon-size
+ *   group toggle  chevron icon button                       --graphkit-group-toggle-bg, -fg,
+ *                                                            -hover, -radius, -icon-size
+ *   edge          --bh-color-border-info line and arrow     --graphkit-edge, edge style
+ *   edge label    pill (radius = half the height),          labelBgPadding, labelBgBorderRadius,
+ *                 label-small font                          --graphkit-label-font
+ *
+ * Light and dark follow the design tokens (`data-theme` or the system colour
+ * scheme). High contrast (`data-bh-contrast="high"` or forced colours) sets the
+ * `--graphkit-contrast-*` roles, which every default reads first.
+ *
+ * Built-in tones use the palette scales of the design tokens:
+ *
+ *   tone      node card background / text      edge and whiteboard stroke
+ *   blue      --bh-color-blue-3 / -11          --bh-color-blue-9
+ *   red       --bh-color-red-3 / -11           --bh-color-red-9
+ *   green     --bh-color-green-3 / -11         --bh-color-green-9
+ *   yellow    --bh-color-yellow-3 / -11        --bh-color-yellow-9 (whiteboard)
+ *   success, warning, danger, info: the matching status roles
+ *
+ * Any other tone name comes from the host (`cardTones`, edge `tones`, or the
+ * `--graphkit-tone-<name>-bg` / `-fg` and `--graphkit-edge-tone-<name>`
+ * variables).
+ */
+@import '@beehexa/design-tokens/css';
+
+/*
+ * Edge hover card (`attachWorkflowEdgeHoverCard`). Override a part with the
+ * `--graphkit-hover-card-*` variables, or pass your own `className`.
+ */
+.graphkit-edge-hover-card {
+  position: absolute;
+  z-index: 30;
+  max-width: 360px;
+  padding: var(--bh-space-100) var(--bh-space-150);
+  pointer-events: none;
+  background: var(--graphkit-hover-card-bg, var(--bh-color-surface));
+  color: var(--graphkit-hover-card-fg, var(--bh-diagram-node-title));
+  border: var(--bh-border-width-default) solid var(--graphkit-hover-card-border, var(--bh-color-border));
+  border-radius: var(--bh-radius-100);
+  box-shadow: var(--graphkit-hover-card-shadow, var(--bh-elevation-shadow-raised));
+  font: var(--bh-font-body-small);
+  overflow-wrap: anywhere;
+}
+.graphkit-edge-hover-card strong { display: block; font-weight: 600; }
+.graphkit-edge-hover-card span { display: block; color: var(--graphkit-hover-card-muted, var(--bh-diagram-node-desc)); }

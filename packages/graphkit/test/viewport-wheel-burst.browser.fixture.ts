@@ -1,0 +1,1 @@
+import {createWorkflowCanvas} from '../src/canvas.js';const events:string[]=[];const canvas=createWorkflowCanvas(document.querySelector<HTMLElement>('#host')!,{nodes:[],edges:[]},{jumps:false,navigation:{vueFlowGestures:true,panOnScroll:true}});canvas.on('viewport',event=>events.push(event.type));Object.assign(window,{fixture:{read(){return events}}});

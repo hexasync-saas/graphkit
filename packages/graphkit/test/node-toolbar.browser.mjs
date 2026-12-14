@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { build } from 'esbuild';
+import { createServer } from 'node:http';
+import { spawn } from 'node:child_process';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+const executable = process.env.CHROMIUM_PATH; if (!executable) throw Error('Set CHROMIUM_PATH.');
+const profile = await mkdtemp(join(tmpdir(), 'node-toolbar-')); let server, chrome, socket;
+try {
+  const bundle = await build({ entryPoints: [resolve('packages/graphkit/test/node-toolbar.browser.fixture.ts')], bundle: true, write: false, format: 'iife', logLevel: 'silent' });
+  const html = `<!doctype html><html><body style="margin:0"><div id="host" style="width:800px;height:600px"></div><script>${bundle.outputFiles[0].text}</script></body></html>`;
+  server = createServer((_req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(html); }); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve)); const port = server.address().port;
+  chrome = spawn(executable, ['--headless=new', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=0', `--user-data-dir=${profile}`, `http://127.0.0.1:${port}/`], { stdio: 'ignore' });
+  const deadline = Date.now() + 15000; let debug; while (!debug && Date.now() < deadline) { try { debug = Number((await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0]); } catch { await new Promise(resolve => setTimeout(resolve, 50)); } } assert.ok(debug);
+  let target; while (!target && Date.now() < deadline) { target = (await (await fetch(`http://127.0.0.1:${debug}/json/list`)).json()).find(page => page.type === 'page' && page.url.includes(`:${port}`)); if (!target) await new Promise(resolve => setTimeout(resolve, 50)); } assert.ok(target);
+  socket = new WebSocket(target.webSocketDebuggerUrl); await new Promise((resolve, reject) => { socket.addEventListener('open', resolve, { once: true }); socket.addEventListener('error', reject, { once: true }); });
+  let seq = 0; const call = (method, params = {}) => new Promise((resolve, reject) => { const id = ++seq; const listener = event => { const value = JSON.parse(event.data); if (value.id !== id) return; socket.removeEventListener('message', listener); if (value.error || value.result.exceptionDetails) reject(Error(JSON.stringify(value))); else resolve(value.result); }; socket.addEventListener('message', listener); socket.send(JSON.stringify({ id, method, params })); });
+  const evaluate = async expression => (await call('Runtime.evaluate', { expression, returnByValue: true })).result.value;
+  const wait = async expression => { const end = Date.now() + 8000; let value; while (Date.now() < end) { value = await evaluate(expression); if (value) return value; await new Promise(resolve => setTimeout(resolve, 30)); } throw Error(`Timed out: ${expression}`); };
+  await wait("Boolean(window.fixture && document.querySelector('[data-workflow-control-key=node-toolbar] button'))");
+  const read = `(() => { const n=document.querySelector('[data-node-id="a"]').getBoundingClientRect();const w=document.querySelector('[data-workflow-control-key="node-toolbar"]');const b=w.querySelector('button').getBoundingClientRect();return {x:n.x,y:n.y,width:n.width,height:n.height,buttonX:b.x,buttonY:b.y,buttonWidth:b.width,buttonHeight:b.height,hidden:w.hidden}; })()`;
+  let initial = await evaluate(read); assert.ok(Math.abs(initial.y - (initial.buttonY + initial.buttonHeight) - 10) < 1); const buttonWidth = initial.buttonWidth;
+  await evaluate('window.fixture.canvas.setViewport({x:0,y:0,zoom:2})'); await wait(`Math.abs((${read}).buttonWidth-${buttonWidth}) < 1 && Math.abs((${read}).y-((${read}).buttonY+(${read}).buttonHeight)-10) < 1`);
+  await evaluate("window.fixture.canvas.graphState.updateNode('a',{width:220,height:100})"); await wait(`Math.abs((${read}).width-440)<1 && Math.abs(((${read}).buttonX+(${read}).buttonWidth/2)-((${read}).x+(${read}).width/2))<1`);
+  await evaluate("window.fixture.canvas.setViewport({x:0,y:0,zoom:1})"); initial = await evaluate(read); const x = initial.x + initial.width / 2, y = initial.y + initial.height / 2;
+  await call('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', clickCount: 1, x, y }); await call('Input.dispatchMouseEvent', { type: 'mouseMoved', button: 'left', buttons: 1, x: x + 60, y: y + 30 }); await wait(`(${read}).x > ${initial.x + 30}`); await wait(`Math.abs((${read}).y-((${read}).buttonY+(${read}).buttonHeight)-10)<1`); await call('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, x: x + 60, y: y + 30 });
+  await evaluate("window.fixture.canvas.graphState.updateNode('b',{selected:true})"); await wait(`(${read}).hidden`); await evaluate("window.fixture.binding.setOptions({visible:true,position:'right'})"); await wait(`!(${read}).hidden && Math.abs((${read}).buttonX-((${read}).x+(${read}).width)-10)<1`);
+  await evaluate('window.fixture.canvas.destroy()'); assert.equal(await evaluate('window.fixture.disposed'), 1); await evaluate('window.fixture.binding.destroy()'); assert.equal(await evaluate('window.fixture.disposed'), 1); console.log('Node toolbar geometry, selection, drag, zoom and cleanup passed in Chromium.');
+} finally { socket?.close(); if (chrome && chrome.exitCode === null) { const exited = new Promise(resolve => chrome.once('exit', resolve)); chrome.kill(); await exited; } server?.close(); await rm(profile, { recursive: true, force: true, maxRetries: 3 }); }

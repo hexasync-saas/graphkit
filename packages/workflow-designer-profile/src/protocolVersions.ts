@@ -1,3 +1,0 @@
-export const DESIGNER_PROFILE_SCHEMA_VERSION = 1 as const;
-export const DESIGNER_COMPILER_PROTOCOL_VERSION = 1 as const;
-export const DESIGNER_DIAGNOSTIC_SCHEMA_VERSION = 1 as const;

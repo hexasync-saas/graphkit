@@ -1,0 +1,21 @@
+import { createWorkflowCanvas } from '../../../packages/graphkit/src/canvas.js';
+import { createWorkflowLifecycle } from '../../../packages/graphkit/src/lifecycle.js';
+import { createWorkflowLifecycleEvents } from '../../../packages/graphkit/src/lifecycle-events.js';
+import '@beehexa/design-tokens/css';
+const lifecycle = createWorkflowLifecycle(); const instance = {}; const seen: unknown[] = [];
+const nodes = [{ id: 'a', data: new Map([['x', 1]]) }];
+const events = createWorkflowLifecycleEvents({ lifecycle, instance, getNodes: () => nodes });
+events.subscribe(event => { if (event.type === 'nodesInitialized') event.nodes[0]!.data.set('x', 9); });
+events.subscribe(event => { if (event.type === 'init') seen.push({ type: event.type, instance: event.instance === instance, dom: document.querySelector('#marker')?.textContent }); else if (event.type === 'nodesInitialized') seen.push({ type: event.type, value: event.nodes[0]!.data.get('x') }); else seen.push({ type: event.type }); });
+lifecycle.mount(); lifecycle.setViewportSize(700, 300); lifecycle.setNodeMeasurements([{ id: 'a', width: 10, height: 10, handleBoundsResolved: true }]); document.querySelector('#marker')!.textContent = 'committed';
+const previous = window.ResizeObserver; Object.defineProperty(window, 'ResizeObserver', { configurable: true, value: undefined });
+const canvas = createWorkflowCanvas(document.querySelector<HTMLElement>('#canvas')!, { nodes: [{ id: 'a', label: 'A', position: { x: 0, y: 0 }, width: 100, height: 100 }], edges: [] }, { jumps: false });
+let outcome: string | undefined; const pending = canvas.fitViewAsync({ nodes: [{ id: 'a' }], padding: 0 }).then(value => { outcome = value; return value; });
+Object.defineProperty(window, 'ResizeObserver', { configurable: true, value: previous });
+// No observer at all: only a graph commit can retry the pending fit.
+const names = ['ResizeObserver', 'MutationObserver', 'IntersectionObserver'] as const; const saved = names.map(name => window[name]);
+for (const name of names) Object.defineProperty(window, name, { configurable: true, value: undefined });
+const unobserved = createWorkflowCanvas(document.querySelector<HTMLElement>('#unobserved')!, { nodes: [{ id: 'a', label: 'A', position: { x: 0, y: 0 }, width: 100, height: 100 }], edges: [] }, { jumps: false });
+let unobservedOutcome: string | undefined; const unobservedPending = unobserved.fitViewAsync({ nodes: [{ id: 'a' }], padding: 0 }).then(value => { unobservedOutcome = value; return value; });
+names.forEach((name, index) => Object.defineProperty(window, name, { configurable: true, value: saved[index] }));
+Object.assign(window, { lifecycleBrowserFixture: { lifecycle, events, seen, canvas, pending, unobserved, unobservedPending, get outcome() { return outcome; }, get unobservedOutcome() { return unobservedOutcome; } } });

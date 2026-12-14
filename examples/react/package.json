@@ -1,0 +1,23 @@
+{
+  "name": "@beehexa/graphkit-example-react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Minimal graphkit page in React, bundled from the packed @beehexa/graphkit and @beehexa/graphkit.react tarballs.",
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node build.mjs --serve"
+  },
+  "dependencies": {
+    "@beehexa/graphkit": "workspace:*",
+    "@beehexa/graphkit.react": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.28.0"
+  }
+}

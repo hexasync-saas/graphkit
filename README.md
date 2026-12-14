@@ -1,89 +1,122 @@
-# Graphkit — Workflow Designer
+# graphkit
 
-Standalone workflow-design packages, a local authoring playground, a stdio MCP server, an AI toolkit and a dedicated VS Code extension. Community consumers do not need the HexaSync Templates extension or its repository.
+graphkit is a framework-free canvas for graphs and workflows. It draws nodes,
+groups and edges with the DOM and SVG, routes edges around obstacles, and
+supports selection, history, clipboard, search, minimap, PNG export and a
+whiteboard layer. Its default look follows beehexa.design, and a host can
+override every colour, renderer and CSS variable.
 
-## Install in VS Code
+| Package | What it gives you |
+| --- | --- |
+| [`@beehexa/graphkit`](packages/graphkit) | The canvas core: `createWorkflowCanvas`, layout, routing, renderers and `theme.css` |
+| [`@beehexa/graphkit.vue`](packages/graphkit.vue) | A thin Vue 3 binding: `GraphkitCanvas`, `useGraphkit`, `createVueRenderer` |
+| [`@beehexa/graphkit.react`](packages/graphkit.react) | A thin React 18/19 binding: `GraphkitCanvas`, `useGraphkit`, `createReactRenderer` |
 
-Install [Beehexa Workflow Designer](https://marketplace.visualstudio.com/items?itemName=beehexa-corp.workflow-designer-vscode) from Extensions, or run `code --install-extension beehexa-corp.workflow-designer-vscode`.
+## Quick start
 
-Reload VS Code, open a trusted project folder, then run **Beehexa Workflow Designer: Start Playground** and **Beehexa Workflow Designer: Open Playground** from the Command Palette. Click **Open Workflow Authoring** to begin configuring themes, shapes, node rules and connections. No npm packages or HexaSync Templates extension are required.
+Every host imports `@beehexa/graphkit/theme.css` once. It loads the Beehexa
+design tokens, and with no other styling option the canvas draws the
+beehexa.design look: an icon control dock, cards with an icon tile and kind
+line, brand-blue edges and pill edge labels, in light, dark and high contrast.
+Give the canvas container an explicit height.
 
-Authoring changes stay in the tab until exported. Use **Import/Export** to download both `designer.yaml` and `workflow-design.json` before closing or reloading.
-
-## Installation boundaries
-
-| Surface | Use without an extension | Included in the Workflow Designer extension |
-| --- | --- | --- |
-| Model, profile, core and framework packages | Import the package appropriate to your application | Required runtime functionality |
-| MCP server | Run the standalone stdio executable; configure your agent separately | Bundled server and VS Code integration |
-| AI toolkit | Install agent skills or configure MCP independently | Bundled skills and explicit client setup |
-| Playground | Run the standalone local application | Bundled application and launch commands |
-
-Installing the extension must not silently edit unrelated agents' global settings. Client configuration is explicit, preserves existing entries and avoids a duplicate server when the extension already supplies it.
-
-## Local artifacts, not deployment
-
-Development and functional verification use locally built packages and VSIX files. Registry publication, Marketplace listing, production deployment, pull-request creation/merge and external review approvals are not development prerequisites.
-
-For a local MCP archive, specify both the package and its executable:
+### Vanilla
 
 ```sh
-npx --yes --package=/absolute/path/to/workflow-designer-mcp.tgz workflow-designer-mcp
+npm install @beehexa/graphkit
 ```
 
-The MCP archive bundles its Graphkit-owned runtime. Remaining third-party dependencies are declared in its packed manifest. A bare `npx /absolute/archive.tgz` is not the installation contract.
+```ts
+import '@beehexa/graphkit/theme.css';
+import { createWorkflowCanvas } from '@beehexa/graphkit';
 
-After building the checkout, create a standard local consumer archive:
+const canvas = createWorkflowCanvas(document.getElementById('canvas')!, {
+  nodes: [
+    { id: 'a', label: 'Start', cardLook: { kindLabel: 'Trigger' }, position: { x: 0, y: 0 } },
+    { id: 'b', label: 'Finish', cardLook: { kindLabel: 'Action' }, position: { x: 280, y: 0 } },
+  ],
+  edges: [{ id: 'a-b', source: 'a', target: 'b' }],
+});
+```
+
+### Vue 3
 
 ```sh
-mkdir -p artifacts
-corepack yarn workspace @beehexa/workflow-designer-mcp pack \
-  --out "$PWD/artifacts/workflow-designer-mcp.tgz"
+npm install @beehexa/graphkit @beehexa/graphkit.vue vue
 ```
 
-Use the normal pack hooks; skipping them is not the consumer artifact route.
+```ts
+import '@beehexa/graphkit/theme.css';
+import { createApp, defineComponent, h } from 'vue';
+import { GraphkitCanvas } from '@beehexa/graphkit.vue';
 
-## Build and run the standalone checkout
+const graph = {
+  nodes: [
+    { id: 'a', label: 'Start', position: { x: 0, y: 0 } },
+    { id: 'b', label: 'Finish', position: { x: 280, y: 0 } },
+  ],
+  edges: [{ id: 'a-b', source: 'a', target: 'b' }],
+};
 
-Development requires Node `>=22.13` and the declared Yarn version:
+createApp(defineComponent({
+  setup: () => () => h(GraphkitCanvas, { graph, style: { height: '480px' }, onReady: canvas => canvas.fitView() }),
+})).mount('#app');
+```
+
+### React 18 or 19
 
 ```sh
-corepack yarn install
-corepack yarn build:packages
-corepack yarn playground
+npm install @beehexa/graphkit @beehexa/graphkit.react react react-dom
 ```
 
-The playground runs as its own local application. In a separate shell, run the
-stdio server with `corepack yarn mcp`; stdout belongs to the MCP protocol.
+```tsx
+import '@beehexa/graphkit/theme.css';
+import { createRoot } from 'react-dom/client';
+import { GraphkitCanvas } from '@beehexa/graphkit.react';
 
-Build a local installable editor artifact with `corepack yarn package:local`.
-This produces the dedicated Workflow Designer VSIX, not the Templates extension.
+// Create the graph once, outside render: a new graph object replaces the graph on the canvas.
+const graph = {
+  nodes: [
+    { id: 'a', label: 'Start', position: { x: 0, y: 0 } },
+    { id: 'b', label: 'Finish', position: { x: 280, y: 0 } },
+  ],
+  edges: [{ id: 'a-b', source: 'a', target: 'b' }],
+};
 
-The separately packaged AI toolkit supports independent installation routes:
+createRoot(document.getElementById('app')!).render(
+  <GraphkitCanvas graph={graph} style={{ height: 480 }} ref={canvas => canvas?.fitView()} />,
+);
+```
+
+Each binding also renders a graph node with a framework component
+(`createVueRenderer`, `createReactRenderer`) and exposes the graph reactively
+(`useGraphkit`). The runnable apps under [`examples/`](examples) show both.
+
+See [`packages/graphkit/README.md`](packages/graphkit/README.md) for the full
+API, and [`packages/graphkit/MIGRATION.md`](packages/graphkit/MIGRATION.md)
+if you are moving from `@beehexa/hexasync-workflow-vanilla`.
+
+## Repository layout
+
+| Folder | Content |
+| --- | --- |
+| `packages/` | The published packages |
+| `examples/` | Runnable consumer apps: `vanilla`, `vue`, `react` (built from the packed packages) and `playground` (every canvas feature) |
+| `.github/` | Issue and pull request templates |
+
+## Develop
 
 ```sh
-workflow-designer-ai-toolkit install --client claude --scope project --skills-only
-workflow-designer-ai-toolkit install --client codex --scope project --mcp-only \
-  --mcp-package=/absolute/path/to/workflow-designer-mcp.tgz
+corepack enable
+yarn install --immutable
+yarn build
+yarn test
+yarn test:e2e   # builds the examples from the packed packages and captures light and dark screenshots
 ```
 
-Install its local archive into a consumer project to obtain that executable.
-Use `--dry-run` before applying client changes; see the toolkit's own README
-for user/project scope, update, list and uninstall behavior.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request.
 
-Product and installation contracts live in [`docs/planning/SPEC.md`](docs/planning/SPEC.md),
-[`docs/planning/ARCHITECTURE-SPINE.md`](docs/planning/ARCHITECTURE-SPINE.md) and
-[`docs/planning/installation-routes.md`](docs/planning/installation-routes.md).
+## Licence
 
-## Product boundaries
-
-- Public package names remain `@beehexa/workflow-designer-*`; the repository cutover does not rename consumer APIs.
-- MCP, toolkit and playground installation do not require each other or an editor.
-- The dedicated Workflow Designer extension owns its bundles; the HexaSync Templates extension is a pattern reference, not a host or dependency.
-- Core workflow design is domain-neutral. Domain adapters are optional and cannot become a transitive requirement for ordinary consumers.
-
-Installation patterns draw on the independent MCP/toolkit routes in the HexaSync Templates default branch and [Shopify AI Toolkit](https://shopify.dev/docs/apps/build/ai-toolkit). Graphkit owns its implementation and knowledge content.
-
-## Licensing
-
-The repository's pre-existing MIT `LICENSE` and rights already granted are preserved. Extracted Workflow Designer packages retain their own existing license files and third-party notices; repository placement does not relicense them. Read the license shipped inside the package or VSIX you install.
+graphkit is source-available. See [LICENSE](LICENSE); each package ships the
+same text. Website: https://www.beehexa.com/

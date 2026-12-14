@@ -1,9 +1,0 @@
-{
-  "schemaVersion": 1,
-  "artifact": "@beehexa/workflow-designer-ai-toolkit",
-  "derivation": "Actual emitted/runtime inputs; versions and verbatim texts from their installed owners",
-  "packageCount": 0,
-  "spdxTotals": {},
-  "prohibitedLicences": [],
-  "packages": []
-}

@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import { build } from 'esbuild';
+import { createServer } from 'node:http';
+import { spawn } from 'node:child_process';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+const executable = process.env.CHROMIUM_PATH; if (!executable) throw Error('Set CHROMIUM_PATH.');
+const userDataDir = await mkdtemp(join(tmpdir(), 'history-keyboard-delete-')); let server, chrome, socket;
+try {
+  const bundle = await build({ entryPoints: [resolve('examples/playground/demo/external-state.ts')], outfile: 'connections-history.js', bundle: true, write: false, format: 'iife', logLevel: 'silent', target:'esnext' });
+  const tokens = await readFile(resolve('node_modules/@beehexa/design-tokens/dist/tokens.css'), 'utf8');
+  const page = await readFile(resolve('examples/playground/demo/external-state.html'), 'utf8');
+  const html = page.replace('<link rel="stylesheet" href="/dist/main.css">', `<style>${tokens} #canvas{width:800px;height:500px}</style>`).replace('<script type="module" src="/dist/external-state.js"></script>', () => `<script>window.onerror=(message)=>document.body.dataset.error=String(message);</script><script>${bundle.outputFiles.find(file=>file.path.endsWith('.js')).text}</script>`);
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==', 'base64');
+  server = createServer((req, res) => { if (req.url === '/logo.png') { res.writeHead(200, { 'content-type': 'image/png' }); res.end(png); } else if (req.url === '/missing.png') { res.writeHead(404); res.end(); } else { res.writeHead(200, { 'content-type': 'text/html' }); res.end(html); } }); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve)); const port = server.address().port;
+  chrome = spawn(executable, ['--headless=new', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=0', `--user-data-dir=${userDataDir}`, `http://127.0.0.1:${port}/`], { stdio: 'ignore' });
+  const deadline = Date.now() + 15000; let debug; while (!debug && Date.now() < deadline) { try { debug = Number((await readFile(join(userDataDir, 'DevToolsActivePort'), 'utf8')).split('\n')[0]); } catch { await new Promise(resolve => setTimeout(resolve, 50)); } } assert.ok(debug);
+  let target; while (!target && Date.now() < deadline) { target = (await (await fetch(`http://127.0.0.1:${debug}/json/list`)).json()).find(page => page.type === 'page' && page.url.includes(`:${port}`)); if (!target) await new Promise(resolve => setTimeout(resolve, 50)); } assert.ok(target);
+  socket = new WebSocket(target.webSocketDebuggerUrl); await new Promise((resolve, reject) => { socket.addEventListener('open', resolve, { once: true }); socket.addEventListener('error', reject, { once: true }); });
+  let seq = 0; const call = (method, params = {}) => new Promise((resolve, reject) => { const id = ++seq; const listener = event => { const value = JSON.parse(event.data); if (value.id !== id) return; socket.removeEventListener('message', listener); if (value.error || value.result.exceptionDetails) reject(Error(JSON.stringify(value))); else resolve(value.result); }; socket.addEventListener('message', listener); socket.send(JSON.stringify({ id, method, params })); });
+  const evaluate = async expression => (await call('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result.value;
+  await call('Runtime.enable');
+  const readyDeadline=Date.now()+10000;while(!await evaluate("Boolean(document.querySelector('[data-node-id=start]'))")){if(Date.now()>readyDeadline)throw Error('not ready: '+await evaluate('document.body.dataset.error'));await new Promise(r=>setTimeout(r,30));}
+  const click = async selector => { const p=await evaluate(`(()=>{const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:p.x,y:p.y});await call('Input.dispatchMouseEvent',{type:'mousePressed',x:p.x,y:p.y,button:'left',buttons:1,clickCount:1});await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:p.x,y:p.y,button:'left',buttons:0,clickCount:1});};
+  await call('Emulation.setDeviceMetricsOverride',{width:1200,height:1000,deviceScaleFactor:1,mobile:false});
+  const wait=async expression=>{const deadline=Date.now()+10000;while(Date.now()<deadline){if(await evaluate(expression))return;await new Promise(r=>setTimeout(r,20));}throw Error(`timeout: ${expression}`)};
+  const type = async (selector, value) => evaluate(`(()=>{const input=document.querySelector(${JSON.stringify(selector)});input.value=${JSON.stringify(value)};input.dispatchEvent(new Event('input',{bubbles:true}) )})()`);
+  await type('#label-a','Updated'); await click('#apply-a'); await wait("document.querySelector('#canvas-b [data-node-id=start]').textContent.includes('Updated')");
+  assert.equal(await evaluate("document.querySelector('#label-b').value"),'Updated');
+  await type('#label-b','Draft B'); await type('#label-a','Remote'); await click('#apply-a');
+  await wait("document.querySelector('#canvas-b [data-node-id=start]').textContent.includes('Remote')");
+  assert.equal(await evaluate("document.querySelector('#label-b').value"),'Draft B'); await click('#apply-b');
+  assert.equal(await evaluate("document.querySelector('#canvas-a [data-node-id=start]').textContent.includes('Remote')"),true);
+  assert.match(await evaluate("document.querySelector('#field-status-b').textContent"),/changed/i);
+  await type('#label-b','Updated');
+  assert.equal(await evaluate("document.querySelector('#label-b').value"),'Updated');
+  assert.match(await evaluate("document.querySelector('#field-status-b').textContent"),/changed/i);
+  await type('#label-b','Updated again'); await click('#apply-b');
+  assert.equal(await evaluate("document.querySelector('#canvas-a [data-node-id=start]').textContent.includes('Remote')"),true);
+  await click('#reload-b'); assert.equal(await evaluate("document.querySelector('#label-b').value"),'Remote');
+  await type('#label-b','Accepted B'); await click('#apply-b'); await wait("document.querySelector('#canvas-a [data-node-id=start]').textContent.includes('Accepted B')");
+  await click('#connection'); await type('#label-b','Offline draft'); await type('#label-a','Offline A'); await click('#apply-a');
+  assert.equal(await evaluate("document.querySelector('#label-b').value"),'Offline draft'); await click('#connection');
+  await wait("document.querySelector('#canvas-b [data-node-id=start]').textContent.includes('Offline A')");
+  assert.equal(await evaluate("document.querySelector('#label-b').value"),'Offline draft'); await click('#apply-b');
+  assert.match(await evaluate("document.querySelector('#field-status-b').textContent"),/changed/i);
+  assert.equal(await evaluate("document.querySelector('#canvas-a [data-node-id=start]').textContent.includes('Offline A')"),true);
+  console.log('External state keeps clean fields current and protects conflicting drafts.');
+
+} finally { socket?.close(); if (chrome && chrome.exitCode === null) { const exited = new Promise(resolve => chrome.once('exit', resolve)); chrome.kill(); await exited; } server?.close(); await rm(userDataDir, { recursive: true, force: true, maxRetries: 3 }); }

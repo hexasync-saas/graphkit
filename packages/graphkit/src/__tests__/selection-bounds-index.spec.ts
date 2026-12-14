@@ -1,0 +1,3 @@
+import {expect,it} from 'vitest';
+import {createWorkflowSelectionBoundsIndex} from '../selection-bounds-index.js';
+it('updates either extreme without losing other selected rectangles',()=>{const index=createWorkflowSelectionBoundsIndex([{id:'a',rect:{x:0,y:0,width:10,height:10}},{id:'b',rect:{x:20,y:20,width:10,height:10}},{id:'c',rect:{x:15,y:-5,width:20,height:40}}]);expect(index.bounds()).toEqual({x:0,y:-5,width:35,height:40});index.update('c',{x:5,y:5,width:2,height:2});expect(index.bounds()).toEqual({x:0,y:0,width:30,height:30});index.update('a',{x:40,y:40,width:5,height:5});expect(index.bounds()).toEqual({x:5,y:5,width:40,height:40});});

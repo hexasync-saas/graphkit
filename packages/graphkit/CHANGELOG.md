@@ -1,0 +1,18 @@
+# Changelog: @beehexa/graphkit
+
+## Unreleased
+
+First release under the graphkit name. The canvas moves from
+`@beehexa/hexasync-workflow-vanilla` (last version 2612.14.7) with no change to
+what it draws. Names change; see [MIGRATION.md](./MIGRATION.md).
+
+- Classes, CSS variables, the logo role attribute, the drag-and-drop data type
+  and the SVG marker ids use the `graphkit` prefix.
+- Built-in tones are the Beehexa palette (`blue`, `red`, `green`, `yellow`)
+  and the status tones (`success`, `warning`, `danger`, `info`). `crimson`,
+  `teal`, `magenta` and `purple` are no longer built in; supply them as host
+  tones.
+- `@beehexa/graphkit/theme.css` provides the default beehexa.design look.
+- The editor-host bridge and the serializable renderer projection
+  (`createVsCodeHostBridge`, `createVanillaRenderer` and their types) are
+  removed; they belong to the host.

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workflow canvas framework hosts</title>
+  <link rel="stylesheet" href="/dist/frameworks.css">
+</head>
+<body>
+  <header><div><h1>Workflow canvas framework hosts</h1><p>The same custom node, edge and resizable handles in JavaScript, Vue and React.</p></div><a href="/">Back to canvas playground</a></header>
+  <main>
+    <div class="actions">
+      <button id="update" type="button">Update node label</button>
+      <button id="unmount" type="button">Unmount canvases</button>
+      <button id="mount" type="button" disabled>Mount canvases</button>
+      <span id="status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="framework-hosts">
+      <section aria-label="JavaScript host"><h2>JavaScript</h2><div class="framework-canvas" id="javascript-canvas"></div></section>
+      <section aria-label="Vue host"><h2>Vue</h2><div class="framework-canvas" id="vue-canvas"></div></section>
+      <section aria-label="React host"><h2>React</h2><div class="framework-canvas" id="react-canvas"></div></section>
+    </div>
+  </main>
+  <script type="module" src="/dist/frameworks.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+import {createWorkflowCanvas,createWorkflowLayoutController,createForceLayoutAdapter} from '../src/index.js';
+const host=document.querySelector<HTMLElement>('#host')!;
+const canvas=createWorkflowCanvas(host,{nodes:[{id:'a',label:'A',position:{x:100,y:100},style:{width:'500px',height:'200px'}},{id:'b',label:'B',position:{x:100,y:100},style:{width:'500px',height:'200px'}}],edges:[]},{jumps:false});
+let controller: ReturnType<typeof createWorkflowLayoutController> | undefined;
+(window as any).fixture={async run(){const sizes=new Map(['a','b'].map(id=>{const bounds=canvas.getNodeAbsoluteBounds(id)!;return [id,{width:bounds.width,height:bounds.height}] as const}));controller=createWorkflowLayoutController({state:canvas.graphState,adapters:{force:createForceLayoutAdapter({size:node=>sizes.get(node.id)!})},request:()=> 'accept'});const outcome=await controller.run('force',{direction:'right'});return {outcome,a:canvas.getNodeAbsoluteBounds('a'),b:canvas.getNodeAbsoluteBounds('b')}},destroy(){controller?.dispose();canvas.destroy()}};

@@ -1,42 +1,10 @@
 import { defineConfig } from 'vitest/config';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 
-const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
-const aliases: { find: RegExp; replacement: string }[] = [
-  { find: /^vscode$/, replacement: here('./test/stubs/vscode.ts') },
-];
-for (const directory of readdirSync(here('./packages'))) {
-  const manifest = JSON.parse(readFileSync(here(`./packages/${directory}/package.json`), 'utf8'));
-  for (const [key, value] of Object.entries(manifest.exports ?? {})) {
-    const target = typeof value === 'string' ? value
-      : value !== null && typeof value === 'object' && 'default' in value ? value.default : undefined;
-    if (typeof target !== 'string' || !target.startsWith('./dist/') || !target.endsWith('.js')) continue;
-    const sourceStem = here(`./packages/${directory}/src/${target.slice(7, -3)}`);
-    const source = [`${sourceStem}.ts`, `${sourceStem}.tsx`].find(existsSync);
-    if (source) {
-      const specifier = `${manifest.name}${key === '.' ? '' : key.slice(1)}`;
-      aliases.push({
-        find: new RegExp(`^${specifier.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`),
-        replacement: source,
-      });
-    }
-  }
-}
+// One vitest project per package, plus the playground example. Each package's own `vitest.config.ts`
+// declares its name, test files and environment. The React binding has a second project that runs its specs on
+// React 18 (AD-3: the React binding is tested on React 18 and 19).
 export default defineConfig({
-  resolve: { alias: aliases, dedupe: ['vue', '@vue-flow/core'] },
   test: {
-    testTimeout: 60_000,
-    hookTimeout: 60_000,
-    projects: [{ extends: true, test: {
-      name: 'unit',
-      fileParallelism: false,
-      include: ['test/**/*.spec.ts', 'packages/*/src/**/*.spec.ts'],
-      exclude: ['packages/workflow-designer-mcp/src/__tests__/clientMatrixHost.spec.ts', 'test/story211VisualParityHarness.atdd.spec.ts'],
-    } }, { extends: true, test: {
-      name: 'visual-browser',
-      include: ['test/story211VisualParityHarness.atdd.spec.ts'],
-      fileParallelism: false,
-    } }],
+    projects: ['packages/*', 'packages/graphkit.react/vitest.react18.config.ts', 'examples/playground'],
   },
 });

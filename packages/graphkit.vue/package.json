@@ -1,0 +1,62 @@
+{
+  "name": "@beehexa/graphkit.vue",
+  "version": "0.0.0",
+  "description": "Vue 3 binding for @beehexa/graphkit: the GraphkitCanvas component, the useGraphkit composable and a renderer factory that draws nodes, edges, edge labels and handles with Vue components.",
+  "keywords": [
+    "graph",
+    "workflow",
+    "canvas",
+    "diagram",
+    "flowchart",
+    "node-editor",
+    "vue"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "author": {
+    "name": "Beehexa Corp",
+    "url": "https://www.beehexa.com/"
+  },
+  "homepage": "https://www.beehexa.com/",
+  "bugs": {
+    "url": "https://www.beehexa.com/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://www.beehexa.com/"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "yarn run -T tsc -p tsconfig.build.json",
+    "typecheck": "yarn run -T tsc --noEmit",
+    "test": "cd ../.. && yarn run -T vitest run --project graphkit.vue",
+    "lint:package": "yarn run -T publint --pack yarn && yarn run -T attw --pack . --profile esm-only"
+  },
+  "peerDependencies": {
+    "@beehexa/graphkit": "workspace:^",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@beehexa/graphkit": "workspace:^",
+    "vue": "^3.5.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": false
+  }
+}

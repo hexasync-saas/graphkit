@@ -1,0 +1,23 @@
+{
+  // Shared compiler settings for every package under packages/*.
+  //
+  // `include`, `rootDir` and `outDir` live in each package's own tsconfig:
+  // paths in an extended config resolve against the file that declares them.
+  // `typeRoots` resolves against this file (the repository root), where the
+  // hoisted `@types` packages live; TypeScript 7 does not walk up to find them.
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ESNext"],
+    "typeRoots": ["./node_modules/@types"],
+    "types": ["node"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "skipLibCheck": true
+  }
+}

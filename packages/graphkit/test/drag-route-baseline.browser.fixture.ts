@@ -1,0 +1,4 @@
+import { createWorkflowCanvas } from '../src/canvas.js';
+const host=document.querySelector<HTMLElement>('#host')!,result=document.querySelector<HTMLElement>('#result')!;
+const canvas=createWorkflowCanvas(host,{nodes:[{id:'a',label:'A',position:{x:70,y:80},width:80,height:50},{id:'b',label:'B',position:{x:300,y:80},width:80,height:50},{id:'c',label:'C',position:{x:70,y:250},width:80,height:50},{id:'d',label:'D',position:{x:300,y:250},width:80,height:50}],edges:[{id:'ab',source:'a',target:'b'},{id:'cd',source:'c',target:'d'}]},{jumps:false});canvas.setViewport({x:0,y:0,zoom:1});
+Object.assign(window,{fixture:{sync:()=>{const graph=canvas.getSnapshot();canvas.setGraph({...graph,nodes:graph.nodes.map(n=>n.id==='d'?{...n,position:{x:450,y:300}}:n)});},read:()=>({ab:canvas.getEdgeRoute('ab')?.path,cd:canvas.getEdgeRoute('cd')?.path}),destroy:()=>canvas.destroy()}});result.textContent='ready';

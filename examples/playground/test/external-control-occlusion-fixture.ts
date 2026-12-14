@@ -1,0 +1,22 @@
+import { createWorkflowControlOcclusion } from '../../../packages/graphkit/src/control-occlusion.js';
+import { createWorkflowStraightEdgeOccluder } from '../../../packages/graphkit/src/control-external-occluder.js';
+const scene=document.querySelector<HTMLElement>('#scene')!;const calls:string[]=[];
+const base=document.createElement('div');Object.assign(base.style,{position:'absolute',left:'0',top:'0',width:'100px',height:'60px',zIndex:'0'});scene.append(base);
+const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');Object.assign(svg.style,{position:'absolute',inset:'0',width:'100%',height:'100%',overflow:'visible',zIndex:'2',pointerEvents:'none'});
+const edge=document.createElementNS(ns,'path');edge.setAttribute('d','M10 30 L90 30');edge.setAttribute('fill','none');edge.setAttribute('stroke','transparent');edge.setAttribute('stroke-width','16');edge.style.pointerEvents='stroke';edge.addEventListener('pointerdown',()=>calls.push('edge'));svg.append(edge);scene.append(svg);
+const host=document.createElement('div');Object.assign(host.style,{position:'absolute',left:'0',top:'0',width:'100px',height:'60px',zIndex:'3',pointerEvents:'none'});
+const action=document.createElement('button');action.textContent='Host';Object.assign(action.style,{position:'absolute',left:'40px',top:'20px',width:'20px',height:'20px',padding:'0',border:'0',pointerEvents:'auto'});action.addEventListener('pointerdown',()=>calls.push('host'));host.append(action);scene.append(host);
+const manager=createWorkflowControlOcclusion(scene);manager.setNodes([{id:'g',x:0,y:0,width:100,height:60,zIndex:0}]);
+const group=document.createElement('button');Object.assign(group.style,{position:'absolute',inset:'0',width:'100%',height:'100%',padding:'0',border:'0'});group.addEventListener('pointerdown',event=>{calls.push('control');group.setPointerCapture(event.pointerId);});
+manager.mount('toggle',group,{ownerId:'g',kind:'group-toggle',bounds:{x:0,y:0,width:100,height:60},zIndex:100});
+const edgeHit=createWorkflowStraightEdgeOccluder('edge',2,{x:10,y:30},{x:90,y:30},16)!;
+const hostHit={id:'host',kind:'overlay' as const,zIndex:3,polygon:[{x:40,y:20},{x:60,y:20},{x:60,y:40},{x:40,y:40}]};
+manager.setExternalOccluders([edgeHit,hostHit]);Object.assign(window,{externalOcclusion:{manager,calls,group,edgeHit,hostHit}});
+// A host that knows its exact filled Bézier hit outline can supply structured path commands.
+const curvedSvg=document.createElementNS(ns,'svg');Object.assign(curvedSvg.style,{position:'absolute',inset:'0',width:'100%',height:'100%',overflow:'visible',zIndex:'3',pointerEvents:'none'});
+const curved=document.createElementNS(ns,'path');curved.setAttribute('d','M150 0 Q200 60 250 0 L250 60 L150 60 Z');curved.setAttribute('fill','transparent');curved.style.pointerEvents='fill';curved.addEventListener('pointerdown',()=>calls.push('curve'));curvedSvg.append(curved);scene.append(curvedSvg);
+manager.setNodes([{id:'g',x:0,y:0,width:100,height:60,zIndex:0},{id:'h',x:150,y:0,width:100,height:60,zIndex:0}]);
+const group2=document.createElement('button');Object.assign(group2.style,{position:'absolute',inset:'0',width:'100%',height:'100%',padding:'0',border:'0'});group2.addEventListener('pointerdown',()=>calls.push('control2'));
+manager.mount('toggle2',group2,{ownerId:'h',kind:'group-toggle',bounds:{x:150,y:0,width:100,height:60},zIndex:100});
+const exactCurve={id:'curve',kind:'overlay' as const,zIndex:3,bounds:{x:150,y:0,width:100,height:60},path:[{type:'M' as const,x:150,y:0},{type:'Q' as const,cx:200,cy:60,x:250,y:0},{type:'L' as const,x:250,y:60},{type:'L' as const,x:150,y:60},{type:'Z' as const}]};
+manager.setExternalOccluders([edgeHit,hostHit,exactCurve]);Object.assign(window.externalOcclusion,{exactCurve});

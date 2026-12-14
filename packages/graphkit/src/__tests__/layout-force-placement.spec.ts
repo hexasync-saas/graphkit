@@ -1,0 +1,19 @@
+import {expect,it} from 'vitest';import {placeForceConstrained,type ForcePlacementBody,type ForcePlacementBounds} from '../layout-force-placement.js';
+function reference(body:ForcePlacementBody,placed:ForcePlacementBody[],bounds:ForcePlacementBounds,gap:number){const xs=new Set([body.x]);const add=(x:number)=>{if(Number.isFinite(x)&&x>=bounds.minX&&x<=bounds.maxX)xs.add(x)};add(bounds.minX);add(bounds.maxX);for(const o of placed){add(o.x-body.width-gap);add(o.x+o.width+gap);}let best:{x:number;y:number;distance:number}|undefined;for(const x of xs){const intervals=placed.filter(o=>x<o.x+o.width+gap&&x+body.width+gap>o.x).map(o=>({low:o.y-body.height-gap,high:o.y+o.height+gap})).sort((a,b)=>a.low-b.low||a.high-b.high);let cursor=bounds.minY;const consider=(low:number,high:number)=>{const start=Math.max(low,bounds.minY),end=Math.min(high,bounds.maxY);if(start>end)return;const y=Math.min(Math.max(body.y,start),end);if(!Number.isFinite(y))return;const distance=Math.hypot(x-body.x,y-body.y);if(!best||distance<best.distance)best={x,y,distance};};for(const interval of intervals){if(interval.high<=cursor)continue;if(interval.low>=cursor)consider(cursor,interval.low);cursor=Math.max(cursor,interval.high);if(cursor>bounds.maxY)break;}consider(cursor,bounds.maxY);}return best&&{x:best.x,y:best.y};}
+it('matches the prior deterministic placement for bounded and unbounded rectangles',async()=>{
+ const body={x:5,y:5,width:4,height:3};const boundsList=[{minX:0,minY:0,maxX:12,maxY:12},{minX:-Infinity,minY:-Infinity,maxX:Infinity,maxY:Infinity},{minX:5,minY:5,maxX:5,maxY:5}];
+ const cases:ForcePlacementBody[][]=[[],[{x:5,y:5,width:4,height:3}],[{x:0,y:0,width:5,height:5},{x:5,y:5,width:5,height:5}], [{x:1,y:3,width:6,height:3},{x:7,y:4,width:2,height:7},{x:4,y:9,width:6,height:2}], [{x:-1e16,y:0,width:4,height:3},{x:1e16,y:0,width:4,height:3}]];
+ for(const bounds of boundsList)for(const placed of cases)for(const gap of [0,1,2])expect(await placeForceConstrained(body,placed,bounds,gap,()=>undefined)).toEqual(reference(body,placed,bounds,gap));
+});
+it('matches contact, zero-area and tightly spaced candidate semantics',async()=>{
+ const body={x:0,y:0,width:2,height:2};const bounds={minX:-2,minY:-2,maxX:2,maxY:2};
+ for(const placed of [[{x:2,y:0,width:0,height:2}],[{x:0,y:-2,width:2,height:2},{x:0,y:2,width:2,height:2}],[{x:-2,y:0,width:2,height:2},{x:2,y:0,width:2,height:2}]])expect(await placeForceConstrained(body,placed,bounds,0,()=>undefined)).toEqual(reference(body,placed,bounds,0));
+});
+it('matches the previous sweep on varied small placements and large-coordinate contacts',async()=>{
+ let seed=91;const next=()=>{seed=(seed*48271)%2147483647;return seed;};
+ for(let sample=0;sample<24;sample++){const body={x:next()%9,y:next()%9,width:next()%5,height:next()%5},bounds={minX:-3,minY:-3,maxX:12,maxY:12};const placed=Array.from({length:5},()=>({x:next()%16-4,y:next()%16-4,width:next()%6,height:next()%6}));const gap=sample%3;expect(await placeForceConstrained(body,placed,bounds,gap,()=>undefined)).toEqual(reference(body,placed,bounds,gap));}
+ const base=1e16,body={x:base,y:base,width:40,height:40},bounds={minX:base-100,minY:base-100,maxX:base+100,maxY:base+100};const placed=[{x:base,y:base,width:40,height:40},{x:base+80,y:base-20,width:30,height:30}];expect(await placeForceConstrained(body,placed,bounds,3,()=>undefined)).toEqual(reference(body,placed,bounds,3));
+});
+it('propagates cancellation while preparing the sweep',async()=>{
+ const error=new DOMException('cancelled','AbortError');let calls=0;const body={x:0,y:0,width:2,height:2},bounds={minX:0,minY:0,maxX:10,maxY:10};const placed=[{x:0,y:0,width:2,height:2},{x:3,y:3,width:2,height:2}];await expect(placeForceConstrained(body,placed,bounds,0,()=>++calls===2?Promise.reject(error):undefined)).rejects.toBe(error);
+});

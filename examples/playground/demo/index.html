@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workflow canvas playground</title>
+  <link rel="stylesheet" href="/dist/main.css">
+</head>
+<body>
+  <header>
+    <div><h1>Workflow canvas</h1><p>Vanilla renderer playground</p></div>
+    <a href="/frameworks.html">Compare framework hosts</a>
+    <a href="/connections.html">Connection plans</a>
+    <a href="/easy-connect.html">Easy Connect</a>
+    <a href="/culling.html">Viewport culling</a>
+    <a href="/custom-culling.html">Custom renderer culling</a>
+    <a href="/progressive.html">Progressive workflow</a>
+    <a href="/node-editor.html">Custom node editor</a>
+    <a href="/drop-editor.html">Insert and reconnect</a>
+    <a href="/editor-actions.html">Context actions and external drop</a>
+    <a href="/clipboard-editor.html">Copy, cut and paste</a>
+    <a href="/history-demo.html">Undo and redo</a>
+    <a href="/external-state.html">Shared workflow state</a>
+    <a href="/parity.html">Canvas presentation</a>
+    <a href="/find-parity.html">Find workflow steps</a>
+    <a href="/whiteboard.html">Whiteboard</a>
+    <a href="/layout.html">Automatic layout</a>
+    <a href="/group-layout.html">Group frame layout</a>
+    <label for="theme">Theme</label>
+    <select id="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select>
+  </header>
+  <main>
+    <p>Connect steps by dragging from an output handle to an input handle, or select an output then an input. To reconnect, drag an existing connection's endpoint or select it and then select a compatible handle. Press Escape to cancel.</p>
+    <div class="actions" aria-label="Connection editing">
+      <span id="connection-status" role="status" aria-live="polite"></span>
+    </div>
+    <p>Select a step, then Ctrl-click (Command-click on macOS) other steps to toggle them. Hold Shift and drag across empty canvas to select a group. Drag a selected step to move the group. Use Shift + arrow keys to move 20 px or Alt + arrow keys to move 1 px when a selected step is focused; press Escape to cancel an active gesture. Select Fetch orders or Transform order to reveal resize handles; drag a handle or focus it and use the arrow keys to resize.</p>
+    <div class="actions" aria-label="Selection"><label for="align-mode">Alignment</label><select id="align-mode"><option value="left">Left</option><option value="center-x">Horizontal center</option><option value="right">Right</option><option value="top">Top</option><option value="center-y">Vertical center</option><option value="bottom">Bottom</option></select><button id="align-left" type="button">Align selected steps</button><span id="selection-status" role="status" aria-live="polite"></span></div>
+    <div class="actions" aria-label="Workflow presentation">
+      <button id="mount" type="button">Unmount canvas</button>
+      <button id="update-graph" type="button">Add review step</button>
+      <button id="save" type="button">Save view</button>
+      <button id="restore" type="button">Restore view</button>
+      <button id="reset" type="button">Reset view</button>
+      <button id="export" type="button">Export PNG</button>
+      <span id="status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="actions" aria-label="Workflow groups">
+      <button id="create-group" type="button">Group selected steps</button>
+      <label for="target-group">Target group</label><select id="target-group"><option value="">No group</option></select>
+      <button id="reparent" type="button">Move selection into target</button>
+      <button id="ungroup" type="button">Ungroup target</button>
+      <button id="undo-group" type="button">Undo</button><button id="redo-group" type="button">Redo</button>
+      <span id="group-status" role="status" aria-live="polite"></span>
+      <fieldset id="ungroup-mapping" hidden><legend>Choose where to reconnect the group</legend><p id="ungroup-endpoint" aria-live="polite"></p><label for="ungroup-node">Step</label><select id="ungroup-node"></select><label for="ungroup-handle">Handle</label><select id="ungroup-handle"></select><button id="ungroup-next" type="button">Next</button><button id="ungroup-cancel" type="button">Cancel</button></fieldset>
+    </div>
+    <p>Select steps to group them. Select a target group to move selected steps into it, or choose No group to move them to the root. Use the group toggle to collapse or expand it.</p>
+    <div class="actions" aria-label="Edit workflow paths">
+      <label for="edit-edge">Connection</label><select id="edit-edge"></select>
+      <button id="add-control-point" type="button">Add control point</button><button id="remove-control-point" type="button">Remove last control point</button>
+      <button id="insert-step" type="button">Insert step in connection</button>
+      <span id="path-status" role="status" aria-live="polite"></span>
+    </div>
+    <p>Select a connection and add a control point. Drag a point, or focus it and use arrow keys (Shift moves farther); press Escape to cancel. Insert step splits the selected connection.</p>
+    <div class="actions" aria-label="Graph storage">
+      <button id="save-graph" type="button">Save graph</button><button id="restore-graph" type="button">Restore graph</button><button id="reset-graph" type="button">Reset graph</button>
+    </div>
+    <div class="actions" aria-label="Find and trace workflow">
+      <label for="find">Find node</label><input id="find" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="find-results" aria-expanded="true">
+      <button id="previous" type="button">Previous</button><button id="next" type="button">Next</button>
+      <span id="matches" role="status" aria-live="polite"></span>
+      <label for="trace-direction">Trace direction</label>
+      <select id="trace-direction"><option value="both">Both</option><option value="in">Incoming</option><option value="out">Outgoing</option></select>
+      <label for="trace-depth">Depth</label>
+      <select id="trace-depth"><option value="all">All</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+      <button id="trace" type="button">Trace current node</button><button id="clear-trace" type="button">Clear trace</button>
+    </div>
+    <ul id="find-results" role="listbox" aria-label="Matching workflow nodes"></ul>
+    <div id="canvas" aria-label="Example workflow"></div>
+  </main>
+  <script type="module" src="/dist/main.js"></script>
+</body>
+</html>

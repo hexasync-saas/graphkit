@@ -1,0 +1,5 @@
+import { createWorkflowCanvas } from '../src/canvas.js';
+const host=document.querySelector<HTMLElement>('#host')!,result=document.querySelector<HTMLElement>('#result')!;let canvas:ReturnType<typeof createWorkflowCanvas>|undefined;let proposed:unknown;
+const setup=(controlled:boolean)=>{canvas?.destroy();proposed=undefined;canvas=createWorkflowCanvas(host,{nodes:[{id:'a',label:'A',selected:true,position:{x:72,y:80},width:80,height:60},{id:'b',label:'B',selected:true,position:{x:208,y:80},width:80,height:60}],edges:[]},{snapGrid:[10,10],multiDragSnapReference:'selection',controlled:{nodes:controlled},onChange:g=>{proposed=g;}});canvas.setViewport({x:0,y:0,zoom:1});};
+const point=()=>{const r=host.querySelector<HTMLElement>('[data-node-id=b]')!.getBoundingClientRect();return{x:r.left+30,y:r.top+30}};const read=(controlled:boolean)=>((controlled?proposed:canvas!.getSnapshot()) as {nodes:{position:{x:number}}[]}).nodes.map(n=>n.position.x);
+Object.assign(window,{fixture:{setup,point,read,destroy:()=>canvas?.destroy()}});result.textContent='ready';

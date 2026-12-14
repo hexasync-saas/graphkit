@@ -1,0 +1,116 @@
+BEEHEXA GRAPHKIT SOURCE-AVAILABLE LICENSE
+
+Copyright (c) 2026 Beehexa Corp. All rights reserved, subject to the
+existing grants and third-party rights expressly preserved below.
+
+1. SCOPE
+
+This notice applies to Beehexa-owned material in the source code and in
+every distribution of the following packages:
+
+@beehexa/graphkit
+@beehexa/graphkit.vue
+@beehexa/graphkit.react
+
+It also applies to the other Beehexa-owned material in the graphkit
+repository (examples, tests, scripts and documentation), unless a file
+states otherwise. Third-party components and previously granted rights
+retain their own terms (sections 3 and 4).
+
+2. SOURCE AVAILABILITY AND COMMERCIAL AUTHORIZATION
+
+The source code of the material covered by section 1 is made available
+so that recipients can read, inspect and audit it. Availability of the
+source does not grant an MIT or other open-source license. Installation,
+use, reproduction, modification, redistribution and sublicensing of that
+material require an express commercial authorization from Beehexa Corp,
+except where an existing grant or applicable law permits them.
+
+The applicable written commercial agreement determines the authorized
+users, uses, copies, term, fees and other entitlements. This notice does
+not itself grant those entitlements or add fees, usage limits, renewal
+conditions or support commitments to that agreement. Receipt of source
+code or an artifact is not, by itself, a new commercial authorization.
+Rights not expressly granted are reserved.
+
+3. EXISTING GRANTS ARE PRESERVED
+
+The canvas code in @beehexa/graphkit was previously distributed under
+the MIT License, as @beehexa/hexasync-workflow-vanilla and as part of
+earlier Beehexa repositories. Nothing in this notice withdraws, narrows
+or replaces rights previously granted under MIT or any other license,
+including rights granted to internal recipients. Previously distributed
+MIT-licensed copies remain usable, modifiable and redistributable under
+their original terms. A recipient exercising those rights must preserve
+the notices required by the original license. This notice applies only
+to distributions made under it and does not revoke those rights.
+
+4. THIRD-PARTY MATERIAL
+
+Third-party components remain governed by their own licenses and
+copyright notices, not by this notice. The packages covered by section 1
+declare their third-party dependencies in their package manifests (for
+example d3-interpolate, under the ISC License, and
+@beehexa/design-tokens, under its own license). Those components are
+installed by the package manager from their own distributions, and their
+license texts travel with them. This notice does not restrict
+permissions granted by a third-party license or waive its conditions.
+
+5. WARRANTY AND SUPPORT
+
+An applicable written commercial agreement governs any warranty,
+liability or support commitments. Except for those express commitments
+and to the extent permitted by applicable law, this material is provided
+"AS IS", "AS AVAILABLE" and "WITH ALL FAULTS", without warranties of
+merchantability, fitness for a particular purpose or non-infringement.
+This notice makes no additional platform, client, availability or
+support claim.
+
+6. PRECEDENCE AND CONTACT
+
+Existing grants and third-party licenses govern the material and rights
+they cover. An applicable written commercial agreement governs the
+commercial entitlements it grants. This notice must not be interpreted
+to override either. Commercial authorization must be obtained from
+Beehexa Corp through its official channels: https://www.beehexa.com/.
+
+PROVENANCE
+
+Adapted on 2026-12-14, at the repository owner's direction, from the
+BEEHEXA WORKFLOW DESIGNER COMMERCIAL LICENSE prepared on 2026-10-07. Its
+reservation of proprietary rights and as-is language are informed by
+sections 4 and 8 of Beehexa's published Terms of Services, whose stated
+last-update date is 2025-01-01:
+https://www.beehexa.com/legal/beehexa-term-of-service/
+
+This notice is an adaptation for the decided product scope, not a
+verbatim copy, an incorporation of unrelated website rules, or a
+representation of independent legal review.
+
+PRESERVED MIT NOTICE
+
+The following notice is retained for material previously supplied under
+MIT and for rights already granted. It is not a new blanket MIT grant
+for material distributed under this notice.
+
+MIT License
+
+Copyright (c) 2026 HexaSync
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
