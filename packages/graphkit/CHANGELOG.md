@@ -17,9 +17,10 @@ what it draws. Names change; see [MIGRATION.md](./MIGRATION.md).
   adjacent stages: each stage column of a cluster is reordered by barycentre and
   placed by isotonic regression, keeping the stage x positions and the 56 px
   column gap. A pinned node no longer turns off cluster packing: clusters
-  without a pinned node are packed around the clusters with one, which are laid
-  out on their own and never move. An empty `pinned` set now lays out exactly
-  like no `pinned` option.
+  without a pinned node are packed around the clusters with one, which never
+  move as a whole: their pinned nodes stay put and their other nodes line up
+  around them, never within the 56 px column gap of a pinned node. An empty
+  `pinned` set now lays out exactly like no `pinned` option.
 - The editor-host bridge and the serializable renderer projection
   (`createVsCodeHostBridge`, `createVanillaRenderer` and their types) are
   removed; they belong to the host.

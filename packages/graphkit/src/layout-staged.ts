@@ -11,8 +11,9 @@ export interface WorkflowStagedLayoutInput {
 export interface WorkflowStagedLayoutOptions {
   readonly signal?: AbortSignal;
   /**
-   * Nodes kept where they are. A cluster with a pinned node is not moved as a whole and its other nodes are placed by
-   * the layered layout around the pinned ones; every other cluster is still aligned and packed, clear of those clusters.
+   * Nodes kept where they are. A cluster with a pinned node is not moved as a whole; its other nodes are lined up with
+   * their neighbours around the pinned ones, never within the column gap of one. Every other cluster is aligned and
+   * packed as usual, clear of those clusters.
    */
   readonly pinned?: ReadonlySet<string>;
   /** Node size. Defaults to the node's width and height, else 240 × 72. */
@@ -36,10 +37,10 @@ export function layoutWorkflowFallbackGrid(graph: WorkflowCanvasGraph, pinned: R
 
 /**
  * Lay out a graph from left to right in the supplied stages. Every edge joins a cluster, including edges excluded
- * from placement (`layout: false`) and feedback edges; edges never change the supplied stages. Inside each cluster
- * without a pinned node, every stage column is then ordered and placed next to its layout neighbours (see
- * `alignStagedCluster`), and those clusters are packed into landscape shelves around the clusters that hold a pinned
- * node (see below). Returns a new graph with every node's size set; the input is not changed. Rejects duplicate IDs, a
+ * from placement (`layout: false`) and feedback edges; edges never change the supplied stages. Inside each cluster,
+ * every stage column is then ordered and placed next to its layout neighbours (see `alignStagedCluster`); pinned nodes
+ * stay where they are and anchor their neighbours. The clusters without a pinned node are packed into landscape
+ * shelves around the clusters that hold one (see below). Returns a new graph with every node's size set; the input is not changed. Rejects duplicate IDs, a
  * missing or invalid stage, a non-positive size, and an aborted signal.
  */
 export async function layoutWorkflowStaged(input: WorkflowStagedLayoutInput, options: WorkflowStagedLayoutOptions = {}): Promise<WorkflowCanvasGraph> {
@@ -77,13 +78,17 @@ export async function layoutWorkflowStaged(input: WorkflowStagedLayoutInput, opt
     linked.add(pair); for (const [from, to] of [[edge.source, edge.target], [edge.target, edge.source]] as const) { const list = links.get(from); if (list) list.push(to); else links.set(from, [to]); }
   }
   const origin = new Map(nodes.map(node => [node.id, (node.origin?.[1] ?? 0) * sizes.get(node.id)!.height]));
-  const heights = new Map([...sizes].map(([id, size]) => [id, size.height])); const parented = new Set(nodes.filter(node => node.parentId !== undefined).map(node => node.id));
-  for (const [at, ids] of clusters.entries()) {
-    if (held[at] || ids.some(id => parented.has(id))) continue;
+  const boxes = new Map(nodes.map(node => { const size = sizes.get(node.id)!; return [node.id, { x: byId.get(node.id)!.position.x - (node.origin?.[0] ?? 0) * size.width, width: size.width, height: size.height }] as const; }));
+  const parented = new Set(nodes.filter(node => node.parentId !== undefined).map(node => node.id));
+  const align = (ids: readonly string[], fixed?: ReadonlySet<string>) => {
+    if (ids.some(id => parented.has(id))) return;
     const top = new Map(ids.map(id => [id, byId.get(id)!.position.y - origin.get(id)!]));
-    alignStagedCluster(ids, stages, top, heights, links);
+    alignStagedCluster(ids, stages, top, boxes, links, fixed);
     for (const id of ids) byId.get(id)!.position.y = top.get(id)! + origin.get(id)!;
-  }
+  };
+  for (const [at, ids] of clusters.entries()) if (!held[at]) align(ids);
+  // The clusters with a pinned node share their stage columns, so they are lined up together, around the pinned nodes.
+  if (heldIds.size) align(nodes.filter(node => heldIds.has(node.id)).map(node => node.id), pinned);
   if (options.signal?.aborted) throw new DOMException('Layout cancelled.', 'AbortError');
   packClusters(clusters, held, byId, sizes);
   return {

@@ -4,7 +4,6 @@
 // layout neighbours (backorder and arrangement, 2026-12-14): there only the y inside a column changed.
 import { describe, expect, it } from 'vitest';
 import type { WorkflowCanvasGraph } from '../canvas.js';
-import { createWorkflowLayeredLayout } from '../layout-layered.js';
 import { layoutWorkflowFallbackGrid, layoutWorkflowStaged, type WorkflowStagedLayoutInput } from '../layout-staged.js';
 
 /** Fixtures the extension projected (`profileOverviewCanvasGraph`) for its layout spec, with order-preserving neutral IDs: nodes [id, label], edges [id, source, target, layout?], one stage per `ids` entry. */
@@ -217,15 +216,13 @@ describe('staged packing around pinned clusters', () => {
     expect(await layoutWorkflowStaged(input, { size: () => size, pinned: new Set() })).toEqual(await layoutWorkflowStaged(input, { size: () => size }));
   });
 
-  it('keeps pinned nodes exactly, leaves their cluster to the layered layout and packs every other cluster clear of it', async () => {
+  it('keeps pinned nodes exactly, lines their cluster up with them and packs every other cluster clear of it', async () => {
     const input = at(pairs(12), { p1: { x: 517, y: 263 } }); const pinned = new Set(['p1']);
     const result = await layoutWorkflowStaged(input, { size: () => size, pinned }); const byId = new Map(result.nodes.map(node => [node.id, node]));
     expect(byId.get('p1')!.position).toEqual({ x: 517, y: 263 });
-    // The held cluster's free nodes are where the layered layout puts them around the pinned one, with that cluster
-    // laid out alone: the 12 other clusters do not push them down.
-    const stages = new Map(input.stages.map(item => [item.id, item.stage])); const chain = { nodes: input.graph.nodes.filter(node => node.id.startsWith('p')), edges: input.graph.edges.filter(edge => edge.source.startsWith('p')) };
-    const layered = await createWorkflowLayeredLayout({ components: 'cluster', pinned, stage: node => stages.get(node.id), size: () => size })(chain, { direction: 'right', signal: new AbortController().signal });
-    for (const id of ['p0', 'p2']) expect(byId.get(id)!.position).toEqual(layered.find(item => item.id === id)!.position);
+    // The held cluster's free nodes keep their stage columns and sit level with the pinned one.
+    for (const id of ['p0', 'p2']) expect(centre(byId.get(id)!)).toBe(centre(byId.get('p1')!));
+    expect(byId.get('p0')!.position.x).toBeLessThan(byId.get('p2')!.position.x);
     const held = boxOf(['p0', 'p1', 'p2'].map(id => byId.get(id)!));
     for (let pair = 0; pair < 12; pair++) expect(clear(boxOf([byId.get(`a${pair}`)!, byId.get(`b${pair}`)!]), held, 40), `pair ${pair}`).toBe(true);
     for (let i = 0; i < result.nodes.length; i++) for (let j = i + 1; j < result.nodes.length; j++) expect(disjoint(result.nodes[i]!, result.nodes[j]!), `${result.nodes[i]!.id} / ${result.nodes[j]!.id}`).toBe(true);
@@ -250,5 +247,58 @@ describe('staged packing around pinned clusters', () => {
     const held = boxOf(['p0', 'p1', 'p2'].map(id => byId.get(id)!));
     for (let pair = 0; pair < 3; pair++) expect(clear(boxOf([byId.get(`a${pair}`)!, byId.get(`b${pair}`)!]), held, 40)).toBe(true);
     expect(byId.get('p0')!.position).toEqual({ x: -400, y: 0 }); expect(byId.get('p2')!.position).toEqual({ x: 2400, y: 0 });
+  });
+});
+
+describe('staged columns around pinned anchors', () => {
+  const size = { width: 100, height: 60 }; const gap = 56;
+  /** Sources s0..s2 (stage 0) feed 1, 4 and 1 targets (stage 1); excluded edges join everything into one cluster. */
+  const input = (positions: Record<string, { x: number; y: number }> = {}): WorkflowStagedLayoutInput => {
+    const fan: [string, string[]][] = [['s0', ['t0']], ['s1', ['t1', 't2', 't3', 't4']], ['s2', ['t5']]];
+    const ids = fan.flatMap(([source, targets]) => [source, ...targets]);
+    return {
+      graph: {
+        nodes: ids.map(id => ({ id, label: id, position: positions[id] ?? { x: 0, y: 0 } })),
+        edges: [...fan.flatMap(([source, targets]) => targets.map(target => ({ id: `${source}${target}`, source, target }))), { id: 'g0', source: 's0', target: 's1', layout: false }, { id: 'g1', source: 's1', target: 's2', layout: false }],
+      },
+      stages: ids.map(id => ({ id, stage: id.startsWith('s') ? 0 : 1 })),
+    };
+  };
+  const run = async (positions: Record<string, { x: number; y: number }>) => {
+    const result = await layoutWorkflowStaged(input(positions), { size: () => size, pinned: new Set(Object.keys(positions)) });
+    return { result, at: new Map(result.nodes.map(node => [node.id, node])) };
+  };
+  /** Clear of `pinned` by the column gap, in one axis at least. */
+  const clearOf = (a: Node, pinned: Node) => a.position.x + a.width! + gap <= pinned.position.x || pinned.position.x + pinned.width! + gap <= a.position.x || a.position.y + a.height! + gap <= pinned.position.y || pinned.position.y + pinned.height! + gap <= a.position.y;
+
+  it('keeps pinned nodes exactly and lines their unpinned neighbours up with them', async () => {
+    const pinned = { s2: { x: 0, y: 900 }, t0: { x: 156, y: -300 } }; const { at } = await run(pinned);
+    for (const [id, position] of Object.entries(pinned)) expect(at.get(id)!.position).toEqual(position);
+    // The target of a pinned source and the source of a pinned target sit level with it; stage x is kept.
+    expect(centre(at.get('t5')!)).toBe(centre(at.get('s2')!)); expect(centre(at.get('s0')!)).toBe(centre(at.get('t0')!));
+    expect((centre(at.get('t2')!) + centre(at.get('t3')!)) / 2).toBe(centre(at.get('s1')!));
+    expect(at.get('t5')!.position.x).toBe(156); expect(at.get('s0')!.position.x).toBe(0);
+  });
+
+  it('never puts an unpinned node within the column gap of a pinned one, in its own column or dragged into it', async () => {
+    // t0 is pinned in the middle of the fan's column, and s0 is dragged into that column.
+    const { result, at } = await run({ t0: { x: 156, y: 30 }, s0: { x: 150, y: 300 } });
+    expect(at.get('t0')!.position).toEqual({ x: 156, y: 30 }); expect(at.get('s0')!.position).toEqual({ x: 150, y: 300 });
+    for (const node of result.nodes) if (!['t0', 's0'].includes(node.id)) for (const pinned of ['t0', 's0']) expect(clearOf(node, at.get(pinned)!), `${node.id} / ${pinned}`).toBe(true);
+    for (let i = 0; i < result.nodes.length; i++) for (let j = i + 1; j < result.nodes.length; j++) expect(disjoint(result.nodes[i]!, result.nodes[j]!)).toBe(true);
+    // The fan still reads in order down its column, as close to its source as the pinned cards allow.
+    const fan = ['t1', 't2', 't3', 't4'].map(id => at.get(id)!.position.y); expect(fan).toEqual([...fan].sort((a, b) => a - b));
+  });
+
+  it('moves nodes out of a gap between two pinned nodes that is too short for them', async () => {
+    // t0 and t5 are pinned 150 px apart in the fan's column: no 60 px node fits between them with 56 px on each side.
+    const { result, at } = await run({ t0: { x: 156, y: 0 }, t5: { x: 156, y: 150 } });
+    for (const node of result.nodes.filter(node => node.id.startsWith('t') && !['t0', 't5'].includes(node.id))) for (const pinned of ['t0', 't5']) expect(clearOf(node, at.get(pinned)!), `${node.id} / ${pinned}`).toBe(true);
+    for (let i = 0; i < result.nodes.length; i++) for (let j = i + 1; j < result.nodes.length; j++) expect(disjoint(result.nodes[i]!, result.nodes[j]!)).toBe(true);
+  });
+
+  it('gives the same output for the same input', async () => {
+    const pinned = { t0: { x: 156, y: 30 }, s2: { x: 0, y: 500 } };
+    expect((await run(pinned)).result).toEqual((await run(pinned)).result);
   });
 });
