@@ -59,7 +59,7 @@ jobs:
       # Code scanning needs GitHub Advanced Security on a private repository; without it this
       # upload cannot succeed, so it does not fail the job. The gate below prints the findings.
       - name: Publish the findings to the Security tab
-        uses: github/codeql-action/upload-sarif@5595ccaf912efad79be6eef63a5619ff05969be3 # v4
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4
         continue-on-error: true
         with:
           sarif_file: trivy-results.sarif
