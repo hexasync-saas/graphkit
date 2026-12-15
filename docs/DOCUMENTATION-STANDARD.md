@@ -47,11 +47,11 @@ Feature-Sliced Design orders code in layers, from app-wide setup down to shared 
 
 | FSD layer | Docs slice | Pages |
 | --- | --- | --- |
-| app | Set up the canvas | Tutorial, Vue and React bindings, large graphs |
+| app | Set up the canvas | Large graphs; the tutorial and the Vue and React packages also start here |
 | widgets | Ready-made UI | Controls and panels, whiteboard |
-| features | One user capability each | Layout, routing, connections, editing, selection, find and trace, resize, export |
-| entities | The graph model | Graph data, groups |
-| shared | Cross-cutting building blocks | Theming, accessibility, custom renderers, API reference |
+| features | One user capability each | Layout, routing, viewport, selection and dragging, connections, editing, resize, find and trace, export |
+| entities | The graph model and its look | Graph data, groups, rendering of nodes and edges |
+| shared | Cross-cutting building blocks | Theming, custom renderers, accessibility, API reference |
 
 Each feature page is a slice with one public entry point. The page's opening table names that entry point, the same way an FSD slice exposes one public API.
 
@@ -103,20 +103,20 @@ These rules follow the Google style guide pages on [procedures](https://develope
 
 ## 8 README rules
 
-The package README is the npm landing page. npm does not render Mermaid and cannot resolve links into a private repository.
+The package README is the npm landing page and contains the whole documentation. npm does not render Mermaid and cannot resolve links into a private repository, so the README is generated, never hand-written.
 
-| Section | Content |
+| Rule | How |
 | --- | --- |
-| Title and pitch | Package name and one sentence |
-| Why | Up to six bullets |
-| Install | One `sh` block |
-| Quick start | Numbered steps with a code block per step |
-| Packages | Table of the core, Vue and React packages |
-| Documentation | The FSD index as a table, with links to the docs pages |
-| Requirements and licence | Two short tables |
+| One source | The pages in `docs/` are the source. `docs/readme.json` lists the head page, the start pages, the FSD layers with their pages, and the tail page |
+| Build | `node scripts/build-readme.mjs packages/<name>/docs/readme.json` writes `README.md` and the docs index `docs/README.md` |
+| Order | Head (`overview.md`), Contents, Start here (tutorial, concepts), then one `##` per FSD layer with its pages, then the tail (`about.md`) |
+| Headings | A page title becomes `###` under its layer; its sections move down two levels |
+| Links | A link to `page.md` or `page.md#anchor` becomes an anchor inside the README; a link outside the docs set fails the build |
+| Diagrams | Each Mermaid diagram becomes an equivalent table: a sequence becomes Step, From, To and What happens; a flowchart becomes From, To and What is handed over |
+| Freshness | `node scripts/build-readme.mjs <manifest> --check` fails when the README is out of date |
 
 ## 9 Review before release
 
-1. Run `node scripts/check-docs.mjs`. It must print no problems.
+1. Run `node scripts/build-readme.mjs packages/graphkit/docs/readme.json`, then `node scripts/check-docs.mjs`. It must print no problems.
 2. Render each changed page and read it as a newcomer. Check that every guide can be followed in order without guessing.
 3. Check each changed page against its template in section 4.

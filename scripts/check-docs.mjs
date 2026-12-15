@@ -20,7 +20,7 @@ const FILE_COMMENT_LANGUAGES = new Set(['ts', 'tsx', 'vue', 'css']);
 const FILE_COMMENT = /^(\/\/|\/\*|<!--)\s*[\w./@-]+\.(ts|tsx|vue|css|js|mjs|html)\b/;
 
 /** Visible text: inline code kept as its content, links reduced to their text, emphasis markers removed. */
-function visible(text) {
+export function visible(text) {
   return text
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/`([^`]*)`/g, '$1')
@@ -39,7 +39,7 @@ function sentenceCount(text) {
 export function slug(heading) {
   return visible(heading)
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .replace(/[^\p{L}\p{N}\s_-]/gu, '')
     .replace(/\s/g, '-');
 }
 
