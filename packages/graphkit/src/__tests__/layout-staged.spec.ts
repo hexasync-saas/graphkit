@@ -324,6 +324,30 @@ describe('staged layout of hidden, nested and origin-anchored nodes', () => {
     expect(result.nodes.find(node => node.id === 'c')!.position).toEqual({ x: 20, y: 30 });
   });
 
+  it('packs a free group with its child by world bounds and moves only the group, so the child stays inside it', async () => {
+    const result = await layoutWorkflowStaged({
+      graph: { nodes: [{ id: 'g', label: 'g', group: { expanded: true }, position: { x: 0, y: 0 } }, { id: 'c', label: 'c', parentId: 'g', position: { x: 0, y: 0 } }, { id: 'p', label: 'p', position: { x: 500, y: 500 } }], edges: [] },
+      stages: [{ id: 'g', stage: 0 }, { id: 'c', stage: 0 }, { id: 'p', stage: 0 }],
+    }, { size: node => node.id === 'g' ? { width: 400, height: 300 } : size, pinned: new Set(['p']) });
+    const [g, c, p] = result.nodes;
+    expect(p!.position).toEqual({ x: 500, y: 500 });
+    expect(g!.position).not.toEqual({ x: 0, y: 0 });
+    expect(c!.position).toEqual({ x: 16, y: 16 });
+    expect(c!.position.x + c!.width! <= g!.width! && c!.position.y + c!.height! <= g!.height!).toBe(true);
+    const gap = 40;
+    expect(g!.position.x >= 600 + gap || g!.position.y >= 560 + gap || g!.position.x + g!.width! + gap <= 500 || g!.position.y + g!.height! + gap <= 500).toBe(true);
+  });
+
+  it('returns the size the layered layout grew an expanded group to', async () => {
+    const result = await layoutWorkflowStaged({
+      graph: { nodes: [{ id: 'g', label: 'g', group: { expanded: true }, position: { x: 0, y: 0 } }, { id: 'c', label: 'c', parentId: 'g', position: { x: 20, y: 30 } }], edges: [] },
+      stages: [{ id: 'g', stage: 0 }, { id: 'c', stage: 0 }],
+    }, { size: node => node.id === 'c' ? { width: 200, height: 80 } : size, pinned: new Set(['c']) });
+    const [g, c] = result.nodes;
+    expect(c!.position).toEqual({ x: 20, y: 30 });
+    expect({ width: g!.width, height: g!.height }).toEqual({ width: 236, height: 126 });
+  });
+
   it('packs a free cluster clear of a pinned one by its box, not its origin anchor', async () => {
     const result = await layoutWorkflowStaged({
       graph: { nodes: [{ id: 'p', label: 'p', position: { x: 0, y: 0 } }, { id: 'f', label: 'f', origin: [0.5, 0.5], position: { x: 0, y: 0 } }], edges: [] },

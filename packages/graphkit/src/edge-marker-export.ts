@@ -95,7 +95,10 @@ function safeDefinitionClone(definition: Element, declarativeUse = false, styled
       const value = computed.getPropertyValue(property); if (!value) continue;
       const parent = original.parentElement;
       const inherited = inheritedStyle.has(property) && original !== definition && !original.hasAttribute(property) && !style.getPropertyValue(property) && !original.hasAttribute('class') && parent && original.ownerDocument.defaultView?.getComputedStyle(parent).getPropertyValue(property) === value;
-      if (!inherited) element.setAttribute(property, safeValue(property, value));
+      if (inherited) continue;
+      const resolved = safeValue(property, value); element.setAttribute(property, resolved);
+      // A retained inline declaration outranks the attribute, so it must carry the computed value too.
+      const cloneStyle = (element as SVGElement).style; if (cloneStyle.getPropertyValue(property)) cloneStyle.setProperty(property, resolved, cloneStyle.getPropertyPriority(property));
     }
     if (computed) for (const property of ['background-image']) {
       const value = computed.getPropertyValue(property); if (value && value !== 'none') throw new Error(`Unsupported marker style: ${property}.`);

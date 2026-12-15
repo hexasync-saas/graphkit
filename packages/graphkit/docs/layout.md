@@ -202,7 +202,7 @@ A layout adapter is a function that takes a graph snapshot and returns node posi
 | Node | What the staged layout does |
 | --- | --- |
 | Hidden, or inside a collapsed group | Keeps its position and is left out of alignment and packing |
-| Group and its children | Always laid out together, even when no edge joins them |
+| Group and its children | Always laid out and packed together, even when no edge joins them; the group keeps any size the layout grew it to, and its children keep their positions inside it |
 | Custom `origin` | Packed by its real box, so it never overlaps a neighbour |
 
 ### Lay out cards that hold frames

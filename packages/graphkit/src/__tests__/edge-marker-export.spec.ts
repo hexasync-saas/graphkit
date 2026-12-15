@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { cloneWorkflowMarkerDefinitions, cloneWorkflowUseDefinitions, parseWorkflowMarkerReference } from '../edge-marker-export.js';
 import { resolveWorkflowMarker } from '../edge-marker.js';
 const ns = 'http://www.w3.org/2000/svg';
@@ -115,6 +115,17 @@ it('keeps a stylesheet-hidden marker part hidden in the export', () => {
   cloneWorkflowMarkerDefinitions(source, defs, [original.id]); const [, hiddenClone, invisibleClone] = [...defs.querySelectorAll('path')];
   expect(hiddenClone!.hasAttribute('class')).toBe(false); expect(hiddenClone!.getAttribute('display')).toBe('none'); expect(invisibleClone!.getAttribute('visibility')).toBe('hidden');
   sheet.remove(); source.remove();
+  // An important stylesheet rule outranks a conflicting inline declaration; the clone's retained inline style must not revive the part.
+  const overridden = fixture(); const important = document.createElement('style'); important.textContent = '.gk-forced-hidden { display: none !important; } .gk-forced-invisible { visibility: hidden !important; }'; document.head.append(important);
+  const forcedHidden = document.createElementNS(ns, 'path'); forcedHidden.setAttribute('d', 'M0 0L5 5'); forcedHidden.setAttribute('class', 'gk-forced-hidden'); forcedHidden.setAttribute('style', 'display: inline');
+  const forcedInvisible = document.createElementNS(ns, 'path'); forcedInvisible.setAttribute('d', 'M0 0L5 5'); forcedInvisible.setAttribute('class', 'gk-forced-invisible'); forcedInvisible.setAttribute('style', 'visibility: visible');
+  overridden.original.append(forcedHidden, forcedInvisible);
+  // jsdom lets inline declarations beat `!important` rules, so supply the browser cascade result for the two parts.
+  const view = window; const realComputed = view.getComputedStyle.bind(view); const forced = new Map<Element, [string, string]>([[forcedHidden, ['display', 'none']], [forcedInvisible, ['visibility', 'hidden']]]);
+  const spy = vi.spyOn(view, 'getComputedStyle').mockImplementation((element, pseudo) => { const style = realComputed(element, pseudo); const entry = forced.get(element); if (!entry) return style; return new Proxy(style, { get: (target, key) => key === 'getPropertyValue' ? (property: string) => property === entry[0] ? entry[1] : target.getPropertyValue(property) : Reflect.get(target, key) }); });
+  cloneWorkflowMarkerDefinitions(overridden.source, overridden.defs, [overridden.original.id]); const [, forcedHiddenClone, forcedInvisibleClone] = [...overridden.defs.querySelectorAll('path')];
+  expect(forcedHiddenClone!.hasAttribute('class')).toBe(false); expect(forcedHiddenClone!.style.getPropertyValue('display') || forcedHiddenClone!.getAttribute('display')).toBe('none'); expect(forcedInvisibleClone!.style.getPropertyValue('visibility') || forcedInvisibleClone!.getAttribute('visibility')).toBe('hidden');
+  spy.mockRestore(); important.remove(); overridden.source.remove();
 });
 it('rejects a marker use whose instance colour would not carry into an external currentColor shape', () => {
   const { source, original, defs } = fixture(); original.replaceChildren(); const shape = document.createElementNS(ns, 'path'); shape.id = 'arrow-shape'; shape.setAttribute('d', 'M0 0L10 5L0 10Z'); shape.setAttribute('fill', 'currentColor'); source.append(shape);
