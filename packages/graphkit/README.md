@@ -161,4 +161,9 @@ Moving from `@beehexa/hexasync-workflow-vanilla`? `MIGRATION.md`, shipped in thi
 
 Source-available; see `LICENSE` in the package. Website: https://www.beehexa.com/
 
-The built-in icons (`src/default-icons.ts`) are path data copied from [Lucide](https://lucide.dev) 1.62.0, ISC licence, Copyright (c) 2026 Lucide Icons and Contributors. The plus, minus, download, search, minimize-2, lock, chevron-down and chevron-right icons derive from [Feather](https://feathericons.com), MIT licence, Copyright (c) 2013-present Cole Bemis. Both notices are kept in full in that file and in the built JavaScript.
+The built-in icons (`src/default-icons.ts`) come from two icon sets. Both notices are kept in full in that file and in the built JavaScript.
+
+| Icon set | Icons | Licence | Copyright |
+| --- | --- | --- | --- |
+| [Lucide](https://lucide.dev) 1.62.0 | All other built-in icons (path data) | ISC | (c) 2026 Lucide Icons and Contributors |
+| [Feather](https://feathericons.com) | plus, minus, download, search, minimize-2, lock, chevron-down, chevron-right | MIT | (c) 2013-present Cole Bemis |

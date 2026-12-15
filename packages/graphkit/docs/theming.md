@@ -132,7 +132,13 @@ Each list is the complete set the component reads. Unset variables keep their Be
 
 ### Trace bar
 
-The trace bar accepts `--graphkit-trace-bar-padding`, `--graphkit-trace-bar-radius`, `--graphkit-trace-bar-control-radius`, `--graphkit-trace-bar-control-height`, `--graphkit-trace-bar-track`, `--graphkit-trace-bar-muted`, `--graphkit-trace-bar-accent`, and `--graphkit-segment-gap`, `--graphkit-segment-padding`, `--graphkit-segment-item-padding`, `--graphkit-segment-fg`, `--graphkit-segment-on-bg`, `--graphkit-segment-on-shadow`, plus `--graphkit-chrome-font-size`, `--graphkit-control-font-weight`, the focus variables and `--graphkit-chrome-bg`, `--graphkit-chrome-fg`, `--graphkit-chrome-border`.
+The trace bar accepts these variables:
+
+| Group | Variables |
+| --- | --- |
+| Trace bar | `--graphkit-trace-bar-padding`, `--graphkit-trace-bar-radius`, `--graphkit-trace-bar-control-radius`, `--graphkit-trace-bar-control-height`, `--graphkit-trace-bar-track`, `--graphkit-trace-bar-muted`, `--graphkit-trace-bar-accent` |
+| Segmented control | `--graphkit-segment-gap`, `--graphkit-segment-padding`, `--graphkit-segment-item-padding`, `--graphkit-segment-fg`, `--graphkit-segment-on-bg`, `--graphkit-segment-on-shadow` |
+| Shared chrome | `--graphkit-chrome-font-size`, `--graphkit-control-font-weight`, `--graphkit-chrome-bg`, `--graphkit-chrome-fg`, `--graphkit-chrome-border`, and the focus variables |
 
 - `--graphkit-segment-on-bg` colours the selected direction.
 - Minimum mouse and touch target sizes still apply.

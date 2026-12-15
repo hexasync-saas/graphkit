@@ -319,7 +319,16 @@ PNG capture can flatten simple open shadow renderers.
 | External `<use>` | Inspectable stylesheets and no author rule selecting the definition or its descendants; inline styles must also be supported |
 | Custom nodes | Open shadow content inside a host-certified custom node is captured only through its serializer and an isolated culling stage, which must keep the rendered content and pass the geometry, resource and revision checks. Live fallback and open shadow outside certified custom nodes reject |
 
-These cause an explicit error: unmeasured text or box ink effects, custom `fontCss`, shadow fonts, nested slots, generated content, SVG references outside the captured scene or source root, cyclic `<use>`, incompatible inherited use paint, cyclic gradient inheritance, duplicate IDs, unsupported SVG elements, form and media controls and list elements in an open shadow renderer, a projection that makes a hidden image visible, and scene or projection stylesheets that would weaken style isolation. Replacements with descendants plus projection callbacks, and fragment image references, are unsupported. Closed shadow roots are inaccessible and cannot be captured.
+These inputs cause an explicit error:
+
+| Area | Refused input |
+| --- | --- |
+| Text and fonts | Unmeasured text or box ink effects, custom `fontCss`, shadow fonts |
+| Shadow DOM | Nested slots, generated content; form and media controls and list elements in an open shadow renderer |
+| SVG references | References outside the captured scene or source root, cyclic `<use>`, incompatible inherited `use` paint, cyclic gradient inheritance, duplicate IDs, unsupported SVG elements |
+| Projection and styles | A projection that makes a hidden image visible; scene or projection stylesheets that would weaken style isolation |
+
+Unsupported without an error: replacements with descendants plus projection callbacks, and fragment image references. Closed shadow roots are inaccessible and cannot be captured.
 
 ## SVG definitions
 
