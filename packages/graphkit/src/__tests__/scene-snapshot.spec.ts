@@ -695,6 +695,17 @@ it('captures the scene before asynchronous font stylesheet validation yields', a
   expect(captured.sceneSvg).toContain('Before font validation'); expect(captured.sceneSvg).not.toContain('After font validation'); scene.remove();
 });
 
+it('captures form state and canvas pixels from the same moment before asynchronous font stylesheet validation yields', async () => {
+  const scene = document.createElement('div'); const input = document.createElement('input'); const canvas = document.createElement('canvas'); input.value = 'Before'; canvas.width = 10; canvas.height = 10;
+  let pixels = 'data:image/png;base64,T0xE'; vi.spyOn(canvas, 'toDataURL').mockImplementation(() => pixels); scene.append(input, canvas); document.body.append(scene);
+  try {
+    const pending = captureWorkflowScene(scene, { bounds: { x: 0, y: 0, width: 40, height: 40 }, fontCss: '@font-face { font-family: Demo; src: url(data:font/woff2;base64,AAA=); }' });
+    input.value = 'After'; pixels = 'data:image/png;base64,TkVX';
+    const captured = await pending;
+    expect(captured.sceneSvg).toContain('value="Before"'); expect(captured.sceneSvg).toContain('data:image/png;base64,T0xE'); expect(captured.sceneSvg).not.toContain('data:image/png;base64,TkVX');
+  } finally { scene.remove(); }
+});
+
 it('rejects host image data with a non-image MIME without mutating the live image', async () => {
   const scene = document.createElement('div'); const image = document.createElement('img'); image.src = 'https://example.test/logo.png'; scene.append(image); document.body.append(scene); const before = scene.innerHTML;
   await expect(captureWorkflowScene(scene, { bounds: { x: 0, y: 0, width: 40, height: 40 }, resolveImage: async () => 'data:text/html;base64,PGh0bWw+' })).rejects.toThrow(/image data URL/i);

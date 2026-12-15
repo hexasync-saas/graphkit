@@ -302,3 +302,36 @@ describe('staged columns around pinned anchors', () => {
     expect((await run(pinned)).result).toEqual((await run(pinned)).result);
   });
 });
+
+describe('staged layout of hidden, nested and origin-anchored nodes', () => {
+  const size = { width: 100, height: 60 };
+  it('keeps the geometry of a hidden node and lays out the visible ones without it', async () => {
+    const result = await layoutWorkflowStaged({
+      graph: { nodes: [{ id: 'a', label: 'a', position: { x: 0, y: 0 } }, { id: 'b', label: 'b', position: { x: 0, y: 0 } }, { id: 'h', label: 'h', hidden: true, position: { x: 7, y: 9 } }], edges: [{ id: 'e', label: 'e', source: 'a', target: 'b' }, { id: 'f', label: 'f', source: 'b', target: 'h' }] },
+      stages: [{ id: 'a', stage: 0 }, { id: 'b', stage: 1 }, { id: 'h', stage: 2 }],
+    }, { size: () => size });
+    const byId = new Map(result.nodes.map(node => [node.id, node]));
+    expect(byId.get('h')).toMatchObject({ position: { x: 7, y: 9 }, ...size });
+    expect(byId.get('a')!.position.y).toBe(byId.get('b')!.position.y);
+    expect(byId.get('b')!.position.x).toBeGreaterThan(byId.get('a')!.position.x);
+  });
+
+  it('lays out an expanded group with its pinned child when no edge joins them', async () => {
+    const result = await layoutWorkflowStaged({
+      graph: { nodes: [{ id: 'g', label: 'g', group: { expanded: true }, position: { x: 0, y: 0 } }, { id: 'c', label: 'c', parentId: 'g', position: { x: 20, y: 30 } }], edges: [] },
+      stages: [{ id: 'g', stage: 0 }, { id: 'c', stage: 0 }],
+    }, { size: node => node.id === 'g' ? { width: 400, height: 300 } : size, pinned: new Set(['c']) });
+    expect(result.nodes.find(node => node.id === 'c')!.position).toEqual({ x: 20, y: 30 });
+  });
+
+  it('packs a free cluster clear of a pinned one by its box, not its origin anchor', async () => {
+    const result = await layoutWorkflowStaged({
+      graph: { nodes: [{ id: 'p', label: 'p', position: { x: 0, y: 0 } }, { id: 'f', label: 'f', origin: [0.5, 0.5], position: { x: 0, y: 0 } }], edges: [] },
+      stages: [{ id: 'p', stage: 0 }, { id: 'f', stage: 0 }],
+    }, { size: node => node.id === 'p' ? size : { width: 100, height: 200 }, pinned: new Set(['p']) });
+    const [p, f] = result.nodes;
+    expect(p!.position).toEqual({ x: 0, y: 0 });
+    const left = f!.position.x - 50; const top = f!.position.y - 100;
+    expect(left >= 100 + 40 || top >= 60 + 40).toBe(true);
+  });
+});

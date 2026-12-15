@@ -7,6 +7,7 @@ import {
   geometryEntersEllipse,
   geometryEntersHalfPlanes,
   geometryEntersObstacles,
+  type Obstacle,
   obstaclesFor,
   ownEnvelope,
   pathOf,
@@ -188,34 +189,42 @@ function drawnEntersAfterSpreading(g: RouteGeometry, boxes: readonly Rect[], a: 
   // Judging a tiny outline divides by its size and can overflow away from the line, so it keeps the wider search.
   const tiny = [a, b].some((r) => r.shape !== undefined && r.shape !== 'rect' && Math.min(r.w, r.h) < 2 * END_INSET + 2)
   boxes = query?.(g, tiny) ?? boxes
+  const clearance = endpointOutlineClearance(boxes, a, b)
+  return geometryEntersObstacles(g, clearance.obstacles) || clearance.entersOutline(g)
+}
+
+/**
+ * The obstacles for one route with its own hexagon, diamond or ellipse ends replaced by their inset outlines, and the
+ * outline test for those ends. Shared by the router's post-spread check and authored-waypoint routes.
+ */
+export function endpointOutlineClearance(boxes: readonly Rect[], a: Rect, b: Rect): { obstacles: Obstacle[]; entersOutline: (g: RouteGeometry) => boolean } {
   const ownOutline = (r: Rect) =>
     !r.visual && (r.shape === 'hexagon' || r.shape === 'diamond' || r.shape === 'ellipse') && (r.id === a.id || r.id === b.id)
   const outlines = boxes.filter(ownOutline)
   const obstacles = outlines.length > 0
     ? [...obstaclesFor(boxes.filter((r) => !ownOutline(r)), a, b), ...outlines.flatMap(ownEnvelope)]
     : obstaclesFor(boxes, a, b)
-  if (geometryEntersObstacles(g, obstacles)) return true
-  for (const r of outlines) {
-    const cx = r.x + r.w / 2; const cy = r.y + r.h / 2
-    const rx = r.w / 2 - END_INSET; const ry = r.h / 2 - END_INSET
-    if (r.shape === 'ellipse') { if (geometryEntersEllipse(g, { x: cx, y: cy }, rx, ry)) return true; continue }
-    if (r.shape === 'diamond') {
-      if (rx <= 0 || ry <= 0) continue
-      const planes = [-1, 1].flatMap((sx) => [-1, 1].map((sy) => (p: Point) => 1 - sx * ((p.x - cx) / rx) - sy * ((p.y - cy) / ry)))
-      if (geometryEntersHalfPlanes(g, planes)) return true
-      continue
-    }
-    if (r.h <= 0) continue
-    const point = Math.min(HEXAGON_POINT, r.w / 2); const half = r.h / 2
-    const planes = [
-      (p: Point) => p.y - r.y - END_INSET,
-      (p: Point) => r.y + r.h - END_INSET - p.y,
-      ...[-1, 1].map((sign) => (p: Point) => p.x - r.x - END_INSET - sign * point * (p.y - cy) / half),
-      ...[-1, 1].map((sign) => (p: Point) => r.x + r.w - END_INSET - p.x - sign * point * (p.y - cy) / half),
-    ]
-    if (geometryEntersHalfPlanes(g, planes)) return true
+  return { obstacles, entersOutline: (g) => outlines.some((r) => entersOwnOutline(g, r)) }
+}
+
+function entersOwnOutline(g: RouteGeometry, r: Rect): boolean {
+  const cx = r.x + r.w / 2; const cy = r.y + r.h / 2
+  const rx = r.w / 2 - END_INSET; const ry = r.h / 2 - END_INSET
+  if (r.shape === 'ellipse') return geometryEntersEllipse(g, { x: cx, y: cy }, rx, ry)
+  if (r.shape === 'diamond') {
+    if (rx <= 0 || ry <= 0) return false
+    const planes = [-1, 1].flatMap((sx) => [-1, 1].map((sy) => (p: Point) => 1 - sx * ((p.x - cx) / rx) - sy * ((p.y - cy) / ry)))
+    return geometryEntersHalfPlanes(g, planes)
   }
-  return false
+  if (r.h <= 0) return false
+  const point = Math.min(HEXAGON_POINT, r.w / 2); const half = r.h / 2
+  const planes = [
+    (p: Point) => p.y - r.y - END_INSET,
+    (p: Point) => r.y + r.h - END_INSET - p.y,
+    ...[-1, 1].map((sign) => (p: Point) => p.x - r.x - END_INSET - sign * point * (p.y - cy) / half),
+    ...[-1, 1].map((sign) => (p: Point) => r.x + r.w - END_INSET - p.x - sign * point * (p.y - cy) / half),
+  ]
+  return geometryEntersHalfPlanes(g, planes)
 }
 
 /**

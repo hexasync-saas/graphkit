@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { JSDOM } from 'jsdom';
 import { runInNewContext } from 'node:vm';
 import { createGraphState } from '../graph-state.js';
+import { createWorkflowHistory } from '../history.js';
 import { deserializeWorkflowGraph, serializeWorkflowGraph } from '../graph-serialization.js';
 
 const initial = { nodes: [{ id: 'a', label: 'A', metadata: { color: 'red' } }, { id: 'b', label: 'B', metadata: { color: 'blue' } }], edges: [{ id: 'ab', source: 'a', target: 'b', weight: 2 }] };
@@ -143,6 +144,17 @@ describe('graph state', () => {
     const result = await state.deleteElements({ nodes: ['root'] });
     expect(result.nodes.map((node) => node.id)).toEqual(['root', 'first', 'second', 'nested']);
     expect(state.getSnapshot().nodes.map((node) => node.id)).toEqual(['locked']);
+  });
+  it('notifies change subscribers and history about an order-only commit', () => {
+    const state = createGraphState({ nodes: initial.nodes, edges: [...initial.edges, { id: 'ba', source: 'b', target: 'a', weight: 1 }] });
+    const history = createWorkflowHistory(state); const orders: string[][] = [];
+    state.subscribeChanges(event => orders.push([...event.after.nodes, ...event.after.edges].map(item => item.id)));
+    state.batch(draft => { draft.nodes.reverse(); });
+    history.begin(); state.batch(draft => { draft.edges.reverse(); }); history.commit();
+    expect(orders).toEqual([['b', 'a', 'ab', 'ba'], ['b', 'a', 'ba', 'ab']]);
+    expect(history.undo(() => 'accept')).toBe('committed');
+    expect(state.getSnapshot().edges.map(edge => edge.id)).toEqual(['ab', 'ba']);
+    history.dispose(); state.destroy();
   });
   it('updates the correct IDs after reorder, removal, insertion and host sync', () => {
     const state = createGraphState(initial);

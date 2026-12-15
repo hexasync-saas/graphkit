@@ -425,10 +425,32 @@ Both features are opt-in and need your app to vouch for geometry the canvas cann
    document.fonts.addEventListener('loadingdone', invalidate);
    ```
 
-3. Describe the capability. `nodeBounds` returns `null` for any node whose visuals it cannot vouch for.
+3. Describe the capability. `nodeBounds` grows each box by its shadow's reach, so default cards, which have shadows, still leave the DOM. It returns `null` only for visuals it cannot vouch for, such as a CSS filter.
 
    ```ts
    // main.ts
+   // The farthest any outer shadow paints past the box, in screen pixels.
+   const shadowReach = (value: string): number => {
+     if (value === 'none') return 0;
+     let reach = 0;
+     for (const shadow of value.split(/,(?![^(]*\))/)) {
+       if (/\binset\b/.test(shadow)) continue;
+       const [x = 0, y = 0, blur = 0, spread = 0] = (
+         shadow.replace(/\([^)]*\)/g, '').match(/-?[\d.]+px/g) ?? []
+       ).map(parseFloat);
+       const offset = Math.max(Math.abs(x), Math.abs(y));
+       reach = Math.max(reach, offset + blur + spread);
+     }
+     return reach;
+   };
+   // Measure the hover shadow once from a probe card.
+   const probe = document.createElement('div');
+   probe.style.boxShadow =
+     'var(--graphkit-node-shadow-hover, var(--bh-elevation-shadow-overlay))';
+   host.append(probe);
+   const hoverShadowReach = shadowReach(getComputedStyle(probe).boxShadow);
+   probe.remove();
+
    const culling: WorkflowCanvasCullingCapability = {
      revision: () => revision,
      canCapture: () => true,
@@ -438,9 +460,12 @@ Both features are opt-in and need your app to vouch for geometry the canvas cann
      },
      nodeBounds: (_node, element) => {
        const style = getComputedStyle(element);
-       if (style.boxShadow !== 'none' || style.filter !== 'none') return null;
+       if (style.filter !== 'none') return null;
        const rect = element.getBoundingClientRect();
        if (!(rect.width > 0 && rect.height > 0)) return null;
+       // Shadow lengths are in flow units, because the scene is scaled.
+       // Use the hover shadow too, so hovering never clips the ink.
+       const ink = Math.max(shadowReach(style.boxShadow), hoverShadowReach);
        const exact = { snapToGrid: false };
        const a = canvas.screenToFlowPosition(
          { x: rect.left, y: rect.top },
@@ -450,7 +475,12 @@ Both features are opt-in and need your app to vouch for geometry the canvas cann
          { x: rect.right, y: rect.bottom },
          exact,
        );
-       return { x: a.x, y: a.y, width: b.x - a.x, height: b.y - a.y };
+       return {
+         x: a.x - ink,
+         y: a.y - ink,
+         width: b.x - a.x + 2 * ink,
+         height: b.y - a.y + 2 * ink,
+       };
      },
      stage,
      onFallback: () => console.warn('Culling is off; all nodes stay.'),
@@ -2161,6 +2191,12 @@ A layout adapter is a function that takes a graph snapshot and returns node posi
    ```
 
 **Result:** each node sits in its stage column, left to right, level with the neighbours it connects to.
+
+| Node | What the staged layout does |
+| --- | --- |
+| Hidden, or inside a collapsed group | Keeps its position and is left out of alignment and packing |
+| Group and its children | Always laid out together, even when no edge joins them |
+| Custom `origin` | Packed by its real box, so it never overlaps a neighbour |
 
 #### Lay out cards that hold frames
 

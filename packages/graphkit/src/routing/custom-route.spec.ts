@@ -38,6 +38,16 @@ function previousRoute(base: Route, points: readonly Point[], rects: readonly Re
 }
 
 describe('custom route obstacles with groups', () => {
+  it('judges an own diamond end by its outline, as the router does after spreading', () => {
+    const diamond = { id: 'd', x: 0, y: 0, w: 100, h: 100, shape: 'diamond' as const };
+    const target = { id: 't', x: 300, y: 0, w: 50, h: 50 };
+    const rects = [diamond, target];
+    const base = routeEdges(rects, [{ id: 'dt', source: 'd', target: 't', sourcePort: 'right', targetPort: 'left' }]).get('dt')!;
+    // A spread endpoint on the diamond's upper-right side, leaving outward through the empty box corner.
+    const route = routeThroughControlPoints({ ...base, source: { x: 75, y: 25 } }, [{ x: 200, y: 25 }], rects, 'd', 't');
+    expect(route.clear).toBe(true);
+    expect(routeThroughControlPoints({ ...base, source: { x: 75, y: 25 } }, [{ x: 10, y: 50 }, { x: 200, y: 25 }], rects, 'd', 't').clear).toBe(false);
+  });
   it('does not treat an enclosing frame as an obstacle, but detects sibling nodes', () => {
     const frame = { id: 'g', x: 0, y: 0, w: 500, h: 300 };
     const a = { id: 'a', parent: 'g', x: 40, y: 80, w: 40, h: 40 };

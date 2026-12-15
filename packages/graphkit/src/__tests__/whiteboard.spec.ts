@@ -70,6 +70,14 @@ describe('whiteboard graph adapter', () => {
       session.dispose(); state.destroy();
     }
   });
+  it('anchors drawn annotations at their top-left so a centred node origin cannot shift them', async () => {
+    const { state, session } = setup();
+    expect(await gesture(session, 'rectangle', [{ x: 100, y: 100 }, { x: 200, y: 200 }])).toBe('committed');
+    const node = state.getNode('shape')!;
+    const [ox, oy] = node.origin ?? [0.5, 0.5];
+    expect({ x: node.position.x - ox * node.width!, y: node.position.y - oy * node.height!, width: node.width, height: node.height }).toEqual({ x: 100, y: 100, width: 100, height: 100 });
+    session.dispose(); state.destroy();
+  });
   it('keeps a single-point annotation hit-testable without moving its point', async () => {
     const { state, session } = setup();
     expect(await gesture(session, 'freehand', [{ x: 12, y: 15 }])).toBe('committed');

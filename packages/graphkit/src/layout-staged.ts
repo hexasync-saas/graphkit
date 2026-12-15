@@ -40,7 +40,8 @@ export function layoutWorkflowFallbackGrid(graph: WorkflowCanvasGraph, pinned: R
  * from placement (`layout: false`) and feedback edges; edges never change the supplied stages. Inside each cluster,
  * every stage column is then ordered and placed next to its layout neighbours (see `alignStagedCluster`); pinned nodes
  * stay where they are and anchor their neighbours. The clusters without a pinned node are packed into landscape
- * shelves around the clusters that hold one (see below). Returns a new graph with every node's size set; the input is not changed. Rejects duplicate IDs, a
+ * shelves around the clusters that hold one (see below). A group and its children always share a cluster. Hidden nodes
+ * and nodes inside a collapsed group keep their position and take no part in alignment or packing. Returns a new graph with every node's size set; the input is not changed. Rejects duplicate IDs, a
  * missing or invalid stage, a non-positive size, and an aborted signal.
  */
 export async function layoutWorkflowStaged(input: WorkflowStagedLayoutInput, options: WorkflowStagedLayoutOptions = {}): Promise<WorkflowCanvasGraph> {
@@ -71,14 +72,19 @@ export async function layoutWorkflowStaged(input: WorkflowStagedLayoutInput, opt
     const adapter = createWorkflowLayeredLayout({ components: 'cluster', pinned: part ? pinned : undefined, stage: node => stages.get(node.id), size: node => sizes.get(node.id)! });
     for (const position of await adapter({ nodes: members, edges: inside }, { direction: 'right', signal })) byId.set(position.id, { ...position, position: { ...position.position } });
   }
+  // The layered layout omits hidden nodes and those inside a collapsed group: they keep their geometry and take no part
+  // in alignment or packing.
+  const omitted = nodes.filter(node => !byId.has(node.id));
+  const shown = omitted.length ? clusters.map(ids => ids.filter(id => byId.has(id))) : clusters;
   const links = new Map<string, string[]>(); const linked = new Set<string>();
   for (const edge of edges) {
-    if (edge.layout === false || !stages.has(edge.source) || !stages.has(edge.target) || stages.get(edge.source) === stages.get(edge.target)) continue;
+    if (edge.layout === false || !byId.has(edge.source) || !byId.has(edge.target) || !stages.has(edge.source) || !stages.has(edge.target) || stages.get(edge.source) === stages.get(edge.target)) continue;
     const pair = edge.source < edge.target ? `${edge.source}\u0000${edge.target}` : `${edge.target}\u0000${edge.source}`; if (linked.has(pair)) continue;
     linked.add(pair); for (const [from, to] of [[edge.source, edge.target], [edge.target, edge.source]] as const) { const list = links.get(from); if (list) list.push(to); else links.set(from, [to]); }
   }
   const origin = new Map(nodes.map(node => [node.id, (node.origin?.[1] ?? 0) * sizes.get(node.id)!.height]));
-  const boxes = new Map(nodes.map(node => { const size = sizes.get(node.id)!; return [node.id, { x: byId.get(node.id)!.position.x - (node.origin?.[0] ?? 0) * size.width, width: size.width, height: size.height }] as const; }));
+  const anchors = new Map(nodes.map(node => [node.id, node.origin ?? ([0, 0] as const)] as const));
+  const boxes = new Map(nodes.filter(node => byId.has(node.id)).map(node => { const size = sizes.get(node.id)!; return [node.id, { x: byId.get(node.id)!.position.x - (node.origin?.[0] ?? 0) * size.width, width: size.width, height: size.height }] as const; }));
   const parented = new Set(nodes.filter(node => node.parentId !== undefined).map(node => node.id));
   const align = (ids: readonly string[], fixed?: ReadonlySet<string>) => {
     if (ids.some(id => parented.has(id))) return;
@@ -86,11 +92,13 @@ export async function layoutWorkflowStaged(input: WorkflowStagedLayoutInput, opt
     alignStagedCluster(ids, stages, top, boxes, links, fixed);
     for (const id of ids) byId.get(id)!.position.y = top.get(id)! + origin.get(id)!;
   };
-  for (const [at, ids] of clusters.entries()) if (!held[at]) align(ids);
+  for (const [at, ids] of shown.entries()) if (!held[at] && ids.length) align(ids);
   // The clusters with a pinned node share their stage columns, so they are lined up together, around the pinned nodes.
-  if (heldIds.size) align(nodes.filter(node => heldIds.has(node.id)).map(node => node.id), pinned);
+  if (heldIds.size) align(nodes.filter(node => heldIds.has(node.id) && byId.has(node.id)).map(node => node.id), pinned);
   if (options.signal?.aborted) throw new DOMException('Layout cancelled.', 'AbortError');
-  packClusters(clusters, held, byId, sizes);
+  const packed = shown.map((ids, at) => [ids, held[at]!] as const).filter(([ids]) => ids.length);
+  packClusters(packed.map(([ids]) => ids), packed.map(([, isHeld]) => isHeld), byId, sizes, anchors);
+  for (const node of omitted) byId.set(node.id, { id: node.id, position: { ...node.position } });
   return {
     nodes: nodes.map(node => {
       const position = byId.get(node.id);
@@ -106,11 +114,15 @@ const CLUSTER_GAP = 40;
 /** World pixels a 1400 px wide view shows at a readable zoom (0.75), less the fit padding. */
 const SHELF_WIDTH = 1800;
 
-/** Connected clusters over every edge (excluded and feedback edges too), in node order. */
+/**
+ * Connected clusters over every edge (excluded and feedback edges too) and every parent link, in node order, so a group
+ * and its children are always laid out together.
+ */
 function clustersOf(nodes: readonly WorkflowCanvasNode[], edges: readonly { source: string; target: string }[]): string[][] {
   const parent = new Map(nodes.map(node => [node.id, node.id]));
   const root = (id: string): string => { let current = id; while (parent.get(current) !== current) current = parent.get(current)!; parent.set(id, current); return current; };
   for (const edge of edges) if (parent.has(edge.source) && parent.has(edge.target)) parent.set(root(edge.source), root(edge.target));
+  for (const node of nodes) if (node.parentId !== undefined && parent.has(node.parentId)) parent.set(root(node.id), root(node.parentId));
   const members = new Map<string, string[]>();
   for (const node of nodes) { const key = root(node.id); members.set(key, [...(members.get(key) ?? []), node.id]); }
   return [...members.values()];
@@ -122,7 +134,8 @@ type Rect = { left: number; top: number; right: number; bottom: number };
  * Pack whole clusters into landscape shelves. The layered layout stacks staged clusters one per row (it shares the
  * stage columns across clusters), so a graph of many small clusters became a column thousands of pixels tall. Each
  * cluster keeps its own stage columns and its order (top first, then left); the shelves are about one view wide (at
- * most 1.8 times their height), and never narrower than the widest cluster. Positions are moved in place.
+ * most 1.8 times their height), and never narrower than the widest cluster. Bounds are node boxes (a position minus its
+ * origin times its size); positions are moved in place by the box translation.
  *
  * A held cluster (one with a pinned node) never moves; it is an obstacle, grown by the cluster gap on every side.
  * The shelves then start at the held clusters' top left corner, and a cluster that would touch an obstacle moves right
@@ -133,10 +146,10 @@ type Rect = { left: number; top: number; right: number; bottom: number };
  * against H obstacles, so O(C log C + C · H³) time (O(C log C) without held clusters) and O(C + H) memory. Without
  * held clusters this is exactly the unpinned packing.
  */
-function packClusters(clusters: readonly (readonly string[])[], held: readonly boolean[], at: Map<string, { position: { x: number; y: number } }>, sizes: ReadonlyMap<string, { width: number; height: number }>): void {
+function packClusters(clusters: readonly (readonly string[])[], held: readonly boolean[], at: Map<string, { position: { x: number; y: number } }>, sizes: ReadonlyMap<string, { width: number; height: number }>, origins: ReadonlyMap<string, readonly [number, number]>): void {
   const boxes = clusters.map(ids => {
     let left = Infinity; let top = Infinity; let right = -Infinity; let bottom = -Infinity;
-    for (const id of ids) { const { x, y } = at.get(id)!.position; const size = sizes.get(id)!; left = Math.min(left, x); top = Math.min(top, y); right = Math.max(right, x + size.width); bottom = Math.max(bottom, y + size.height); }
+    for (const id of ids) { const size = sizes.get(id)!; const [ox, oy] = origins.get(id)!; const x = at.get(id)!.position.x - ox * size.width; const y = at.get(id)!.position.y - oy * size.height; left = Math.min(left, x); top = Math.min(top, y); right = Math.max(right, x + size.width); bottom = Math.max(bottom, y + size.height); }
     return { ids, left, top, width: right - left, height: bottom - top };
   });
   const obstacles: Rect[] = boxes.filter((_, index) => held[index]).map(box => ({ left: box.left - CLUSTER_GAP, top: box.top - CLUSTER_GAP, right: box.left + box.width + CLUSTER_GAP, bottom: box.top + box.height + CLUSTER_GAP }));

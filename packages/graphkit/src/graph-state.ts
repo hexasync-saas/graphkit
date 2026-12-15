@@ -176,6 +176,11 @@ function recordChanges<T extends { id: string }>(before: T[], after: T[]): Graph
   return { added, removed, updated };
 }
 
+// A commit that only reorders a collection still changes what the graph draws and stacks.
+function orderChanged(before: readonly { id: string }[], after: readonly { id: string }[]): boolean {
+  return before.length !== after.length || before.some((item, index) => item.id !== after[index]!.id);
+}
+
 const snapshotsWithMutableCollections = new WeakSet<object>();
 
 function freezeSnapshot<N extends GraphStateNode, E extends GraphStateEdge>(snapshot: GraphStateSnapshot<N, E>, settled?: WeakSet<object>): GraphStateSnapshot<N, E> {
@@ -407,13 +412,13 @@ export function createGraphState<N extends GraphStateNode, E extends GraphStateE
         const item = pending[i]!;
         if (item.changes.length && item.changes.every(isGraphChangeSignal)) {
           const { previous, snapshot } = item;
-          if ([recordChanges(previous.nodes, snapshot.nodes), recordChanges(previous.edges, snapshot.edges)].some(change => change.added.length || change.removed.length || change.updated.length)) {
+          if (orderChanged(previous.nodes, snapshot.nodes) || orderChanged(previous.edges, snapshot.edges) || [recordChanges(previous.nodes, snapshot.nodes), recordChanges(previous.edges, snapshot.edges)].some(change => change.added.length || change.removed.length || change.updated.length)) {
             for (const signal of item.changes) if (changeListeners.has(signal)) try { (signal as () => void)(); } catch (error) { failures.push(error); }
           }
         } else if (item.changes.length) {
           const before = copySnapshot(item.previous); const after = copySnapshot(item.snapshot);
           const changes = { nodes: recordChanges(before.nodes, after.nodes), edges: recordChanges(before.edges, after.edges) };
-          if (changes.nodes.added.length || changes.nodes.removed.length || changes.nodes.updated.length || changes.edges.added.length || changes.edges.removed.length || changes.edges.updated.length) {
+          if (orderChanged(before.nodes, after.nodes) || orderChanged(before.edges, after.edges) || changes.nodes.added.length || changes.nodes.removed.length || changes.nodes.updated.length || changes.edges.added.length || changes.edges.removed.length || changes.edges.updated.length) {
             for (const listener of item.changes) {
               if (!changeListeners.has(listener)) continue;
               if (isGraphChangeSignal(listener)) { try { (listener as () => void)(); } catch (error) { failures.push(error); } continue; }

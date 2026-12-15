@@ -874,6 +874,35 @@ async function captureWorkflowSceneInternal(scene: HTMLElement, options: Workflo
   const managedUseImages = new Map<Element, string | undefined>(); const managedUseBackgrounds = new Map<Element, string | undefined>();
   for (let index = 0; index < originals.length; index++) { const source = originals[index]!; const copy = copies[index]!; if (source.namespaceURI === 'http://www.w3.org/2000/svg' && source.localName === 'image' && imageSource.get(source)) managedUseImages.set(copy, undefined); if (backgrounds.has(copy)) managedUseBackgrounds.set(copy, undefined); }
   const verifySvgUseClone = snapshotWorkflowSvgUseCloneIntegrity(clone, { images: managedUseImages, backgrounds: managedUseBackgrounds, styles: cssResourceStyles });
+  // Capture pixel-backed elements before the first font await, so their frames
+  // match the synchronously captured form state. Defer failures
+  // until their retained, visible element is processed, matching filtering rules.
+  const bitmaps = new WeakMap<Element, { data?: string; error?: unknown }>();
+  const bitmapHidden = new WeakSet<Element>();
+  for (let i = 0; i < originals.length; i++) {
+    signal?.throwIfAborted();
+    const source = originals[i]!; const copy = copies[i]!;
+    if (copy !== clone && !clone.contains(copy)) continue;
+    const style = (copy as HTMLElement | SVGElement).style;
+    if ((copy.parentElement && bitmapHidden.has(copy.parentElement)) || style?.display === 'none' || style?.opacity === '0' || style?.getPropertyValue('content-visibility') === 'hidden') { bitmapHidden.add(copy); continue; }
+    if (style?.visibility === 'hidden' || style?.visibility === 'collapse') continue;
+    if (source.localName !== 'canvas' && (source.localName !== 'video' || options.resolveMediaSnapshot)) continue;
+    try {
+      if (source.localName === 'canvas' && source.namespaceURI === 'http://www.w3.org/1999/xhtml') {
+        const canvas = source as HTMLCanvasElement;
+        const data = canvas.width === 0 || canvas.height === 0 ? 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==' : canvas.toDataURL('image/png');
+        if (!data.startsWith('data:image/png')) throw new Error('Canvas returned invalid image data.');
+        bitmaps.set(source, { data });
+      } else if (source.localName === 'video') {
+        const video = source as HTMLVideoElement;
+        if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0 && !video.controls) {
+          const bitmap = doc.createElement('canvas'); bitmap.width = video.videoWidth; bitmap.height = video.videoHeight;
+          try { const context = bitmap.getContext('2d'); if (!context) throw new Error('Canvas is unavailable.'); context.drawImage(video, 0, 0); bitmaps.set(source, { data: bitmap.toDataURL('image/png') }); }
+          finally { bitmap.width = bitmap.height = 0; }
+        }
+      }
+    } catch (error) { bitmaps.set(source, { error }); }
+  }
   if (fontCss) {
     await resolveWorkflowCssImages(fontCss, doc.baseURI, undefined, signal);
     signal?.throwIfAborted(); if (!scene.isConnected) throw new Error('Cannot capture an unmounted workflow scene.');
@@ -915,34 +944,6 @@ async function captureWorkflowSceneInternal(scene: HTMLElement, options: Workflo
   for (const element of [clone, ...clone.querySelectorAll('*')]) {
     element.removeAttribute('data-workflow-snapshot-before'); element.removeAttribute('data-workflow-snapshot-after'); element.removeAttribute('data-workflow-snapshot-passive'); element.removeAttribute('data-workflow-svg-marker');
     for (const attribute of [...element.attributes]) if (/^on/i.test(attribute.name)) element.removeAttribute(attribute.name);
-  }
-  // Capture pixel-backed elements before any async resource work. Defer failures
-  // until their retained, visible element is processed, matching filtering rules.
-  const bitmaps = new WeakMap<Element, { data?: string; error?: unknown }>();
-  const bitmapHidden = new WeakSet<Element>();
-  for (let i = 0; i < originals.length; i++) {
-    signal?.throwIfAborted();
-    const source = originals[i]!; const copy = copies[i]!;
-    if (copy !== clone && !clone.contains(copy)) continue;
-    const style = (copy as HTMLElement | SVGElement).style;
-    if ((copy.parentElement && bitmapHidden.has(copy.parentElement)) || style?.display === 'none' || style?.opacity === '0' || style?.getPropertyValue('content-visibility') === 'hidden') { bitmapHidden.add(copy); continue; }
-    if (style?.visibility === 'hidden' || style?.visibility === 'collapse') continue;
-    if (source.localName !== 'canvas' && (source.localName !== 'video' || options.resolveMediaSnapshot)) continue;
-    try {
-      if (source.localName === 'canvas' && source.namespaceURI === 'http://www.w3.org/1999/xhtml') {
-        const canvas = source as HTMLCanvasElement;
-        const data = canvas.width === 0 || canvas.height === 0 ? 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==' : canvas.toDataURL('image/png');
-        if (!data.startsWith('data:image/png')) throw new Error('Canvas returned invalid image data.');
-        bitmaps.set(source, { data });
-      } else if (source.localName === 'video') {
-        const video = source as HTMLVideoElement;
-        if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0 && !video.controls) {
-          const bitmap = doc.createElement('canvas'); bitmap.width = video.videoWidth; bitmap.height = video.videoHeight;
-          try { const context = bitmap.getContext('2d'); if (!context) throw new Error('Canvas is unavailable.'); context.drawImage(video, 0, 0); bitmaps.set(source, { data: bitmap.toDataURL('image/png') }); }
-          finally { bitmap.width = bitmap.height = 0; }
-        }
-      }
-    } catch (error) { bitmaps.set(source, { error }); }
   }
   for (const stylesheet of clone.querySelectorAll('style')) {
     const css = stylesheet.textContent ?? '';

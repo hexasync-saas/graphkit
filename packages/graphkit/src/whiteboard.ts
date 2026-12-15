@@ -154,7 +154,7 @@ export function createWorkflowWhiteboard(options: WorkflowWhiteboardOptions): Wh
       const label = options.annotationLabel ? options.annotationLabel(geometry.kind) : geometry.kind === 'rectangle' ? 'Rectangle annotation' : 'Freehand annotation';
       if (typeof label !== 'string' || !label.trim()) throw new TypeError('Whiteboard annotation label must be a nonempty string.');
       const width = Math.max(geometry.width, 1); const height = Math.max(geometry.height, 1);
-      const node: WorkflowCanvasNode = { id, type: `whiteboard-${geometry.kind}`, label, position: { x: geometry.x, y: geometry.y }, width, height, connectable: false, resizable: true, data: { whiteboard: { kind: geometry.kind, points: geometry.points, originalWidth: width, originalHeight: height, ...(annotationStyle !== undefined ? { style: { ...annotationStyle } } : {}) } } };
+      const node: WorkflowCanvasNode = { id, type: `whiteboard-${geometry.kind}`, label, position: { x: geometry.x, y: geometry.y }, origin: [0, 0], width, height, connectable: false, resizable: true, data: { whiteboard: { kind: geometry.kind, points: geometry.points, originalWidth: width, originalHeight: height, ...(annotationStyle !== undefined ? { style: { ...annotationStyle } } : {}) } } };
       return commit({ before, after: { ...before, nodes: [...before.nodes, node] } }, signal);
     }
     let radius = 0;

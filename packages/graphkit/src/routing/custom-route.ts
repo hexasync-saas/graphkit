@@ -1,7 +1,7 @@
 import { dyadicIntegers } from '../whiteboard-exact-arithmetic.js';
-import { obstaclesFor, pathOf, type Obstacle, type RouteGeometry } from './geometry.js';
+import { pathOf, type Obstacle, type RouteGeometry } from './geometry.js';
 import type { Point, Rect } from './types.js';
-import { obstacleSets, type Route } from './route-edges.js';
+import { endpointOutlineClearance, obstacleSets, type Route } from './route-edges.js';
 
 /** Test a segment against an open obstacle interior, including long segments between samples. */
 function intersects(a: Point, b: Point, obstacle: Obstacle): boolean {
@@ -46,15 +46,17 @@ function intersects(a: Point, b: Point, obstacle: Obstacle): boolean {
 export function createCustomRouteResolver(rects: readonly Rect[]) {
   const byId = new Map(rects.map((rect) => [rect.id, rect]));
   const among = obstacleSets(rects, byId);
-  const cache = new Map<string, Obstacle[]>();
+  const none = { obstacles: [] as Obstacle[], entersOutline: () => false };
+  const cache = new Map<string, ReturnType<typeof endpointOutlineClearance>>();
   return (base: Route, points: readonly Point[], source: string, target: string): Route => {
-    const key = JSON.stringify([source, target]); let obstacles = cache.get(key);
-    if (!obstacles) {
+    const key = JSON.stringify([source, target]); let clearance = cache.get(key);
+    if (!clearance) {
       const a = byId.get(source); const b = byId.get(target);
-      obstacles = a && b ? obstaclesFor(among(source, target).boxes, a, b) : [];
-      cache.set(key, obstacles);
+      // The edge's own hexagon, diamond or ellipse ends use the router's outline-aware clearance.
+      clearance = a && b ? endpointOutlineClearance(among(source, target).boxes, a, b) : none;
+      cache.set(key, clearance);
     }
-    return customRoute(base, points, obstacles);
+    return customRoute(base, points, clearance);
   };
 }
 
@@ -63,13 +65,13 @@ export function routeThroughControlPoints(base: Route, points: readonly Point[],
   return createCustomRouteResolver(rects)(base, points, source, target);
 }
 
-function customRoute(base: Route, points: readonly Point[], obstacles: readonly Obstacle[]): Route {
+function customRoute(base: Route, points: readonly Point[], { obstacles, entersOutline }: { obstacles: readonly Obstacle[]; entersOutline: (g: RouteGeometry) => boolean }): Route {
   if (points.some((point) => !Number.isFinite(point.x) || !Number.isFinite(point.y))) throw new TypeError('Edge control points must have finite coordinates.');
   if (!points.length) return base;
   const vertices = [base.source, ...points, base.target];
   const ends = vertices.slice(1);
   const geometry: RouteGeometry = { start: { ...base.source }, segments: ends.map((to) => ({ type: 'L', to: { ...to } })) };
-  const clear = !ends.some((point, index) => obstacles.some((obstacle) => intersects(vertices[index]!, point, obstacle)));
+  const clear = !ends.some((point, index) => obstacles.some((obstacle) => intersects(vertices[index]!, point, obstacle))) && !entersOutline(geometry);
   let lengths = ends.map((point, index) => Math.hypot(point.x - vertices[index]!.x, point.y - vertices[index]!.y));
   let distance = lengths.reduce((sum, length) => sum + length, 0) / 2;
   const scaled = distance === Infinity;

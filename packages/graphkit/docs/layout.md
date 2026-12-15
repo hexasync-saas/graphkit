@@ -199,6 +199,12 @@ A layout adapter is a function that takes a graph snapshot and returns node posi
 
 **Result:** each node sits in its stage column, left to right, level with the neighbours it connects to.
 
+| Node | What the staged layout does |
+| --- | --- |
+| Hidden, or inside a collapsed group | Keeps its position and is left out of alignment and packing |
+| Group and its children | Always laid out together, even when no edge joins them |
+| Custom `origin` | Packed by its real box, so it never overlaps a neighbour |
+
 ### Lay out cards that hold frames
 
 **Before you start:** you have a `canvas` from the [tutorial](tutorial.md).

@@ -109,3 +109,16 @@ it('does not silently disable authored animations in declarative SVG uses', () =
   const svg = document.createElementNS(ns, 'svg'); const defs = document.createElementNS(ns, 'defs'); svg.append(defs);
   try { expect(() => cloneWorkflowUseDefinitions(document, defs, ['animated'], { declarative: true })).toThrow(/animated/i); } finally { source.remove(); }
 });
+it('keeps a stylesheet-hidden marker part hidden in the export', () => {
+  const { source, original, defs } = fixture(); const sheet = document.createElement('style'); sheet.textContent = '.gk-hidden-part { display: none; } .gk-invisible-part { visibility: hidden; }'; document.head.append(sheet);
+  const hidden = document.createElementNS(ns, 'path'); hidden.setAttribute('d', 'M0 0L5 5'); hidden.setAttribute('class', 'gk-hidden-part'); const invisible = document.createElementNS(ns, 'path'); invisible.setAttribute('d', 'M0 0L5 5'); invisible.setAttribute('class', 'gk-invisible-part'); original.append(hidden, invisible);
+  cloneWorkflowMarkerDefinitions(source, defs, [original.id]); const [, hiddenClone, invisibleClone] = [...defs.querySelectorAll('path')];
+  expect(hiddenClone!.hasAttribute('class')).toBe(false); expect(hiddenClone!.getAttribute('display')).toBe('none'); expect(invisibleClone!.getAttribute('visibility')).toBe('hidden');
+  sheet.remove(); source.remove();
+});
+it('rejects a marker use whose instance colour would not carry into an external currentColor shape', () => {
+  const { source, original, defs } = fixture(); original.replaceChildren(); const shape = document.createElementNS(ns, 'path'); shape.id = 'arrow-shape'; shape.setAttribute('d', 'M0 0L10 5L0 10Z'); shape.setAttribute('fill', 'currentColor'); source.append(shape);
+  const use = document.createElementNS(ns, 'use'); use.setAttribute('href', '#arrow-shape'); use.setAttribute('style', 'color: red'); original.append(use);
+  expect(() => cloneWorkflowMarkerDefinitions(source, defs, [original.id])).toThrow(/inherited SVG use styling/); expect(defs.children).toHaveLength(0);
+  source.remove();
+});

@@ -54,7 +54,7 @@ API function and type names (`createWorkflowCanvas`, `WorkflowCanvasGraph`, ...)
 | Old | New |
 | --- | --- |
 | `hexasync-workflow-arrow-<n>` (SVG marker `id` prefix) | `graphkit-arrow-<n>` |
-| `application/x-hexasync-workflow-node` (drag-and-drop data type) | `application/x-graphkit-node` |
+| `application/x-hexasync-workflow-node` (drag-and-drop data type) | `application/x-graphkit-node+json` (exported as `WORKFLOW_NODE_MIME`) |
 
 ## Data attributes
 
