@@ -753,7 +753,19 @@ The canvas mounts every part for you. You choose which parts are visible, where 
    canvas.setControlsPolicy({ showZoomOut: false, showFitView: false });
    ```
 
-2. Hide the find, keyboard help and legend buttons through the composition.
+2. Hide the reset view, auto layout, fullscreen or export button with the same policy.
+
+   ```ts
+   // main.ts
+   canvas.setControlsPolicy({
+     showResetView: false,
+     showRelayout: false,
+     showFullscreen: false,
+     showExport: false,
+   });
+   ```
+
+3. Hide the find, keyboard help and legend buttons through the composition.
 
    ```ts
    // main.ts
@@ -764,16 +776,16 @@ The canvas mounts every part for you. You choose which parts are visible, where 
    });
    ```
 
-3. Optional: hide the export button with `viewerActions: { exportButton: false }` when you create the canvas. See [dock export settings](#dock-export-settings).
-4. Optional: hide the whole dock with `canvas.setComposition({ controls: { visible: false } })`.
-5. Optional: show a hidden button again by setting its field to `true`.
+4. Optional: pass the same fields as `controlsPolicy` when you create the canvas, so the button never appears.
+5. Optional: hide the whole dock with `canvas.setComposition({ controls: { visible: false } })`.
+6. Optional: show a hidden button again by setting its field to `true`.
 
    ```ts
    // main.ts
-   canvas.setControlsPolicy({ showFitView: true });
+   canvas.setControlsPolicy({ showFitView: true, showExport: true });
    ```
 
-**Result:** the dock shows only the buttons you keep. A runtime update keeps the fields you set earlier.
+**Result:** the dock shows only the buttons you keep, and Tab skips the hidden ones. A runtime update keeps the fields you set earlier.
 
 #### Add your own button to the dock
 
@@ -948,14 +960,17 @@ The canvas mounts every part for you. You choose which parts are visible, where 
 
 **Before you start:** you have a `canvas` from the [tutorial](#tutorial-your-first-canvas).
 
-1. Give the legend one entry for each node kind.
+1. Give the legend one entry for each node kind. Type the list with `LegendKind`.
 
    ```ts
    // main.ts
-   canvas.setLegendKinds([
+   import type { LegendKind } from '@beehexa/graphkit';
+
+   const kinds: LegendKind[] = [
      { kind: 'task', label: 'Task', shape: 'rect' },
      { kind: 'decision', label: 'Decision', shape: 'diamond' },
-   ]);
+   ];
+   canvas.setLegendKinds(kinds);
    ```
 
 2. Optional: move the legend with `canvas.setComposition({ legend: { placement } })`.
@@ -1120,6 +1135,10 @@ Your code owns what goes inside: dock controls, icons, the panel form and the st
 | `showZoomIn`, `showZoomOut` | `true` | One built-in zoom button while `showZoom` is on. Custom slots are not affected |
 | `showFitView` | `true` | The Fit button and its custom slot |
 | `showInteractive` | `false`, or `true` with `accessibility.showInteractiveControl` | The interaction toggle and its custom slot |
+| `showResetView` | `true` | The Reset view button |
+| `showRelayout` | `true` | The Auto layout button |
+| `showFullscreen` | `true` | The Fullscreen button, when the browser supports it or you pass `viewerActions.fullscreen` |
+| `showExport` | `true` | The Export button. `viewerActions.exportButton: false` removes it whatever this field says |
 | `disableZoomAtBounds` | `false` | Disables a zoom button at the minimum or maximum zoom |
 | `orientation` | `'horizontal'` | `'horizontal'` or `'vertical'` dock |
 | `sourceDefaults` | `false` | Uses Vue Flow defaults: interaction toggle on, zoom disabled at bounds, vertical dock |
@@ -1130,7 +1149,7 @@ With `sourceDefaults`, the DOM and keyboard order is zoom in, zoom out, fit, int
 
 | Action | Default | Options |
 | --- | --- | --- |
-| Reset view | Always shown | None |
+| Reset view | Shown | Hide it with `showResetView: false` |
 | Auto layout | The built-in layered layout | `viewerActions.relayout`. See [Layout](#layout) |
 | Fullscreen | Shown when the browser supports it | `viewerActions.fullscreen(enter)` replaces it; `viewerActions.fullscreenTarget` sets the element |
 | Export | Downloads `workflow.png` | See [dock export settings](#dock-export-settings) |
@@ -1313,7 +1332,10 @@ The refit runs after two equal, measurable frames. This is a heuristic, not proo
 | A centred axis has an offset | The offset is ignored on that axis | Nothing; the other axis keeps its offset |
 | A composition label is empty | Throws `TypeError` | Pass non-empty strings |
 | A controls policy field is not a boolean | Throws `Invalid controls policy.` | Pass booleans |
+| `showExport: true` with `viewerActions.exportButton: false` | No export button | Remove `exportButton: false` |
+| `showFullscreen: true` in a browser without fullscreen | No fullscreen button | Pass `viewerActions.fullscreen` to use your own |
 | The browser does not support fullscreen | No built-in fullscreen button; `supported` is `false` | Hide your button |
+| `edgePresentation.reducedMotion` is `true` | No Pause edge animation button; edges stay still | See [Rendering](#rendering-and-the-default-look) |
 | A fullscreen change cannot be observed, such as inside a closed shadow root | No refit | Call `notifyLayoutChange()` or `canvas.fitViewAsync()` |
 | Neither a modal dialog nor a popover top layer is available | The panel isolates background focus and reports `PANEL_MODAL_UNAVAILABLE` | Supply `panel.fallbackHost` |
 | Clipping or stacking of an ancestor | Can still hide the panel | Give the panel a surface outside clipped ancestors |
@@ -1620,6 +1642,48 @@ Exact hit tests on curves can be slow. Run them in the geometry worker that ship
 
 **Result:** the eraser hits curved edges along their route, and the page stays responsive. A cancelled gesture terminates the worker.
 
+#### Let the eraser hit the canvas default arrow
+
+The canvas ends each edge with a default arrow. Tell the worker its size, so a brush that touches only the arrow erases the edge.
+
+**Before you start:** you have `hitEdgeInWorker` from [Test curved edges in a worker](#test-curved-edges-in-a-worker).
+
+1. Read the size of the arrow the canvas painted on the edge. It returns `undefined` for an explicit, open or custom arrow.
+
+   ```ts
+   // edge-hit.ts
+   import { WORKFLOW_DEFAULT_END_MARKER as ARROW } from '@beehexa/graphkit';
+
+   function defaultArrowSize(edgeId: string): number | undefined {
+     const path = document.querySelector(
+       `path[data-edge-id="${CSS.escape(edgeId)}"]`,
+     );
+     const id = path?.getAttribute('marker-end')?.match(/^url\(#(.+)\)$/);
+     const marker = id ? document.getElementById(id[1]!) : null;
+     if (
+       !marker ||
+       marker.getAttribute('viewBox') !== ARROW.viewBox.join(' ') ||
+       marker.getAttribute('refX') !== String(ARROW.refX) ||
+       marker.querySelector('path')?.getAttribute('d') !== ARROW.path
+     ) return undefined;
+     const size = Number(marker.getAttribute('markerWidth'));
+     return size > 0 ? size : undefined;
+   }
+   ```
+
+2. In `hitEdgeInWorker`, add the arrow to the job. The default `outline: true` includes the one-unit outline the canvas paints around the arrow.
+
+   ```ts
+   // edge-hit.ts
+   const size = defaultArrowSize(edge.id);
+   const job: WhiteboardGeometryWorkerJob = {
+     type: 'route', from, to, geometry, radius,
+     ...(size ? { canvasDefaultEndMarker: { size } } : {}),
+   };
+   ```
+
+**Result:** a brush that touches only the arrowhead erases the edge, and a brush just outside the arrowhead does not.
+
 ### How it works
 
 | Step | From | To | What happens |
@@ -1820,14 +1884,29 @@ The package entry `@beehexa/graphkit/whiteboard-geometry-worker` is a module wor
 
 #### End markers
 
-Select at most one marker option per job.
+Select at most one marker option per job. Use `canvasDefaultEndMarker` for the arrow the canvas draws.
 
 | Option | Geometry |
 | --- | --- |
-| `axisDefaultEndMarkerStrokeWidth` | Non-zero axis-aligned L segment: the filled triangle of a 7×7 marker, viewBox `0 0 10 10`, ref `9 5`, stroke-width units |
-| `axisDefaultEndMarkerOutline: true` | Also the clipped outline of a solid one-unit miter stroke with miter limit 3 or more |
-| `orientedDefaultEndMarkerStrokeWidth`, `orientedDefaultEndMarkerOutline` | The same marker on any L, Q or C route, using the SVG end tangent |
+| `canvasDefaultEndMarker: { size, outline? }` | The canvas default arrow, `WORKFLOW_DEFAULT_END_MARKER`, on any L, Q or C route, using the SVG end tangent |
+| `axisDefaultEndMarkerStrokeWidth` | Legacy arrow on an axis-aligned L segment: the 7×7 triangle, viewBox `0 0 10 10`, ref `9 5`, stroke-width units |
+| `axisDefaultEndMarkerOutline: true` | Legacy arrow: also the clipped outline of a solid one-unit miter stroke with miter limit 3 or more |
+| `orientedDefaultEndMarkerStrokeWidth`, `orientedDefaultEndMarkerOutline` | The legacy arrow on any L, Q or C route, using the SVG end tangent |
 | `orientedExplicitEndMarker` | An end arrow with viewBox `-10 -10 20 20`, ref `0 0`, a solid round 1-unit stroke. See below |
+
+| `canvasDefaultEndMarker` field | Meaning |
+| --- | --- |
+| `size` | Required. The marker box in graph units: the computed `--bh-flow-edge-marker` length on the canvas root, 16 by default |
+| `outline` | Default `true`: the one-unit miter outline the canvas paints, clipped by the marker box. `false`: the fill only |
+
+| `WORKFLOW_DEFAULT_END_MARKER` field | Value |
+| --- | --- |
+| `viewBox` | `[-0.5, -0.5, 11, 11]`. The viewBox includes the outline, so the painted arrow is exactly `size` wide |
+| `path`, `vertices` | `'M 0 0 L 10 5 L 0 10 z'`, a filled triangle |
+| `refX`, `refY` | `9`, `5` |
+| `orient`, `markerUnits` | `'auto'`, `'userSpaceOnUse'`; the box is square, so `meet` and `slice` scale alike |
+| `outlineWidth` | `1`, in the marker colour, miter-joined with the default miter limit |
+| `sizeProperty`, `defaultSize` | `'--bh-flow-edge-marker'`, `16` |
 
 | `orientedExplicitEndMarker` field | Meaning |
 | --- | --- |
@@ -1861,7 +1940,11 @@ Select at most one marker option per job.
 | A Bézier route or custom SVG path | Not converted into an exact test | Supply `edgePath`, your own test or the worker |
 | Not enough evidence for an attested edge | Rejects with `WhiteboardEdgePaintUnresolvedError` | Attest the paint, or treat the edge as not erasable |
 | Caps, dashes, markers, clipping or custom renderers | The worker infers none of them | Resolve the stroke and choose the mode yourself |
-| The default marker options | Model a 7×7 marker with viewBox `0 0 10 10` | Check the actual SVG marker, paint and transforms before you opt in |
+| The legacy `axisDefaultEndMarker*` and `orientedDefaultEndMarker*` options | Model the old 7×7 stroke-width arrow, not the canvas default arrow | Use `canvasDefaultEndMarker` |
+| `canvasDefaultEndMarker` on an edge with an open, explicit or own marker | Tests the wrong shape | Check the rendered marker first, as in the guide |
+| CSS that changes the default arrow's stroke, join, miter limit or overflow | `canvasDefaultEndMarker` no longer matches the paint | Keep the canvas styles, or write a different test |
+| `canvasDefaultEndMarker.size` is not finite and positive, or `outline` is not a boolean | Throws `Invalid canvas default marker geometry.` | Pass the positive arrow size |
+| `canvasDefaultEndMarker` with another marker option | Throws `Select one end marker geometry.` | Select one marker option |
 | Other marker styles, orientations or non-uniform aspect ratios | Not covered | Write a different test |
 | Very large or detailed inputs | Cost depends on the numbers; no graph-size limit applies | Run the test in a worker so it can be cancelled |
 | The worker is terminated | The test is cancelled without blocking the UI | Nothing |
@@ -7126,7 +7209,7 @@ These types cover native attribute values and event functions. They do not imple
 | `markerStart`, `markerEnd` | descriptor, ID string or `null` | Arrowheads; see [Edge markers](#edge-markers) |
 | `tone` | `string` | Stroke tone; see [Tones](#tones) |
 | `variant` | `'default'`, `'failure'` | A failure edge gets a failure cue |
-| `animated` | `boolean` | Animated stroke; the dock offers pause and resume |
+| `animated` | `boolean` | Animated stroke; the dock offers pause and resume. [`edgePresentation.reducedMotion`](#reduced-motion) keeps it still |
 | `style` | style record | CSS on the edge path. Semantic interaction states keep precedence |
 | `hidden` | `boolean` | Hides the edge |
 
@@ -7252,18 +7335,12 @@ You never rebuild or remount the canvas to theme it. A variable change applies a
 
 The accent appears on edges, the selected dock button, the trace bar, the minimap selection and the card icon tile.
 
-1. Set the accent variables in a rule for a class of your own.
+1. Set `--graphkit-accent` in a rule for a class of your own.
 
    ```css
    /* graph-theme.css */
    .brand-graph {
-     --graphkit-edge: #7c3aed;
-     --graphkit-edge-active: #5b21b6;
-     --graphkit-dock-fg-selected: #5b21b6;
-     --graphkit-trace-bar-accent: #5b21b6;
-     --graphkit-minimap-selected: #5b21b6;
-     --graphkit-card-tile-bg: #ede9fe;
-     --graphkit-card-tile-fg: #5b21b6;
+     --graphkit-accent: #5b21b6;
    }
    ```
 
@@ -7277,7 +7354,9 @@ The accent appears on edges, the selected dock button, the trace bar, the minima
    host.classList.add('brand-graph');
    ```
 
-**Result:** edges, selection cues and card icon tiles use your accent. Every other part keeps its design token.
+3. Optional: set one of the [accent variables](#accent) to give that part its own colour.
+
+**Result:** edges, selection cues and card icon tiles use your accent, and the tile background is a 15 % tint of it. Every other part keeps its design token.
 
 #### Give a node a tone
 
@@ -7447,7 +7526,9 @@ A [tone](#glossary) is a named colour role. The canvas gives it no meaning; your
 | Your --graphkit-* variable is set? | Your value is drawn | "Yes" |
 | Your --graphkit-* variable is set? | High contrast is on? | "No" |
 | High contrast is on? | --graphkit-contrast-* role is drawn | "Yes" |
-| High contrast is on? | Beehexa design token --bh-* is drawn | "No" |
+| High contrast is on? | The part follows the accent and --graphkit-accent is set? | "No" |
+| The part follows the accent and --graphkit-accent is set? | Your accent is drawn | "Yes" |
+| The part follows the accent and --graphkit-accent is set? | Beehexa design token --bh-* is drawn | "No" |
 
 `theme.css` loads the Beehexa design tokens. graphkit defines no colour of its own: each part reads a `--graphkit-*` variable and falls back to a token.
 
@@ -7462,6 +7543,7 @@ A few parts read the contrast role before your variable, for example the edge co
 | Layer | Owner | Example |
 | --- | --- | --- |
 | Design tokens `--bh-*` | `@beehexa/design-tokens`, loaded by `theme.css` | `--bh-color-border-info` |
+| Accent `--graphkit-accent` | You, on the canvas container or an ancestor | `--graphkit-accent` |
 | Component variables `--graphkit-*` | You, on the canvas container or an ancestor | `--graphkit-edge` |
 | Contrast roles `--graphkit-contrast-*` | The canvas, under `data-bh-contrast="high"` | `--graphkit-contrast-edge` |
 
@@ -7521,8 +7603,26 @@ The older semantic tone names stay supported. Detail-panel header icons read the
 | `tones` | Your stroke and dash per tone name |
 | `executionColors` | Colours per execution state: `reached`, `unfinished`, `failed`, `notTaken` |
 | `name(edge)` | Builds the accessible name of an edge |
+| `reducedMotion` | `true` keeps every edge still. See [Reduced motion](#reduced-motion) |
 
 A failure edge, or an edge whose execution failed, shows a danger-coloured circle-x icon beside its label.
+
+#### Accent
+
+`--graphkit-accent` is unset by default. Each part below reads its own variable and its high-contrast role, then the accent, then its design token. The high-contrast column says whether the role is read before or after your variable.
+
+| Part | Own variable | High-contrast role | Token when the accent is unset |
+| --- | --- | --- | --- |
+| Resting edge and arrowhead | `--graphkit-edge` | `--graphkit-contrast-edge`, before | `--bh-color-border-info` |
+| Selected or highlighted edge | `--graphkit-edge-active` | None | `--bh-diagram-selection-ring` |
+| Selection ring of a node, and the stroke of a selected edge | `--graphkit-selection-ring` | None | `--bh-diagram-selection-ring` |
+| Pressed dock button icon | `--graphkit-dock-fg-selected` | `--graphkit-contrast-muted`, after | `--bh-color-text-info` |
+| Trace bar checkbox | `--graphkit-trace-bar-accent` | None | `--bh-color-border-selected` |
+| Selected minimap node | `--graphkit-minimap-selected` | None | `--bh-color-border-selected` |
+| Card icon tile, icon | `--graphkit-card-tile-fg` | `--graphkit-contrast-tone`, before | `--bh-color-icon-info` |
+| Card icon tile, background | `--graphkit-card-tile-bg` | None | `--bh-color-background-info-subtle` |
+
+The tile background uses `color-mix(in srgb, <accent> 15%, transparent)` only when the accent is set. PNG export reads computed colours, so it captures the accent too.
 
 #### Component variables
 
@@ -7601,6 +7701,7 @@ Find also reads the focus variables. It uses `:focus-within`, so its focus cue s
 | Trace bar controls | `--graphkit-trace-bar-control-radius`, `--graphkit-trace-bar-control-height`, `--graphkit-trace-bar-accent` |
 | Segmented control | `--graphkit-segment-gap`, `--graphkit-segment-padding`, `--graphkit-segment-item-padding` |
 | Segment colours | `--graphkit-segment-fg`, `--graphkit-segment-on-bg` (the selected direction), `--graphkit-segment-on-shadow` |
+| Font | The bar uses `--bh-font-label-default`, like Find, not the host page font. `--graphkit-chrome-font-size` still sets the size |
 | Shared | `--graphkit-chrome-font-size`, `--graphkit-control-font-weight`, the shared chrome colours and the focus variables |
 
 ##### Detail panel
@@ -7636,6 +7737,7 @@ The skeleton shimmer stops under reduced motion. It does not change the loading 
 
 | Condition | Result | What to do |
 | --- | --- | --- |
+| You set `--graphkit-accent` in a browser without `color-mix()` | The card icon tile has no background; every other part follows the accent | Set `--graphkit-card-tile-bg` too |
 | `--graphkit-label-font: inherit` | A custom property cannot carry `inherit`; the label keeps its font | Use a rule such as `.graphkit-canvas [data-edge-label] { font: inherit }` |
 | A tone name with characters other than letters, digits, `_` and `-` | Ignored; the part uses neutral roles | Use a safe name |
 | An unknown card tone with no `cardTones` entry and no variables | The badge uses neutral roles | Define the tone |
@@ -8515,6 +8617,7 @@ Fields of `texts.accessibility`. Call `canvas.setTexts(texts)` to update mounted
 | Page class `bh-motion-reduced` | Honoured, also through exposed ancestors across shadow roots and open slots |
 | System preference | Honoured |
 | `reducedMotion: true` in a transition's options, such as `fitViewAsync` | Suppresses motion too; `false` cannot override the page or the system |
+| `edgePresentation.reducedMotion: true` when you create the canvas | Edges of that canvas never animate, and the dock hides its Pause edge animation button. Default `false` |
 
 | Method | Description |
 | --- | --- |
@@ -8582,6 +8685,7 @@ Set `data-bh-contrast="high"` on the canvas, an ancestor or its shadow host. See
 | The canvas is in a closed shadow root | Document capture keeps precedence, because the inner event path is hidden | Nothing |
 | You move the canvas into a closed shadow root | Motion changes are not observed | Call `canvas.refreshMotionContext()`, or put `bh-motion-reduced` on an observable ancestor |
 | `reducedMotion: false` on a transition | Cannot override the page or system preference | Nothing |
+| You change `edgePresentation.reducedMotion` after creation | No effect; the canvas reads it once | Create the canvas again, or call `canvas.setEdgeAnimationPaused(true)` |
 | A standalone scheduler transition | Has no DOM context for motion | Pass `reducedMotion` yourself |
 | A system reduced-motion preference and the panel setting | The system wins while it applies; the user's choice returns after | Nothing |
 | The panel cannot write `localStorage` | Shows your `saveFailed` text | Nothing |
@@ -8881,6 +8985,15 @@ In these tables, an outcome is `'committed'`, `'proposed'` or `'cancelled'`. A `
 | `texts` | [Accessibility](#accessibility-and-keyboard) |
 | `onlyRenderVisibleElements`, `culling`, `progressive` | [Large graphs](#canvas-options) |
 
+| `controlsPolicy` and `setControlsPolicy` field | Default | Hides |
+| --- | --- | --- |
+| `showZoom`, `showZoomIn`, `showZoomOut`, `showFitView` | `true` | Zoom and fit buttons |
+| `showInteractive` | `false` | The interaction toggle |
+| `showResetView`, `showRelayout` | `true` | The Reset view and Auto layout buttons |
+| `showFullscreen`, `showExport` | `true` | The Fullscreen and Export buttons, when they are mounted |
+
+See [visibility policy](#visibility-policy) for every field and rule.
+
 #### Presentation exports
 
 | Export | Kind | Purpose | Page |
@@ -8903,6 +9016,8 @@ In these tables, an outcome is `'committed'`, `'proposed'` or `'cancelled'`. A `
 | `createWorkflowEdgeToolbar`, `bindWorkflowEdgeToolbar` | function | Edge toolbar | [Controls and panels](#controls-and-panels) |
 | `createWorkflowDetailPanel`, `createWorkflowCanvasStatus` | function | Detail panel and status display | [Controls and panels](#controls-and-panels) |
 | `mountWorkflowViewerActions`, `resolveWorkflowControlsPolicy`, `applyWorkflowControlsPolicy` | function | Dock actions and control visibility | [Controls and panels](#controls-and-panels) |
+| `WorkflowControlsPolicy` | type | Fields of `controlsPolicy` and `setControlsPolicy` | [Controls and panels](#visibility-policy) |
+| `LegendKind`, `LegendTexts` | type | One `setLegendKinds` entry; the legend's text labels | [Controls and panels](#legend) |
 | `createWorkflowDockIcons`, `createWorkflowFullscreen` | function | Dock icons and fullscreen | [Controls and panels](#controls-and-panels) |
 | `createWorkflowProgressiveMount`, `createWorkflowProgressiveClock` | function | Mount a graph in priority order | [Large graphs](#mount-a-graph-in-priority-order-in-your-own-renderer) |
 | `createWorkflowProgressiveGeometryHost`, `prepareWorkflowProgressiveGeometry` | function | Geometry for progressive mounting | [Large graphs](#show-a-large-graph-quickly-on-first-load) |
