@@ -144,6 +144,7 @@ export * from "./intermediate-delete.js";
 export { runWhiteboardHitInWorker } from './whiteboard-hit-worker.js';
 export type { WhiteboardHitWorker } from './whiteboard-hit-worker.js';
 export type { WhiteboardGeometryWorkerJob } from './whiteboard-geometry-worker.js';
+export { WORKFLOW_DEFAULT_END_MARKER, type WorkflowDefaultEndMarkerGeometry } from './whiteboard-oriented-marker-hit.js';
 export { createWhiteboardAttestedEdgeHit, WhiteboardEdgePaintUnresolvedError } from './whiteboard-attested-edge-hit.js';
 export type { WhiteboardAttestedEdgeHitOptions, WhiteboardEdgePaintAttestation, WhiteboardEdgePaintEnvelope } from './whiteboard-attested-edge-hit.js';
 

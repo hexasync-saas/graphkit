@@ -10,14 +10,19 @@ import { whiteboardPointHitsAxisDashedStroke } from './whiteboard-axis-dash-poin
 import { whiteboardEraserHitsAxisButtStroke } from './whiteboard-axis-butt-hit.js';
 import { whiteboardEraserHitsAxisDefaultMarkerFill } from './whiteboard-axis-marker-fill-hit.js';
 import { whiteboardEraserHitsAxisDefaultMarkerOutline } from './whiteboard-axis-marker-outline-hit.js';
-import { whiteboardEraserHitsOrientedDefaultMarker, whiteboardEraserHitsOrientedExplicitMarker } from './whiteboard-oriented-marker-hit.js';
+import { whiteboardEraserHitsCanvasDefaultMarker, whiteboardEraserHitsOrientedDefaultMarker, whiteboardEraserHitsOrientedExplicitMarker } from './whiteboard-oriented-marker-hit.js';
 import { whiteboardEraserHitsFilledEllipse, type WhiteboardFilledEllipse } from './whiteboard-ellipse-hit.js';
 import type { WhiteboardPoint } from './whiteboard-geometry.js';
 import type { RouteGeometry } from './routing/geometry.js';
 
-/** Serializable graph-space job. A route describes its centerline only. */
+/**
+ * Serializable graph-space job. A route describes its centerline only.
+ * `canvasDefaultEndMarker` is the canvas default arrow, `WORKFLOW_DEFAULT_END_MARKER`, with a `size`-unit marker box;
+ * `outline` defaults to `true`, the 1-unit outline the canvas paints on its edges; `false` models the fill only.
+ * The `axisDefaultEndMarker*` and `orientedDefaultEndMarker*` options are the legacy 7×7 stroke-width arrow.
+ */
 export type WhiteboardGeometryWorkerJob =
-  | { type: 'route'; from: WhiteboardPoint; to: WhiteboardPoint; geometry: RouteGeometry; radius: number; strokeRadius?: number; strokeMode?: 'round' | 'axis-butt' | 'axis-dash-point' | 'axis-dash' | 'rational-dash' | 'axis-round-dash' | 'rational-round-dash' | 'axis-pattern-butt' | 'axis-pattern-round' | 'axis-pattern-square' | 'line-pattern-butt' | 'line-pattern-round' | 'line-pattern-square' | 'axis-square-dash' | 'line-square-dash'; dashPattern?: { values: number[]; offset: number }; dash?: { length: number; gap: number; offset: number }; axisDefaultEndMarkerStrokeWidth?: number; axisDefaultEndMarkerOutline?: boolean; orientedDefaultEndMarkerStrokeWidth?: number; orientedDefaultEndMarkerOutline?: boolean; orientedExplicitEndMarker?: { edgeStrokeWidth: number; closed: boolean; size?: number; units?: 'strokeWidth' | 'userSpaceOnUse'; direction?: 0 | 90 | 180 | 270 } }
+  | { type: 'route'; from: WhiteboardPoint; to: WhiteboardPoint; geometry: RouteGeometry; radius: number; strokeRadius?: number; strokeMode?: 'round' | 'axis-butt' | 'axis-dash-point' | 'axis-dash' | 'rational-dash' | 'axis-round-dash' | 'rational-round-dash' | 'axis-pattern-butt' | 'axis-pattern-round' | 'axis-pattern-square' | 'line-pattern-butt' | 'line-pattern-round' | 'line-pattern-square' | 'axis-square-dash' | 'line-square-dash'; dashPattern?: { values: number[]; offset: number }; dash?: { length: number; gap: number; offset: number }; axisDefaultEndMarkerStrokeWidth?: number; axisDefaultEndMarkerOutline?: boolean; orientedDefaultEndMarkerStrokeWidth?: number; orientedDefaultEndMarkerOutline?: boolean; orientedExplicitEndMarker?: { edgeStrokeWidth: number; closed: boolean; size?: number; units?: 'strokeWidth' | 'userSpaceOnUse'; direction?: 0 | 90 | 180 | 270 }; canvasDefaultEndMarker?: { size: number; outline?: boolean } }
   | { type: 'ellipse'; from: WhiteboardPoint; to: WhiteboardPoint; ellipse: WhiteboardFilledEllipse; radius: number };
 
 // Dedicated module worker entry point. Host code chooses its worker URL/factory;
@@ -34,12 +39,15 @@ worker.addEventListener('message', event => {
     if (job.orientedDefaultEndMarkerOutline !== undefined && typeof job.orientedDefaultEndMarkerOutline !== 'boolean') throw new TypeError('Invalid oriented default marker outline flag.');
     if (job.orientedDefaultEndMarkerOutline && job.orientedDefaultEndMarkerStrokeWidth === undefined) throw new TypeError('Marker outline requires an edge stroke width.');
     if (job.axisDefaultEndMarkerStrokeWidth !== undefined && job.orientedDefaultEndMarkerStrokeWidth !== undefined) throw new TypeError('Select one default marker geometry.');
+    const canvasMarker = job.canvasDefaultEndMarker;
+    if (canvasMarker !== undefined && (!canvasMarker || typeof canvasMarker !== 'object' || !Number.isFinite(canvasMarker.size) || canvasMarker.size <= 0 || (canvasMarker.outline !== undefined && typeof canvasMarker.outline !== 'boolean'))) throw new TypeError('Invalid canvas default marker geometry.');
+    if (canvasMarker !== undefined && (job.axisDefaultEndMarkerStrokeWidth !== undefined || job.orientedDefaultEndMarkerStrokeWidth !== undefined || job.orientedExplicitEndMarker !== undefined)) throw new TypeError('Select one end marker geometry.');
     const axisMarkerHit = job.axisDefaultEndMarkerStrokeWidth === undefined ? false : job.axisDefaultEndMarkerOutline
       ? whiteboardEraserHitsAxisDefaultMarkerOutline(job.from,job.to,job.geometry,job.radius,job.axisDefaultEndMarkerStrokeWidth)
       : whiteboardEraserHitsAxisDefaultMarkerFill(job.from,job.to,job.geometry,job.radius,job.axisDefaultEndMarkerStrokeWidth);
     const explicitMarker = job.orientedExplicitEndMarker;
     if (explicitMarker !== undefined && (!explicitMarker || !Number.isFinite(explicitMarker.edgeStrokeWidth) || explicitMarker.edgeStrokeWidth < 0 || typeof explicitMarker.closed !== 'boolean' || (explicitMarker.direction !== undefined && ![0,90,180,270].includes(explicitMarker.direction)) || (explicitMarker.size !== undefined && (!Number.isFinite(explicitMarker.size) || explicitMarker.size < 0)) || (explicitMarker.units !== undefined && explicitMarker.units !== 'strokeWidth' && explicitMarker.units !== 'userSpaceOnUse') || job.axisDefaultEndMarkerStrokeWidth !== undefined || job.orientedDefaultEndMarkerStrokeWidth !== undefined)) throw new TypeError('Invalid explicit marker geometry.');
-    const markerHit = explicitMarker ? whiteboardEraserHitsOrientedExplicitMarker(job.from,job.to,job.geometry,job.radius,explicitMarker.edgeStrokeWidth,explicitMarker.closed,explicitMarker.size,explicitMarker.units,explicitMarker.direction) : job.orientedDefaultEndMarkerStrokeWidth === undefined ? axisMarkerHit : whiteboardEraserHitsOrientedDefaultMarker(job.from,job.to,job.geometry,job.radius,job.orientedDefaultEndMarkerStrokeWidth,job.orientedDefaultEndMarkerOutline === true);
+    const markerHit = canvasMarker ? whiteboardEraserHitsCanvasDefaultMarker(job.from,job.to,job.geometry,job.radius,canvasMarker.size,canvasMarker.outline !== false) : explicitMarker ? whiteboardEraserHitsOrientedExplicitMarker(job.from,job.to,job.geometry,job.radius,explicitMarker.edgeStrokeWidth,explicitMarker.closed,explicitMarker.size,explicitMarker.units,explicitMarker.direction) : job.orientedDefaultEndMarkerStrokeWidth === undefined ? axisMarkerHit : whiteboardEraserHitsOrientedDefaultMarker(job.from,job.to,job.geometry,job.radius,job.orientedDefaultEndMarkerStrokeWidth,job.orientedDefaultEndMarkerOutline === true);
     if (job.strokeMode === 'line-square-dash') {
       if (!job.dash) throw new TypeError('Dashed mode requires dash settings.');
       const first=job.geometry.segments.length===1?job.geometry.segments[0]:undefined;

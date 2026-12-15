@@ -6,11 +6,51 @@ import { dyadicIntegers } from './whiteboard-exact-arithmetic.js';
 type Q = readonly [bigint,bigint,bigint,bigint];
 type Point = readonly [Q,Q];
 
-/** Ideal default end-marker fill or clipped outline, using SVG terminal direction. */
-function markerHit(from: Readonly<WhiteboardPoint>,to: Readonly<WhiteboardPoint>,geometry: Readonly<RouteGeometry>,radius: number,edgeStrokeWidth: number,outline: boolean, explicit?: boolean, markerSize = 7, markerUnits: 'strokeWidth' | 'userSpaceOnUse' = 'strokeWidth', direction?: 0 | 90 | 180 | 270): boolean {
-  if (!from || !to || !geometry || !geometry.start || !Array.isArray(geometry.segments) || ![from.x,from.y,to.x,to.y,geometry.start.x,geometry.start.y,radius,edgeStrokeWidth].every(Number.isFinite) || radius<0 || edgeStrokeWidth<0) throw new TypeError('Invalid oriented default marker geometry.');
-  const valid = (point: Readonly<WhiteboardPoint>) => point && Number.isFinite(point.x) && Number.isFinite(point.y);
-  for (const segment of geometry.segments) if (!segment || !valid(segment.to) || (segment.type !== 'L' && segment.type !== 'Q' && segment.type !== 'C') || (segment.type === 'Q' && !valid(segment.control)) || (segment.type === 'C' && (!valid(segment.control1) || !valid(segment.control2)))) throw new TypeError('Invalid oriented default marker segment.');
+/** Geometry of the canvas default end arrow, the source of truth shared by the canvas and the eraser model. */
+export interface WorkflowDefaultEndMarkerGeometry {
+  /** SVG `viewBox` as `[minX, minY, width, height]`. */
+  readonly viewBox: readonly [number, number, number, number];
+  /** SVG path data of the filled arrow. */
+  readonly path: string;
+  /** Vertices of `path` in viewBox units, in path order. */
+  readonly vertices: readonly (readonly [number, number])[];
+  readonly refX: number;
+  readonly refY: number;
+  readonly orient: 'auto';
+  readonly markerUnits: 'userSpaceOnUse';
+  /** Width of the miter-joined outline the canvas paints on edge arrows, in viewBox units. */
+  readonly outlineWidth: number;
+  /** CSS custom property whose computed length on the canvas root is `markerWidth` and `markerHeight`. */
+  readonly sizeProperty: '--bh-flow-edge-marker';
+  /** Marker box in graph units when the property does not resolve. */
+  readonly defaultSize: number;
+}
+
+/**
+ * The canvas default end arrow: a filled triangle with a 1-unit miter outline in the marker colour, `orient="auto"`,
+ * `markerUnits="userSpaceOnUse"`, a square marker box of `--bh-flow-edge-marker` graph units (16 by default) and the
+ * default `xMidYMid meet`. The viewBox includes the outline, so the painted arrow is exactly the box size.
+ */
+export const WORKFLOW_DEFAULT_END_MARKER: WorkflowDefaultEndMarkerGeometry = Object.freeze({
+  viewBox: Object.freeze([-0.5, -0.5, 11, 11] as const),
+  path: 'M 0 0 L 10 5 L 0 10 z',
+  vertices: Object.freeze([Object.freeze([0, 0] as const), Object.freeze([10, 5] as const), Object.freeze([0, 10] as const)]),
+  refX: 9,
+  refY: 5,
+  orient: 'auto',
+  markerUnits: 'userSpaceOnUse',
+  outlineWidth: 1,
+  sizeProperty: '--bh-flow-edge-marker',
+  defaultSize: 16,
+});
+
+const validPoint = (point: Readonly<WhiteboardPoint>) => point && Number.isFinite(point.x) && Number.isFinite(point.y);
+function validSegments(geometry: Readonly<RouteGeometry>): boolean {
+  for (const segment of geometry.segments) if (!segment || !validPoint(segment.to) || (segment.type !== 'L' && segment.type !== 'Q' && segment.type !== 'C') || (segment.type === 'Q' && !validPoint(segment.control)) || (segment.type === 'C' && (!validPoint(segment.control1) || !validPoint(segment.control2)))) return false;
+  return true;
+}
+/** SVG terminal direction: the endpoint and the last distinct point before it, if any. */
+function terminal(geometry: Readonly<RouteGeometry>): { endpoint: WhiteboardPoint; previous?: WhiteboardPoint } {
   const endpoint = geometry.segments[geometry.segments.length-1]?.to ?? geometry.start;
   let previous: WhiteboardPoint | undefined;
   for (let i=geometry.segments.length-1;i>=0 && !previous;i--) {
@@ -18,14 +58,11 @@ function markerHit(from: Readonly<WhiteboardPoint>,to: Readonly<WhiteboardPoint>
     const candidates=segment.type==='C'?[segment.control2,segment.control1,start]:segment.type==='Q'?[segment.control,start]:[start];
     previous=candidates.find(point => point.x!==segment.to.x || point.y!==segment.to.y);
   }
-  const anchor = previous ?? endpoint;
-  if (explicit !== undefined && ((direction !== undefined && ![0,90,180,270].includes(direction)) || !Number.isFinite(markerSize) || markerSize < 0 || (markerUnits !== 'strokeWidth' && markerUnits !== 'userSpaceOnUse'))) throw new TypeError('Invalid explicit marker geometry.');
-  const [fx,fy,tx,ty,ax,ay,bx,by,r,width,marker,unit]=dyadicIntegers([from.x,from.y,to.x,to.y,anchor.x,anchor.y,endpoint.x,endpoint.y,radius,edgeStrokeWidth,...(explicit === undefined ? [] : [markerSize,1])]) as [bigint,bigint,bigint,bigint,bigint,bigint,bigint,bigint,bigint,bigint,bigint,bigint];
-  if (explicit === undefined ? width === 0n : marker === 0n || (markerUnits === 'strokeWidth' && width === 0n)) return false;
-  const dx=direction === undefined ? (previous?bx-ax:1n) : direction === 0 ? 1n : direction === 180 ? -1n : 0n;
-  const dy=direction === undefined ? (previous?by-ay:0n) : direction === 90 ? 1n : direction === 270 ? -1n : 0n;
-  const radical=dx*dx+dy*dy;
-  // Q4 = a + b√5 + c√D + d√(5D), with nonnegative integer D.
+  return { endpoint, previous };
+}
+
+/** Exact predicates over Q4 = a + b√5 + c√D + d√(5D), with nonnegative integer D = radical. */
+function exactAlgebra(radical: bigint) {
   const add=(a:Q,b:Q):Q=>[a[0]+b[0],a[1]+b[1],a[2]+b[2],a[3]+b[3]];
   const sub=(a:Q,b:Q):Q=>[a[0]-b[0],a[1]-b[1],a[2]-b[2],a[3]-b[3]];
   const mul=(a:Q,b:Q):Q=>{const d=radical;return [a[0]*b[0]+5n*a[1]*b[1]+d*(a[2]*b[2]+5n*a[3]*b[3]),a[0]*b[1]+a[1]*b[0]+d*(a[2]*b[3]+a[3]*b[2]),a[0]*b[2]+a[2]*b[0]+5n*(a[1]*b[3]+a[3]*b[1]),a[0]*b[3]+a[3]*b[0]+a[1]*b[2]+a[2]*b[1]];};
@@ -49,7 +86,23 @@ function markerHit(from: Readonly<WhiteboardPoint>,to: Readonly<WhiteboardPoint>
   function nearSegments(a: Point,b: Point,c: Point,d: Point,r: Q): boolean {
     return intersects(a,b,c,d)||pointNear(a,c,d,r)||pointNear(b,c,d,r)||pointNear(c,a,b,r)||pointNear(d,a,b,r);
   }
+  /** Inclusive point-in-polygon for a convex polygon with nonnegative orientation. */
+  const inside=(polygon: readonly Point[],p: Point)=>polygon.every((vertex,i)=>sign(cross(pointSub(polygon[(i+1)%polygon.length]!,vertex),pointSub(p,vertex)))>=0);
+  return { sign, pointSub, cross, nearSegments, inside };
+}
 
+/** Legacy 7×7 end-marker fill or clipped outline (viewBox 0 0 10 10, ref 9 5, stroke-width units), using SVG terminal direction. */
+function markerHit(from: Readonly<WhiteboardPoint>,to: Readonly<WhiteboardPoint>,geometry: Readonly<RouteGeometry>,radius: number,edgeStrokeWidth: number,outline: boolean, explicit?: boolean, markerSize = 7, markerUnits: 'strokeWidth' | 'userSpaceOnUse' = 'strokeWidth', direction?: 0 | 90 | 180 | 270): boolean {
+  if (!from || !to || !geometry || !geometry.start || !Array.isArray(geometry.segments) || ![from.x,from.y,to.x,to.y,geometry.start.x,geometry.start.y,radius,edgeStrokeWidth].every(Number.isFinite) || radius<0 || edgeStrokeWidth<0) throw new TypeError('Invalid oriented default marker geometry.');
+  if (!validSegments(geometry)) throw new TypeError('Invalid oriented default marker segment.');
+  const { endpoint, previous } = terminal(geometry);
+  const anchor = previous ?? endpoint;
+  if (explicit !== undefined && ((direction !== undefined && ![0,90,180,270].includes(direction)) || !Number.isFinite(markerSize) || markerSize < 0 || (markerUnits !== 'strokeWidth' && markerUnits !== 'userSpaceOnUse'))) throw new TypeError('Invalid explicit marker geometry.');
+  const [fx,fy,tx,ty,ax,ay,bx,by,r,width,marker,unit]=dyadicIntegers([from.x,from.y,to.x,to.y,anchor.x,anchor.y,endpoint.x,endpoint.y,radius,edgeStrokeWidth,...(explicit === undefined ? [] : [markerSize,1])]) as [bigint,bigint,bigint,bigint,bigint,bigint,bigint,bigint,bigint,bigint,bigint,bigint];
+  if (explicit === undefined ? width === 0n : marker === 0n || (markerUnits === 'strokeWidth' && width === 0n)) return false;
+  const dx=direction === undefined ? (previous?bx-ax:1n) : direction === 0 ? 1n : direction === 180 ? -1n : 0n;
+  const dy=direction === undefined ? (previous?by-ay:0n) : direction === 90 ? 1n : direction === 270 ? -1n : 0n;
+  const { sign, pointSub, cross, nearSegments } = exactAlgebra(dx*dx+dy*dy);
   const qp=(x:Q,y:Q):Point=>[x,y];
   if (explicit !== undefined) {
     // SVG viewBox -10 -10 20 20, uniform size, ref=(0,0), round stroke width 1.
@@ -76,7 +129,7 @@ function markerHit(from: Readonly<WhiteboardPoint>,to: Readonly<WhiteboardPoint>
   return inside(a)||inside(b)||polygon.some((point,index)=>nearSegments(a,b,point,polygon[(index+1)%polygon.length]!,scaledRadius));
 }
 
-/** Ideal default marker geometry retained for existing worker callers. */
+/** Legacy 7×7 stroke-width arrow, retained for existing worker callers. The canvas default arrow is {@link whiteboardEraserHitsCanvasDefaultMarker}. */
 export function whiteboardEraserHitsOrientedDefaultMarker(from: Readonly<WhiteboardPoint>, to: Readonly<WhiteboardPoint>, geometry: Readonly<RouteGeometry>, radius: number, edgeStrokeWidth: number, outline: boolean): boolean {
   return markerHit(from, to, geometry, radius, edgeStrokeWidth, outline);
 }
@@ -84,4 +137,39 @@ export function whiteboardEraserHitsOrientedDefaultMarker(from: Readonly<Whitebo
 /** The explicit arrow's round stroke and, for a closed arrow, its fill. */
 export function whiteboardEraserHitsOrientedExplicitMarker(from: Readonly<WhiteboardPoint>, to: Readonly<WhiteboardPoint>, geometry: Readonly<RouteGeometry>, radius: number, edgeStrokeWidth: number, closed: boolean, markerSize = 7, markerUnits: 'strokeWidth' | 'userSpaceOnUse' = 'strokeWidth', direction?: 0 | 90 | 180 | 270): boolean {
   return markerHit(from, to, geometry, radius, edgeStrokeWidth, false, closed, markerSize, markerUnits, direction);
+}
+
+/**
+ * The canvas default end arrow ({@link WORKFLOW_DEFAULT_END_MARKER}) with a square marker box of `size` graph units,
+ * oriented along the SVG terminal direction. `outline: false` is the triangle fill. `outline: true`, the default, adds the
+ * 1-unit miter-joined outline the canvas paints on its edges, clipped by the marker viewport. The brush is the
+ * capsule from `from` to `to` with `radius`; contact counts as a hit. Every finite input is an exact dyadic value
+ * and the answer is exact.
+ */
+export function whiteboardEraserHitsCanvasDefaultMarker(from: Readonly<WhiteboardPoint>, to: Readonly<WhiteboardPoint>, geometry: Readonly<RouteGeometry>, radius: number, size: number, outline = true): boolean {
+  if (!from || !to || !geometry || !geometry.start || !Array.isArray(geometry.segments) || ![from.x,from.y,to.x,to.y,geometry.start.x,geometry.start.y,radius,size].every(Number.isFinite) || radius<0 || size<=0 || typeof outline !== 'boolean') throw new TypeError('Invalid canvas default marker geometry.');
+  if (!validSegments(geometry)) throw new TypeError('Invalid canvas default marker segment.');
+  const { endpoint, previous } = terminal(geometry), anchor = previous ?? endpoint;
+  const [fx,fy,tx,ty,ax,ay,bx,by,r,box]=dyadicIntegers([from.x,from.y,to.x,to.y,anchor.x,anchor.y,endpoint.x,endpoint.y,radius,size]) as [bigint,bigint,bigint,bigint,bigint,bigint,bigint,bigint,bigint,bigint];
+  const dx=previous?bx-ax:1n, dy=previous?by-ay:0n;
+  const { nearSegments, inside } = exactAlgebra(dx*dx+dy*dy);
+  // A square box and a square viewBox give one uniform scale, box/11, for both meet and slice, with no alignment
+  // offset, and the viewport clip is the viewBox. The viewBox origin moves the shape and ref alike, so only m − ref
+  // matters. With marker coordinates times 4, each α+β√5:
+  // world × 44√D = endpoint × 44√D + box × [dx −dy; dy dx] × 4(m − ref).
+  const { viewBox, vertices, refX, refY } = WORKFLOW_DEFAULT_END_MARKER, scale = 4n*BigInt(viewBox[2]);
+  const ref = [4n*BigInt(refX), 4n*BigInt(refY)] as const;
+  // The outline offsets each triangle edge outward by 1/2: x = −1/2, x − 2y = √5/2 and x + 2y = 20 + √5/2. Both
+  // miter ratios, √5 at the tip and about 1.9 at the back, are below the default limit 4. The viewport
+  // [−1/2, 21/2]² then clips the tip at x = 21/2 and the back corners at y = −1/2 and y = 21/2.
+  const shape: readonly (readonly [readonly [bigint,bigint],readonly [bigint,bigint]])[] = outline
+    ? [[[-2n,0n],[-2n,0n]],[[-4n,2n],[-2n,0n]],[[42n,0n],[21n,-1n]],[[42n,0n],[19n,1n]],[[-4n,2n],[42n,0n]],[[-2n,0n],[42n,0n]]]
+    : vertices.map(([x,y]) => [[4n*BigInt(x),0n],[4n*BigInt(y),0n]] as const);
+  const polygon = shape.map(([x,y]): Point => {
+    const mx = [x[0]-ref[0],x[1]] as const, my = [y[0]-ref[1],y[1]] as const;
+    return [[box*(dx*mx[0]-dy*my[0]),box*(dx*mx[1]-dy*my[1]),scale*bx,0n],[box*(dy*mx[0]+dx*my[0]),box*(dy*mx[1]+dx*my[1]),scale*by,0n]];
+  });
+  const point = (x: bigint, y: bigint): Point => [[0n,0n,scale*x,0n],[0n,0n,scale*y,0n]];
+  const a = point(fx,fy), b = point(tx,ty), scaledRadius: Q = [0n,0n,scale*r,0n];
+  return inside(polygon,a) || inside(polygon,b) || polygon.some((vertex,index)=>nearSegments(a,b,vertex,polygon[(index+1)%polygon.length]!,scaledRadius));
 }

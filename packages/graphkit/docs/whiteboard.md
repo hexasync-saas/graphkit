@@ -288,6 +288,48 @@ Exact hit tests on curves can be slow. Run them in the geometry worker that ship
 
 **Result:** the eraser hits curved edges along their route, and the page stays responsive. A cancelled gesture terminates the worker.
 
+### Let the eraser hit the canvas default arrow
+
+The canvas ends each edge with a default arrow. Tell the worker its size, so a brush that touches only the arrow erases the edge.
+
+**Before you start:** you have `hitEdgeInWorker` from [Test curved edges in a worker](#test-curved-edges-in-a-worker).
+
+1. Read the size of the arrow the canvas painted on the edge. It returns `undefined` for an explicit, open or custom arrow.
+
+   ```ts
+   // edge-hit.ts
+   import { WORKFLOW_DEFAULT_END_MARKER as ARROW } from '@beehexa/graphkit';
+
+   function defaultArrowSize(edgeId: string): number | undefined {
+     const path = document.querySelector(
+       `path[data-edge-id="${CSS.escape(edgeId)}"]`,
+     );
+     const id = path?.getAttribute('marker-end')?.match(/^url\(#(.+)\)$/);
+     const marker = id ? document.getElementById(id[1]!) : null;
+     if (
+       !marker ||
+       marker.getAttribute('viewBox') !== ARROW.viewBox.join(' ') ||
+       marker.getAttribute('refX') !== String(ARROW.refX) ||
+       marker.querySelector('path')?.getAttribute('d') !== ARROW.path
+     ) return undefined;
+     const size = Number(marker.getAttribute('markerWidth'));
+     return size > 0 ? size : undefined;
+   }
+   ```
+
+2. In `hitEdgeInWorker`, add the arrow to the job. The default `outline: true` includes the one-unit outline the canvas paints around the arrow.
+
+   ```ts
+   // edge-hit.ts
+   const size = defaultArrowSize(edge.id);
+   const job: WhiteboardGeometryWorkerJob = {
+     type: 'route', from, to, geometry, radius,
+     ...(size ? { canvasDefaultEndMarker: { size } } : {}),
+   };
+   ```
+
+**Result:** a brush that touches only the arrowhead erases the edge, and a brush just outside the arrowhead does not.
+
 ## How it works
 
 ```mermaid
@@ -496,14 +538,29 @@ The package entry `@beehexa/graphkit/whiteboard-geometry-worker` is a module wor
 
 ### End markers
 
-Select at most one marker option per job.
+Select at most one marker option per job. Use `canvasDefaultEndMarker` for the arrow the canvas draws.
 
 | Option | Geometry |
 | --- | --- |
-| `axisDefaultEndMarkerStrokeWidth` | Non-zero axis-aligned L segment: the filled triangle of a 7×7 marker, viewBox `0 0 10 10`, ref `9 5`, stroke-width units |
-| `axisDefaultEndMarkerOutline: true` | Also the clipped outline of a solid one-unit miter stroke with miter limit 3 or more |
-| `orientedDefaultEndMarkerStrokeWidth`, `orientedDefaultEndMarkerOutline` | The same marker on any L, Q or C route, using the SVG end tangent |
+| `canvasDefaultEndMarker: { size, outline? }` | The canvas default arrow, `WORKFLOW_DEFAULT_END_MARKER`, on any L, Q or C route, using the SVG end tangent |
+| `axisDefaultEndMarkerStrokeWidth` | Legacy arrow on an axis-aligned L segment: the 7×7 triangle, viewBox `0 0 10 10`, ref `9 5`, stroke-width units |
+| `axisDefaultEndMarkerOutline: true` | Legacy arrow: also the clipped outline of a solid one-unit miter stroke with miter limit 3 or more |
+| `orientedDefaultEndMarkerStrokeWidth`, `orientedDefaultEndMarkerOutline` | The legacy arrow on any L, Q or C route, using the SVG end tangent |
 | `orientedExplicitEndMarker` | An end arrow with viewBox `-10 -10 20 20`, ref `0 0`, a solid round 1-unit stroke. See below |
+
+| `canvasDefaultEndMarker` field | Meaning |
+| --- | --- |
+| `size` | Required. The marker box in graph units: the computed `--bh-flow-edge-marker` length on the canvas root, 16 by default |
+| `outline` | Default `true`: the one-unit miter outline the canvas paints, clipped by the marker box. `false`: the fill only |
+
+| `WORKFLOW_DEFAULT_END_MARKER` field | Value |
+| --- | --- |
+| `viewBox` | `[-0.5, -0.5, 11, 11]`. The viewBox includes the outline, so the painted arrow is exactly `size` wide |
+| `path`, `vertices` | `'M 0 0 L 10 5 L 0 10 z'`, a filled triangle |
+| `refX`, `refY` | `9`, `5` |
+| `orient`, `markerUnits` | `'auto'`, `'userSpaceOnUse'`; the box is square, so `meet` and `slice` scale alike |
+| `outlineWidth` | `1`, in the marker colour, miter-joined with the default miter limit |
+| `sizeProperty`, `defaultSize` | `'--bh-flow-edge-marker'`, `16` |
 
 | `orientedExplicitEndMarker` field | Meaning |
 | --- | --- |
@@ -537,7 +594,11 @@ Select at most one marker option per job.
 | A Bézier route or custom SVG path | Not converted into an exact test | Supply `edgePath`, your own test or the worker |
 | Not enough evidence for an attested edge | Rejects with `WhiteboardEdgePaintUnresolvedError` | Attest the paint, or treat the edge as not erasable |
 | Caps, dashes, markers, clipping or custom renderers | The worker infers none of them | Resolve the stroke and choose the mode yourself |
-| The default marker options | Model a 7×7 marker with viewBox `0 0 10 10` | Check the actual SVG marker, paint and transforms before you opt in |
+| The legacy `axisDefaultEndMarker*` and `orientedDefaultEndMarker*` options | Model the old 7×7 stroke-width arrow, not the canvas default arrow | Use `canvasDefaultEndMarker` |
+| `canvasDefaultEndMarker` on an edge with an open, explicit or own marker | Tests the wrong shape | Check the rendered marker first, as in the guide |
+| CSS that changes the default arrow's stroke, join, miter limit or overflow | `canvasDefaultEndMarker` no longer matches the paint | Keep the canvas styles, or write a different test |
+| `canvasDefaultEndMarker.size` is not finite and positive, or `outline` is not a boolean | Throws `Invalid canvas default marker geometry.` | Pass the positive arrow size |
+| `canvasDefaultEndMarker` with another marker option | Throws `Select one end marker geometry.` | Select one marker option |
 | Other marker styles, orientations or non-uniform aspect ratios | Not covered | Write a different test |
 | Very large or detailed inputs | Cost depends on the numbers; no graph-size limit applies | Run the test in a worker so it can be cancelled |
 | The worker is terminated | The test is cancelled without blocking the UI | Nothing |
