@@ -29,12 +29,12 @@ const pages = {
 
 test('pages land under their FSD layer with shifted headings and a contents table', () => {
   const { readme } = buildReadme(fixture(pages));
-  assert.match(readme, /^## Features layer$/m);
-  assert.match(readme, /^### Layout$/m);
-  assert.match(readme, /^#### Guides$/m);
-  assert.match(readme, /^## About$/m);
+  assert.match(readme, /^# Features layer$/m);
+  assert.match(readme, /^## Layout$/m);
+  assert.match(readme, /^### Guides$/m);
+  assert.match(readme, /^# About$/m);
   assert.match(readme, /\| \[Export\]\(#export\) \| Save a PNG\. \| +\|/);
-  assert.ok(readme.indexOf('### Layout') < readme.indexOf('### Export'));
+  assert.ok(readme.indexOf('## Layout') < readme.indexOf('## Export'));
 });
 
 test('links between pages become the anchors GitHub gives repeated headings', () => {
@@ -53,4 +53,21 @@ test('Mermaid diagrams become tables because npm does not render Mermaid', () =>
 
 test('a link to a page outside the documentation set is refused', () => {
   assert.throws(() => buildReadme(fixture({ ...pages, 'tutorial.md': '# Tutorial\n\nSee [migration](../MIGRATION.md).\n' })), /leaves the documentation set/);
+});
+
+test('a diagram marked omit-diagram is left out because its table already follows', () => {
+  const marked = { ...pages, 'layout.md': pages['layout.md'] + '\n<!-- readme: omit-diagram -->\n```mermaid\nflowchart LR\n  A[Host] --> B[Canvas]\n```\n\n| From | To |\n| --- | --- |\n| Host | Canvas |\n' };
+  const { readme } = buildReadme(fixture(marked));
+  assert.doesNotMatch(readme, /Condition or data/);
+  assert.match(readme, /\| Host \| Canvas \|/);
+});
+
+test('a binding README links to the generated README on npm, and a stale npm anchor is reported', async () => {
+  const { rewriteBinding } = await import('../build-readme.mjs');
+  const { anchors, pageAnchors } = buildReadme(fixture(pages));
+  const options = { packageDir: 'pkg', npmName: '@scope/pkg', anchors, docsFiles: pageAnchors, siblings: { 'pkg.react': '@scope/pkg.react' } };
+  const { content, problems } = rewriteBinding('[Options](../pkg/docs/export.md#options) [React](../pkg.react/README.md)', options);
+  assert.equal(content, '[Options](https://www.npmjs.com/package/@scope/pkg#options-1) [React](https://www.npmjs.com/package/@scope/pkg.react)');
+  assert.deepEqual(problems, []);
+  assert.equal(rewriteBinding('[Gone](https://www.npmjs.com/package/@scope/pkg#gone)', options).problems.length, 1);
 });

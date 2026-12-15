@@ -1,166 +1,493 @@
 # Editing, history and clipboard
 
-| Reader need | Outcome |
+Let users undo and redo edits, copy and paste parts of the graph, and insert or remove nodes in one step, while your app decides what is applied.
+
+| Item | Detail |
 | --- | --- |
-| Give users undo and redo | `createWorkflowHistory` records host-defined transactions and asks the host before each undo or redo |
-| Copy, cut and paste | Clipboard helpers write and read graph fragments through your clipboard and your decisions |
-| Insert, remove or reconnect nodes in one step | Planners and executors build one ordered transaction that the host accepts or proposes |
-| Add context menus and drag-in from a palette | `installWorkflowEditorInteractions` wires host actions and typed drops into the canvas |
+| Use it when | Your app is an editor, not only a viewer |
+| Entry point | `createWorkflowHistory(canvas.graphState)`, `copyWorkflowSelection`, `installWorkflowEditorInteractions`, `applyPathEdit` |
+| Bounded context | [Interaction](concepts.md#bounded-contexts) |
+| FSD layer | features |
+| Related | [Selection, dragging and deletion](interaction.md), [Connections](connections.md), [Groups](groups.md) |
 
-Every helper here leaves the decision with the host. Each returns an outcome such as `committed`, `proposed`, `partial` or `cancelled`.
+Every helper here leaves the decision with you. Each returns an outcome such as `committed`, `proposed`, `partial` or `cancelled`.
 
-## Undo and redo
+## Guides
 
-```ts
-import { createWorkflowHistory, type WorkflowCanvas } from '@beehexa/graphkit';
+### Undo and redo an edit
 
-declare const canvas: WorkflowCanvas;
-const history = createWorkflowHistory(canvas.graphState, { measurementSource: canvas.measurementSource });
+**Before you start:** you have a `canvas` from the [tutorial](tutorial.md).
 
-history.begin();
-canvas.graphState.updateNode('a', { label: 'Renamed' });
-history.commit();
+1. Create a history for the canvas graph state.
 
-history.undo(() => 'accept');
-console.log(history.getStatus()); // { canUndo, canRedo, recording }
-```
+   ```ts
+   // history.ts
+   import { createWorkflowHistory } from '@beehexa/graphkit';
 
-| Topic | Rule |
-| --- | --- |
-| Transactions | The host opens and commits transactions around its gestures |
-| Decisions | Undo and redo need a host decision. For a deferred decision, accept it by syncing the proposed `after` snapshot with `graphState.sync(after, { source: proposalId })`; the history moves its entry only after that matching commit |
-| Cancel | `history.cancelPending(proposalId)` cancels a pending proposal; stale tokens return `false` |
-| Proposal token | A unique symbol. A host crossing a serialization boundary must keep it and map it locally |
-| Invalidation | New history operations or unrelated graph changes invalidate the pending proposal |
+   const history = createWorkflowHistory(canvas.graphState, {
+     measurementSource: canvas.measurementSource,
+   });
+   ```
 
-### Measurement-only commits
+2. Wrap each edit in a transaction.
 
-- Canvas-owned dimension changes carry `canvas.measurementSource`.
-- Pass `{ measurementSource: canvas.measurementSource }` to keep history across those measurement-only commits. Untagged changes and commits that also change graph content still invalidate history.
-- On undo or redo, current measurements are kept only for nodes whose intrinsic model is unchanged. Otherwise the historical measurement is removed so the canvas remeasures.
-- A measurement received while a deferred history proposal is pending invalidates that proposal.
-- Without this option, history keeps its previous behaviour.
+   ```ts
+   // history.ts
+   history.begin();
+   canvas.graphState.updateNode('a', { label: 'Renamed' });
+   history.commit();
+   ```
 
-## Copy, cut and paste
+3. Undo or redo, and accept the change.
 
-`copyWorkflowSelection`, `cutWorkflowSelection` and `pasteWorkflowSelection` use a host-provided clipboard and explicit host decisions.
+   ```ts
+   // history.ts
+   history.undo(() => 'accept');
+   history.redo(() => 'accept');
+   ```
 
-| Topic | Rule |
-| --- | --- |
-| Detached children | When copying or cutting a child without its parent, supply `defaultOrigin` matching the source canvas geometry policy and `measureNode` for rendered sizes. Measured values override graph dimensions on the detached ancestor chain when its origin needs them |
-| Recorded origin | `defaultOrigin` is recorded on copied nodes without an explicit origin, so their geometry stays stable in a destination with another default origin. Without it, implicit origins depend on the destination |
-| Edges without nodes | Copying a connection without its nodes keeps its endpoint IDs; pasting requires those endpoints to exist |
-| Paste validation | Paste waits for an asynchronous `validate` callback before it requests or applies a change. A rejection propagates. A committed graph change during validation rejects the stale paste |
+4. Enable your buttons from the history status.
 
-### Cut
+   ```ts
+   // history.ts
+   const { canUndo, canRedo } = history.getStatus();
+   console.log(canUndo, canRedo);
+   ```
 
-| Step | Rule |
-| --- | --- |
-| Prepare | Cut prepares deletion first, running the host before-delete hook once |
-| Write | It writes the resulting node and edge selection before requesting confirmation |
-| Blocked | A veto, a protected or excluded incident edge, a surviving child, an invalid selection, a missing capability or a hook error prevents both the clipboard write and the deletion |
-| Fragment | Includes deleted incident edges even when their other endpoint stays in the source graph. Pasting into a destination without that endpoint reports an error and applies nothing |
-| Confirmation | Must resolve to a boolean. A rejected confirmation or clipboard operation propagates its error |
-| Stale graph | If the graph changes while preparation, write or confirmed deletion is pending, cut reports an error and does not apply the stale deletion. A completed clipboard write remains |
-| Change delivery | The graph host must deliver committed changes through `subscribeChanges`, so stale cuts are detected even without a revision token |
+5. Optional: confirm an undo before it applies. Return `'defer'`, then sync the proposed graph with its `proposalId`.
 
-| Commit mode | Behaviour |
-| --- | --- |
-| Default (`accept`) | Authorizes one atomic graph sync, including controlled collections |
-| `commitMode: 'controlled'` | Emits deletion proposals and keeps controlled ownership. The outcome can be `partial`; local nodes stay while incident edges or children remain |
+   ```ts
+   // history.ts
+   history.undo((request) => {
+     queueMicrotask(() => {
+       if (window.confirm(`Apply ${request.direction}?`)) {
+         canvas.graphState.sync(request.after, {
+           source: request.proposalId,
+         });
+       } else {
+         history.cancelPending(request.proposalId);
+       }
+     });
+     return 'defer';
+   });
+   ```
 
-- Host callbacks that synchronously mutate graph state own those effects. Incompatible changes are reported, never silently overwritten or rolled back.
-- Custom `GraphState` adapters must implement `prepareDeletion`, `commitPreservingIncidentEdges` and, for the default mode, `commitAcceptedPreservingIncidentEdges` before using cut. Copy and paste do not need them.
-- Custom graph states must emit committed changes through `subscribeChanges`, so changes that return to an earlier value are detected.
+**Result:** the label change is undone, then redone. `undo` and `redo` return `committed`, `proposed`, `cancelled` or `empty`. A deferred entry moves only after your matching `sync` commits.
 
-## Editor interactions
+### Copy and paste the selection
 
-`installWorkflowEditorInteractions` adds host-provided context actions and typed external drops.
+**Before you start:** you have a `canvas` from the [tutorial](tutorial.md).
 
-| Topic | Rule |
-| --- | --- |
-| Prevented events | A `dragover` or `drop` already prevented by the host is left to the host and keeps bubbling |
-| Native controls | Editable and other interactive controls keep their own drop behaviour. For controls in a closed shadow root, mark the host with `data-no-drag` |
-| Context menu | Stays in the canvas theme tree and uses the Popover API when available. Otherwise it is constrained to the root, which must be a positioned containing block. Transformed or clipped roots need host verification |
-| Touch hold | Cancelled when that pointer moves or ends, when the window loses focus, or when a second uncancelled touch starts in the same canvas. The host can prevent the initial pointer event. A second touch in another canvas does not cancel the hold |
+1. Copy the selected nodes to the system clipboard.
 
-### Touch drag from a palette
+   ```ts
+   // clipboard.ts
+   import {
+     copyWorkflowSelection,
+     pasteWorkflowSelection,
+   } from '@beehexa/graphkit';
 
-`interactions.bindTouchSource(element, { payload, threshold, onPreview })` enables an opt-in touch drag from a host palette and returns a disposer.
+   const nodeIds = canvas.getSelectedNodes().map((node) => node.id);
+   await copyWorkflowSelection(canvas.graphState, navigator.clipboard, {
+     nodeIds,
+   });
+   ```
 
-- It sets `touch-action: none` on the source while bound. Mouse and pen drags stay with the host.
-- `onPreview` receives screen coordinates while dragging and `null` when the preview ends. The host draws the preview.
-- A completed gesture uses the same `drop` callback and coordinate conversion as a typed native drop.
-- Cancel, blur, removal and disposal end the gesture without a drop. Nested canvases attribute the `pointerup` to the innermost canvas.
-- A host-prevented `pointerdown` does not start a drag. A `pointerup` prevented during propagation cancels the drop after its preview is cleared.
-- Keep keyboard-accessible alternatives.
+2. Paste them with an offset, and accept the change.
 
-The playground's clipboard and drop editors show working examples.
+   ```ts
+   // clipboard.ts
+   const outcome = await pasteWorkflowSelection(
+     canvas.graphState,
+     navigator.clipboard,
+     { offset: { x: 40, y: 40 }, request: () => 'accept' },
+   );
+   ```
 
-## Graph edit plans
+**Result:** a copy of the selection appears 40 units down and right, with new IDs. `outcome` is `committed`.
 
-| API | What it does |
-| --- | --- |
-| `planInsertNodeOnEdge`, `planInsertExistingNodeOnEdge` | Split an edge with a node |
-| `planDeleteIntermediateNode` | Plan removing a node and reconnecting its neighbours |
-| `executeDeleteIntermediateNode` | Prepare, confirm and commit that removal as one transaction |
-| `executeReconnectDrop` | Delete an edge dropped on the empty pane (when enabled) through prepared deletion |
-| `executeReconnectWithGhostCleanup` | Reconnect an edge, optionally add endpoint nodes and delete unused ghost nodes in one transaction |
-| `applyPathEdit` | Generic host-owned application of a plan |
-| `onNodeDropOnEdge` (canvas option) | Handle a single node dropped over an edge as one host transaction |
+### Cut the selection
+
+**Before you start:** you have a `canvas` from the [tutorial](tutorial.md).
+
+1. Call `cutWorkflowSelection` with a confirmation and a decision.
+
+   ```ts
+   // clipboard.ts
+   import { cutWorkflowSelection } from '@beehexa/graphkit';
+
+   const outcome = await cutWorkflowSelection(
+     canvas.graphState,
+     navigator.clipboard,
+     {
+       nodeIds: canvas.getSelectedNodes().map((node) => node.id),
+       confirmDelete: () => true,
+       request: () => 'accept',
+     },
+   );
+   ```
+
+**Result:** the selection is on the clipboard and removed from the graph. If anything blocks the deletion, nothing is written or removed.
+
+### Add a context menu
+
+**Before you start:** you have a `canvas` and a `host` from the [tutorial](tutorial.md).
+
+1. Install the editor interactions with your actions for each target.
+
+   ```ts
+   // editor.ts
+   import { installWorkflowEditorInteractions } from '@beehexa/graphkit';
+
+   const interactions = installWorkflowEditorInteractions({
+     root: host,
+     canvas,
+     actions: (target) =>
+       target.kind === 'node'
+         ? [{
+           id: 'remove',
+           label: 'Remove',
+           run: () => { canvas.graphState.removeNodes([target.id]); },
+         }]
+         : [],
+     onDrop: () => 'cancelled',
+     onError: (error) => console.error(error),
+   });
+   ```
+
+2. Remove the interactions when your view closes.
+
+   ```ts
+   // editor.ts
+   interactions.destroy();
+   ```
+
+**Result:** right-click, the `ContextMenu` key or `Shift+F10` on a node opens a menu with **Remove**.
+
+### Let users drag new nodes in from a palette
+
+**Before you start:** you have a `canvas` and a `host` from the [tutorial](tutorial.md).
+
+1. Put the node type in the drag data of each palette item.
+
+   ```ts
+   // palette.ts
+   import { WORKFLOW_NODE_MIME } from '@beehexa/graphkit';
+
+   const item = document.createElement('div');
+   item.draggable = true;
+   item.addEventListener('dragstart', (event) => {
+     const payload = JSON.stringify({ version: 1, type: 'task' });
+     event.dataTransfer?.setData(WORKFLOW_NODE_MIME, payload);
+   });
+   ```
+
+2. Add the node at the drop position in `onDrop`.
+
+   ```ts
+   // palette.ts
+   import { installWorkflowEditorInteractions } from '@beehexa/graphkit';
+
+   const interactions = installWorkflowEditorInteractions({
+     root: host,
+     canvas,
+     actions: () => [],
+     onDrop: (payload, position) => {
+       const id = crypto.randomUUID();
+       const node = { id, label: payload.type, position };
+       canvas.graphState.proposeChanges({
+         nodes: [{ type: 'add', item: node }],
+       });
+       return 'committed';
+     },
+     onError: (error) => console.error(error),
+   });
+   ```
+
+3. Optional: support touch. Mouse and pen keep using the native drag.
+
+   ```ts
+   // palette.ts
+   const unbind = interactions.bindTouchSource(item, {
+     payload: () => ({ version: 1, type: 'task' }),
+   });
+   ```
+
+**Result:** dropping a palette item on the canvas adds a `task` node where it was dropped. Keep a keyboard-accessible way to add nodes too.
 
 ### Insert a node on an edge
 
-- Supply `defaultOrigin` from the source canvas and `measureNode` for rendered sizes. Existing control points are then placed on the segment nearest the inserted node.
-- Explicit node origins take precedence.
-- The planner reads measurements only for the inserted node, the endpoints and their ancestors. Missing measurements fall back to graph dimensions.
-- `controlPointSplitIndex` is the explicit host override.
-- The host owns stale geometry checks and transaction acceptance.
+**Before you start:** you have a `canvas` from the [tutorial](tutorial.md), with an edge `a-b`.
+
+1. Plan the insert. Pass the canvas origin and measured sizes, so bends stay on the right segment.
+
+   ```ts
+   // insert.ts
+   import { applyPathEdit, planInsertNodeOnEdge } from '@beehexa/graphkit';
+
+   const plan = planInsertNodeOnEdge(canvas.graphState.getSnapshot(), {
+     edgeId: 'a-b',
+     node: { id: 'c', label: 'C', position: { x: 160, y: 120 } },
+     outgoingEdgeId: 'c-b',
+     defaultOrigin: canvas.getNodeGeometryPolicy().nodeOrigin,
+     measureNode: (node) => canvas.getNodeBounds(node.id),
+   });
+   ```
+
+2. Apply the plan as one change.
+
+   ```ts
+   // insert.ts
+   const outcome = applyPathEdit(canvas.graphState, plan, () => 'accept');
+   ```
+
+**Result:** edge `a-b` now runs from A to C, and a new edge `c-b` runs from C to B.
+
+### Delete a node and reconnect its neighbours
+
+**Before you start:** you have a `canvas` from the [tutorial](tutorial.md).
+
+1. Call `executeDeleteIntermediateNode` with how to build each new edge.
+
+   ```ts
+   // remove-step.ts
+   import { executeDeleteIntermediateNode } from '@beehexa/graphkit';
+
+   const outcome = await executeDeleteIntermediateNode(canvas.graphState, {
+     nodeId: 'c',
+     createEdge: (incoming, outgoing, connection) => ({
+       ...incoming,
+       ...connection,
+       id: `${incoming.id}+${outgoing.id}`,
+     }),
+     confirm: () => true,
+     request: () => 'accept',
+   });
+   ```
+
+**Result:** node C is gone and its predecessor connects straight to its successor, in one transaction.
+
+## How it works
+
+```mermaid
+sequenceDiagram
+  participant App as Your app
+  participant Helper as Editing helper
+  participant State as Graph state
+  App->>Helper: Call with your callbacks
+  Helper->>State: Read the current graph
+  Helper->>Helper: Build the before and after plan
+  Helper->>App: request(plan)
+  App-->>Helper: accept, reject or defer
+  Helper->>State: Commit or propose the change
+  Helper-->>App: Outcome
+```
+
+Each helper builds a complete plan before it changes anything. You accept, reject or defer the whole plan, so the graph is never half edited.
+
+Helpers check that the graph did not change while they waited for you. A stale plan is not applied.
+
+## Reference
+
+### History
+
+| Method | Behaviour |
+| --- | --- |
+| `createWorkflowHistory(state, { measurementSource? })` | Creates a history for a graph state |
+| `begin()`, `commit()`, `cancel()` | Open, record or drop a transaction around one gesture |
+| `undo(request)`, `redo(request)` | Ask `request` for a decision; return `committed`, `proposed`, `cancelled` or `empty` |
+| `cancelPending(proposalId)` | Cancel a deferred proposal. Stale tokens return `false` |
+| `getStatus()` | `{ canUndo, canRedo, recording }` |
+| `clear()`, `dispose()` | Empty the history, or release it |
+
+| Rule | Behaviour |
+| --- | --- |
+| Transactions | You open and commit transactions around your gestures. Cancel one when an unrelated update interrupts it |
+| Deferred decision | Accept by syncing `after` with `graphState.sync(after, { source: proposalId })`. The entry moves only then |
+| Proposal token | A unique symbol. Across a serialization boundary, keep it and map it locally |
+| Invalidation | New history operations, or graph changes outside a transaction, cancel the pending proposal |
+
+### Measurement-only commits
+
+| Rule | Behaviour |
+| --- | --- |
+| Source | Size changes measured by the canvas carry `canvas.measurementSource` |
+| Option | Pass `{ measurementSource: canvas.measurementSource }` to keep history across them |
+| Other changes | Untagged changes and commits that also change content still clear history |
+| Undo and redo | Current sizes are kept only for nodes whose model is unchanged. Others are measured again |
+| Pending proposal | A measurement during a deferred proposal cancels that proposal |
+| Without the option | History keeps its previous behaviour |
+
+### Copy, cut and paste
+
+| Function | Behaviour |
+| --- | --- |
+| `copyWorkflowSelection(state, clipboard, options)` | Serializes `nodeIds` and `edgeIds`, then calls `clipboard.writeText` |
+| `cutWorkflowSelection(state, clipboard, options)` | Copies, asks `confirmDelete`, then deletes. Returns the outcome |
+| `pasteWorkflowSelection(state, clipboard, options)` | Reads, validates, gives new IDs and requests one atomic paste |
+
+| Option | Used by | Effect |
+| --- | --- | --- |
+| `nodeIds`, `edgeIds` | copy, cut | What to copy. Listed edges are copied even when an end stays behind |
+| `parentPolicy` | all | Must match the canvas hierarchy policy |
+| `defaultOrigin`, `measureNode` | copy, cut | The source canvas origin and rendered sizes, for a child copied without its parent |
+| `offset` | paste | Moves the pasted nodes |
+| `createNodeId`, `createEdgeId` | paste | Your new IDs |
+| `validate(plan)` | paste | Throw to refuse. A promise is awaited |
+| `request(plan)` | cut, paste | `accept`, `reject` or `defer` |
+| `confirmDelete(removed)` | cut | Must return or resolve to a boolean |
+| `commitMode` | cut | `'accepted'` by default, or `'controlled'` |
+
+| Rule | Behaviour |
+| --- | --- |
+| Child without its parent | Supply `defaultOrigin` and `measureNode`. Measured sizes win on the detached parent chain |
+| Recorded origin | `defaultOrigin` is saved on copied nodes, so their geometry is stable in a canvas with another origin |
+| Edges without nodes | Keep their end IDs. Paste needs those nodes to exist |
+| Paste validation | Paste waits for `validate`. A rejection propagates. A graph change meanwhile rejects the stale paste |
+| Your callbacks | Effects of callbacks that change the graph are yours. Conflicts are reported, never overwritten |
+| Custom graph state | Must emit committed changes through `subscribeChanges`, so returning values are detected |
+| Cut with a custom graph state | Needs `prepareDeletion`, `commitPreservingIncidentEdges` and, in default mode, `commitAcceptedPreservingIncidentEdges` |
+
+### Cut
+
+| Step | Behaviour |
+| --- | --- |
+| Prepare | Prepares the deletion first, running your before-delete hook once |
+| Write | Writes the resulting nodes and edges before asking for confirmation |
+| Blocked | A veto, a protected edge, a surviving child, an invalid selection, a missing capability or a hook error stops both write and delete |
+| Fragment | Includes deleted edges whose other end stays. Pasting where that end is missing reports an error and applies nothing |
+| Confirmation | Must resolve to a boolean. A rejected confirmation or clipboard call propagates its error |
+| Stale graph | A change during preparation, write or deletion reports an error. The clipboard write stays |
+| Change delivery | Your graph must deliver commits through `subscribeChanges`, so stale cuts are found without a revision |
+| `'accepted'` mode | Allows one atomic graph sync, including controlled collections |
+| `'controlled'` mode | Emits proposals. The outcome can be `partial` while edges or children remain |
+
+### Editor interactions
+
+`installWorkflowEditorInteractions(options)` returns `{ openMenu, drop, bindTouchSource, destroy }`.
+
+| Option | Effect |
+| --- | --- |
+| `root` | The canvas host element |
+| `canvas` | The canvas |
+| `actions(target)` | Menu items `{ id, label, disabled?, run }` for a `node`, `edge`, `selection` or `pane` target |
+| `onDrop(payload, position, edgeId?)` | Add the dropped node. `payload` is `{ version: 1, type, data? }`; `edgeId` is set over an edge |
+| `onError(error)` | Receives menu and drop errors |
+
+| Rule | Behaviour |
+| --- | --- |
+| Drag data | Uses the MIME type `WORKFLOW_NODE_MIME`, `application/x-graphkit-node+json`, with a JSON payload |
+| Prevented events | A `dragover` or `drop` you already prevented is left to you and keeps bubbling |
+| Native controls | Editable and interactive controls keep their own drop. In a closed shadow root, mark the host with `data-no-drag` |
+| Menu placement | Uses the Popover API when available, in the canvas theme. Otherwise it stays inside the root |
+| Menu root | Without popovers, the root must be a positioned containing block. Check transformed or clipped roots yourself |
+| Touch hold | Cancelled when the pointer moves or ends, the window blurs, or a second touch starts in the same canvas |
+| Touch hold, other canvas | A second touch in another canvas does not cancel it. You can prevent the first pointer event |
+
+### Touch drag from a palette
+
+`interactions.bindTouchSource(element, { payload, threshold, onPreview })` returns a function that unbinds it.
+
+| Rule | Behaviour |
+| --- | --- |
+| Touch only | Sets `touch-action: none` on the element while bound. Mouse and pen drags stay yours |
+| Preview | `onPreview` receives screen coordinates while dragging, then `null`. You draw the preview |
+| Drop | A completed gesture uses the same `onDrop` and coordinate conversion as a native drop |
+| Cancel | Cancel, blur, removal and unbinding end the gesture without a drop |
+| Nested canvases | The `pointerup` goes to the innermost canvas |
+| Prevented events | A prevented `pointerdown` does not start. A `pointerup` prevented during propagation cancels the drop |
+
+### Graph edit plans
+
+| Function | What it does |
+| --- | --- |
+| `planInsertNodeOnEdge`, `planInsertExistingNodeOnEdge` | Split an edge with a new or existing node |
+| `planInsertNodeOnConnection` | Insert a new node between the ends of a connection not yet committed |
+| `planDeleteIntermediateNode` | Plan removing a node and connecting its neighbours |
+| `executeDeleteIntermediateNode` | Prepare, confirm and commit that removal as one transaction |
+| `executeReconnectDrop` | Delete an edge dropped on empty pane, when enabled, through prepared deletion |
+| `executeReconnectWithGhostCleanup` | Reconnect an edge, optionally add end nodes, and delete unused ghost nodes in one transaction |
+| `applyPathEdit(state, plan, request)` | Apply any plan; returns `committed`, `cancelled` or `proposed` |
+| `onNodeDropOnEdge` canvas option | Handle one node dropped over an edge as one transaction |
+
+### Insert a node on an edge
+
+| Rule | Behaviour |
+| --- | --- |
+| Geometry | With `defaultOrigin` and `measureNode`, bends go to the segment nearest the new node |
+| Explicit origin | A node's own `origin` wins |
+| Measurements | Read only for the new node, both ends and their parents. Missing sizes use graph dimensions |
+| Override | `controlPointSplitIndex` sets how many bends stay on the incoming segment |
+| Your checks | You check for stale geometry and accept the transaction |
 
 ### Delete an intermediate node
 
-| API | Behaviour |
+| Rule | Behaviour |
 | --- | --- |
-| `planDeleteIntermediateNode` | Rejects the whole plan when any reconnection fails validation. Pass `invalidConnectionPolicy: 'skip'` to keep only valid reconnections, and inspect `skippedConnections` before accepting: those connections are removed with no replacement. Planning does not mutate the graph |
-| `executeDeleteIntermediateNode` | Prepares the node's complete deletion through the graph policy, confirms the hook-transformed nodes and edges, and commits removal and reconnection as one ordered transaction |
-
-- A hook that excludes the intermediate node or an incident edge causes an explicit failure, not a partial delete.
-- A hook may add other deletions if their relationships and the planned reconnections stay valid.
-- `commitMode: 'controlled'` emits the complete transaction as a proposal. Mixed ownership never commits an unsafe half locally. Explicit acceptance applies the result atomically.
-- If a reentrant host applies a partial or unrelated graph, the operation reports an error and keeps the host's actual effects. A cancelled confirmation does not roll back changes the host callback made.
-- Hosts using `planDeleteIntermediateNode` with `applyPathEdit` own their deletion policy.
+| Validation | `planDeleteIntermediateNode` refuses the whole plan when any new connection fails `validate` |
+| Skip | `invalidConnectionPolicy: 'skip'` keeps only valid connections. Read `skippedConnections` before you accept |
+| Planning | Planning never changes the graph |
+| Execution | `executeDeleteIntermediateNode` prepares the full deletion, confirms it, and commits removal and reconnection together |
+| Hook exclusions | A hook that keeps the node or one of its edges causes an error, not a partial delete |
+| Hook additions | A hook may add other deletions while the planned connections stay valid |
+| `commitMode: 'controlled'` | Emits the full transaction as a proposal. Mixed ownership never commits half locally |
+| Reentrant changes | If your callback applies another graph, an error is reported and your effects stay |
+| Cancelled confirmation | Does not undo changes your callback made |
+| `applyPathEdit` | With `planDeleteIntermediateNode`, you own the deletion policy |
 
 ### Reconnect and ghost cleanup
 
-- Both executors require the host to confirm the complete hook-transformed deletion, check the graph revision before committing, and support abort and host decisions.
-- Accepted mode applies the approved transaction atomically. Controlled mode emits proposals.
-- For additions spanning controlled and uncontrolled collections, the whole transaction stays proposed until the host applies it, so no edge dangles locally.
-- Host callbacks that mutate the graph own those effects; a rejected or stale operation does not roll them back.
-- Use a synchronous transaction wrapper to record history. It must call its operation exactly once.
-- Graph records made from plain objects are detached for the pending operation. Other host objects, including nested class instances, stay host-owned references; keep them stable until the operation finishes.
-- The adapter detects changes to enumerable top-level replacement and added-node fields before committing. It cannot detect changes inside opaque host objects.
-- The async helpers return the actual outcome. A synchronous canvas connection callback can return `proposed` while the host awaits confirmation and report the final result separately.
+| Rule | Behaviour |
+| --- | --- |
+| Confirmation | Both executors ask you to confirm the full deletion and check the graph revision before committing |
+| Abort | Both accept `signal` and your decisions |
+| Modes | Accepted mode applies the transaction atomically. Controlled mode emits proposals |
+| Mixed collections | Additions across controlled and uncontrolled collections stay proposed until you apply them |
+| Your callbacks | Effects of callbacks that change the graph are yours. A rejected or stale operation does not undo them |
+| History | Pass `transact` to record history. It must be synchronous and call its operation exactly once |
+| Plain objects | Records are detached while the operation is pending |
+| Your own objects | Other objects, including nested class instances, stay as references. Keep them stable until done |
+| Change detection | Top-level fields of replacements and added nodes are checked. Changes inside opaque objects are not |
+| Outcome | The async helpers return the real outcome. A connection callback can return `proposed` and report later |
 
-### Prepared-deletion adapters
-
-Custom prepared-deletion adapters must call the optional commit guard after host callbacks and immediately before mutation or publication. Older adapters that ignore the guard stay callable but cannot guarantee that cancellation stops an in-progress commit.
+Custom prepared-deletion adapters must call the optional commit guard after your callbacks, just before mutation. Older adapters that ignore it cannot stop a commit in progress.
 
 ### Drop a node on an edge
 
-`onNodeDropOnEdge` uses native hit testing. If routing changes during the gesture, it can fall back to the edge path captured at drag start.
+`onNodeDropOnEdge({ nodeId, edgeId, before, afterMove })` returns `committed`, `proposed` or `cancelled`. It uses native hit testing. If routing changed during the drag, it can use the edge path captured at drag start.
 
-| Fallback rule | Detail |
+| Fallback rule | Behaviour |
 | --- | --- |
-| Hidden by `clip-path: inset(100%)` | A path whose own or in-canvas ancestor clip makes the hit region empty is excluded |
-| Clipped axis-aligned scene | Where native hit testing proves a point is excluded by clipping on the scene or an ancestor, it is excluded |
-| Solid straight lines | With integer endpoints that exactly match native measurements, translated under a certified uniform viewport scale, a native SVG check also excludes direct inset, circle, ellipse or polygon clips with the default reference box |
-| `view-box` reference | Handled when the captured line stays in exactly the same position. Translated `view-box` clips keep the fallback because the clip is viewport-relative |
+| `clip-path: inset(100%)` | A path whose own or parent clip leaves no hit area is excluded |
+| Clipped scene | A point that native hit testing proves is clipped is excluded |
+| Straight solid lines | With integer ends that match native measurements, inset, circle, ellipse and polygon clips are also checked |
+| `view-box` clips | Handled when the line stays in place. A moved `view-box` clip keeps the fallback |
 
-- These cases are checked in Chromium. Other engines are not verified.
-- Near a clip boundary, for other shapes or transforms, and when native geometry cannot be certified, captured-path hits can be false positives. Validate those drops before applying them.
+### Keyboard shortcuts
+
+| Action | Default keys | Option to change it |
+| --- | --- | --- |
+| Open the context menu | `ContextMenu` or `Shift+F10` | Not configurable |
+| Close the context menu | `Esc` | Not configurable |
+
+Undo, redo, copy, cut and paste have no built-in keys. Bind them in your app.
+
+## Limits and errors
+
+| Condition | Result | What to do |
+| --- | --- | --- |
+| The graph changes while a cut or paste waits | Error; the stale change is not applied | Try again |
+| A pasted edge's end node is missing | Error; nothing is pasted | Paste with its nodes |
+| `confirmDelete` returns a non-boolean | Error | Return `true` or `false` |
+| A custom graph state lacks the cut methods | Cut fails | Implement them, or use copy only |
+| A new connection fails validation when deleting a node | The whole plan is refused | Use `invalidConnectionPolicy: 'skip'` |
+| A dropped payload is not `{ version: 1, type }` | `onError` receives a `TypeError` | Fix the drag data |
+| Drop-on-edge fallback in browsers other than Chromium | Not verified | Validate drops before you apply them |
+| A drop near a clip edge, or with other shapes or transforms | The captured path can report a false hit | Validate drops before you apply them |
 
 ## Related
 
-- [Groups and frames](groups.md#reparent-and-ungroup) for reparenting and ungrouping.
-- [Interaction](interaction.md#delete) for the Delete key.
-- [Whiteboard](whiteboard.md) for erasing and annotations.
+- [Groups and frames](groups.md#move-a-node-into-or-out-of-a-group): reparent and ungroup.
+- [Selection, dragging and deletion](interaction.md#delete): the Delete key.
+- [Whiteboard](whiteboard.md): erasing and annotations.
+- The playground's clipboard and drop editors show working examples.

@@ -109,10 +109,10 @@ The package README is the npm landing page and contains the whole documentation.
 | --- | --- |
 | One source | The pages in `docs/` are the source. `docs/readme.json` lists the head page, the start pages, the FSD layers with their pages, and the tail page |
 | Build | `node scripts/build-readme.mjs packages/<name>/docs/readme.json` writes `README.md` and the docs index `docs/README.md` |
-| Order | Head (`overview.md`), Contents, Start here (tutorial, concepts), then one `##` per FSD layer with its pages, then the tail (`about.md`) |
-| Headings | A page title becomes `###` under its layer; its sections move down two levels |
+| Order | Head (`overview.md`), Contents, Start here (tutorial, concepts), then one `#` per FSD layer with its pages, then the tail (`about.md`) |
+| Headings | A page title becomes `##` under its layer `#`; its sections move down one level, so a guide is `####` and never renders smaller than body text |
 | Links | A link to `page.md` or `page.md#anchor` becomes an anchor inside the README; a link outside the docs set fails the build |
-| Diagrams | Each Mermaid diagram becomes an equivalent table: a sequence becomes Step, From, To and What happens; a flowchart becomes From, To and What is handed over |
+| Diagrams | Each Mermaid diagram becomes an equivalent table: a sequence becomes Step, From, To and What happens; a flowchart becomes From, To and Condition or data. When the page already shows that table, put `<!-- readme: omit-diagram -->` directly above the diagram |
 | Freshness | `node scripts/build-readme.mjs <manifest> --check` fails when the README is out of date |
 
 ## 9 Review before release

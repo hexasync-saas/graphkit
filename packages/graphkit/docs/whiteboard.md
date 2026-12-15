@@ -1,232 +1,551 @@
 # Whiteboard
 
-| Reader need | Outcome |
-| --- | --- |
-| Let users sketch on the graph | Rectangle and freehand annotations stored as graph nodes |
-| Let users erase and lasso-select | An eraser that removes annotations (and, opt-in, graph elements) and a lasso that selects nodes |
-| Hit-test exactly against what is drawn | Host predicates, exact geometry helpers and a geometry worker for costly tests |
+Let users draw notes and sketches on the graph, select nodes with a lasso, and erase annotations or graph elements.
 
-An **annotation** is a node created by the whiteboard (`createWhiteboardAnnotation`). Its style lives in `data.whiteboard.style`.
+| Item | Detail |
+| --- | --- |
+| Use it when | Users mark up a graph with rectangles and freehand strokes, or select and erase with a pen-like gesture |
+| Entry point | `createWorkflowWhiteboard(options)` returns a whiteboard session |
+| Pointer input | `bindWorkflowWhiteboardPointer({ root, session, screenToFlowPosition, onError })` |
+| Drawing | `registerWorkflowWhiteboardRenderers(registry)` draws annotation nodes |
+| Bounded context | [Interaction](concepts.md#bounded-contexts) for gestures, [Presentation](concepts.md#bounded-contexts) for annotation looks |
+| FSD layer | widgets |
+| Related | [Editing](editing.md), [Selection](interaction.md), [Theming](theming.md), [Custom renderers](renderers.md) |
+
+An annotation is an ordinary graph [node](concepts.md#glossary) of type `whiteboard-rectangle` or `whiteboard-freehand`. Its shape and style live in `data.whiteboard`, so saving the graph saves the annotations.
+
+## Guides
+
+### Let users add sticky notes
+
+**Before you start:** you have the `host` and `graph` from the [tutorial](tutorial.md).
+
+1. Register the whiteboard renderers and create the canvas with them.
+
+   ```ts
+   // main.ts
+   import {
+     createWorkflowCanvas,
+     createWorkflowRendererRegistry,
+     registerWorkflowWhiteboardRenderers,
+     type WorkflowCanvasRendererContext,
+   } from '@beehexa/graphkit';
+
+   type Context = WorkflowCanvasRendererContext;
+   const renderers = createWorkflowRendererRegistry<Context>((failure) => {
+     console.error(failure.error);
+   });
+   registerWorkflowWhiteboardRenderers(renderers);
+
+   const canvas = createWorkflowCanvas(host, graph, { renderers });
+   ```
+
+2. Create the whiteboard. Notes get a yellow fill and the label `Note`.
+
+   ```ts
+   // main.ts
+   import { createWorkflowWhiteboard } from '@beehexa/graphkit';
+
+   const whiteboard = createWorkflowWhiteboard({
+     state: canvas.graphState,
+     bounds: (node) =>
+       node.hidden ? null : canvas.getNodeBounds(node.id) ?? null,
+     createId: () => `note-${crypto.randomUUID()}`,
+     annotationLabel: () => 'Note',
+     annotationStyle: () => ({ tone: 'yellow' }),
+     eraserRadius: () => 8 / canvas.getViewport().zoom,
+     request: () => 'accept',
+     confirmErase: () => true,
+   });
+   ```
+
+3. Connect pointer input to the whiteboard.
+
+   ```ts
+   // main.ts
+   import { bindWorkflowWhiteboardPointer } from '@beehexa/graphkit';
+
+   const root = host.querySelector<HTMLElement>('.graphkit-canvas');
+   if (!root) throw new Error('The canvas is not mounted.');
+
+   const pointer = bindWorkflowWhiteboardPointer({
+     root,
+     session: whiteboard,
+     screenToFlowPosition: (point) => canvas.screenToFlowPosition(point),
+     onError: (error) => console.error(error),
+   });
+   ```
+
+4. Add a button that selects the rectangle tool.
+
+   ```ts
+   // main.ts
+   const noteButton = document.createElement('button');
+   noteButton.type = 'button';
+   noteButton.textContent = 'Sticky note';
+   noteButton.onclick = () => whiteboard.setTool('rectangle');
+   document.body.append(noteButton);
+   ```
+
+5. Clean up in this order when you unmount.
+
+   ```ts
+   // main.ts
+   pointer.destroy();
+   whiteboard.dispose();
+   canvas.destroy();
+   ```
+
+**Result:** after a click on **Sticky note**, a drag on the canvas draws a yellow note. The note is a `whiteboard-rectangle` node with the label `Note`.
+
+### Let users sketch, lasso and erase
+
+**Before you start:** you have the `canvas` and `whiteboard` from [Let users add sticky notes](#let-users-add-sticky-notes).
+
+1. Choose a tool. `select` gives the pointer back to the canvas.
+
+   ```ts
+   // main.ts
+   whiteboard.setTool('freehand');
+   ```
+
+2. Show the result of each gesture.
+
+   ```ts
+   // main.ts
+   const stop = whiteboard.subscribe((event) => {
+     if (event.type === 'end' || event.type === 'cancel') {
+       console.log(`${event.tool}: ${event.outcome ?? 'cancelled'}`);
+     }
+   });
+   ```
+
+3. Call `stop()` when you no longer need the messages.
+
+**Result:** `freehand` draws strokes, `lasso` selects the nodes it touches, and `erase` removes annotations under the eraser.
+
+### Let users erase graph nodes and edges
+
+By default the eraser removes annotations only. Opt in to erase other nodes and straight edges, with a confirmation.
+
+**Before you start:** you have the `canvas` from [Let users add sticky notes](#let-users-add-sticky-notes).
+
+1. Create the whiteboard with `canErase` and `graphErase`.
+
+   ```ts
+   // main.ts
+   import { createWorkflowWhiteboard } from '@beehexa/graphkit';
+
+   const whiteboard = createWorkflowWhiteboard({
+     state: canvas.graphState,
+     bounds: (node) =>
+       node.hidden ? null : canvas.getNodeBounds(node.id) ?? null,
+     createId: () => `note-${crypto.randomUUID()}`,
+     eraserRadius: () => 8 / canvas.getViewport().zoom,
+     request: () => 'accept',
+     confirmErase: () => true,
+     canErase: () => true,
+     graphErase: {
+       edgePath: (edge) => {
+         const geometry = canvas.getEdgeRoute(edge.id)?.geometry;
+         if (!geometry?.segments.every((s) => s.type === 'L')) return null;
+         return [geometry.start, ...geometry.segments.map((s) => s.to)];
+       },
+       confirm: ({ nodes, edges }) =>
+         window.confirm(`Erase ${nodes.length} nodes, ${edges.length} edges?`),
+     },
+   });
+   ```
+
+2. Select the eraser.
+
+   ```ts
+   // main.ts
+   whiteboard.setTool('erase');
+   ```
+
+**Result:** the eraser asks once for the full deletion, including connected edges and child nodes. Curved edges stay, because `edgePath` returns `null` for them.
+
+### Let users move freehand points
+
+**Before you start:** you have the `canvas` and `whiteboard` from [Let users add sticky notes](#let-users-add-sticky-notes).
+
+1. Bind the point editor to the canvas.
+
+   ```ts
+   // main.ts
+   import {
+     bindWorkflowFreehandPointEditor,
+     type WhiteboardTool,
+   } from '@beehexa/graphkit';
+
+   const pointEditor = bindWorkflowFreehandPointEditor(canvas, {
+     request: () => 'accept',
+     onError: (error) => console.error(error),
+   });
+   ```
+
+2. Enable it only while no drawing tool is active.
+
+   ```ts
+   // main.ts
+   const chooseTool = (tool: WhiteboardTool) => {
+     whiteboard.setTool(tool);
+     pointEditor.setEnabled(tool === 'select');
+   };
+   ```
+
+3. Destroy the editor before you destroy the canvas.
+
+   ```ts
+   // main.ts
+   pointEditor.destroy();
+   ```
+
+**Result:** each point of a freehand stroke has a handle. Users drag it or move it with the arrow keys.
+
+### Preview what the lasso will select
+
+**Before you start:** you have the `canvas`, `root` and `whiteboard` from [Let users add sticky notes](#let-users-add-sticky-notes).
+
+1. Bind the preview and give it the bounds of each selectable node.
+
+   ```ts
+   // main.ts
+   import { bindWhiteboardLassoPreview } from '@beehexa/graphkit';
+
+   const preview = bindWhiteboardLassoPreview({
+     session: whiteboard,
+     state: canvas.graphState,
+     targets: (snapshot) =>
+       snapshot.nodes.flatMap((node) => {
+         const rect = node.hidden ? undefined : canvas.getNodeBounds(node.id);
+         return rect ? [{ id: node.id, rect }] : [];
+       }),
+     onChange: ({ added, removed }) => {
+       for (const id of added) mark(id, true);
+       for (const id of removed) mark(id, false);
+     },
+   });
+   ```
+
+2. Draw the feedback yourself, for example with an attribute your CSS styles.
+
+   ```ts
+   // main.ts
+   function mark(id: string, on: boolean) {
+     const node = root.querySelector(`[data-node-id="${CSS.escape(id)}"]`);
+     node?.toggleAttribute('data-lasso-preview', on);
+   }
+   ```
+
+3. Call `preview.destroy()` when you unmount.
+
+**Result:** nodes are marked while the lasso moves. The selection itself is decided again when the gesture ends.
+
+### Test curved edges in a worker
+
+Exact hit tests on curves can be slow. Run them in the geometry worker that ships with the package.
+
+**Before you start:** you have the `canvas` from [Let users add sticky notes](#let-users-add-sticky-notes).
+
+1. Serve `@beehexa/graphkit/whiteboard-geometry-worker` with your bundler or asset server. This example serves it at `/workers/`.
+
+   ```ts
+   // edge-hit.ts
+   const createWorker = () =>
+     new Worker('/workers/whiteboard-geometry-worker.js', { type: 'module' });
+   ```
+
+2. Write the edge hit test. Each call creates a fresh worker.
+
+   ```ts
+   // edge-hit.ts
+   import {
+     runWhiteboardHitInWorker,
+     type WhiteboardGeometryWorkerJob,
+     type WhiteboardPoint,
+     type WorkflowCanvasEdge,
+   } from '@beehexa/graphkit';
+
+   export function hitEdgeInWorker(
+     edge: WorkflowCanvasEdge,
+     from: WhiteboardPoint,
+     to: WhiteboardPoint,
+     radius: number,
+     signal: AbortSignal,
+   ): Promise<boolean> {
+     const geometry = canvas.getEdgeRoute(edge.id)?.geometry;
+     if (!geometry) return Promise.resolve(false);
+     const job: WhiteboardGeometryWorkerJob = {
+       type: 'route', from, to, geometry, radius,
+     };
+     return runWhiteboardHitInWorker(createWorker, job, signal);
+   }
+   ```
+
+3. Pass `hitEdgeInWorker` as `graphErase.edgeIntersectsStrokeAsync` in the whiteboard options from [Let users erase graph nodes and edges](#let-users-erase-graph-nodes-and-edges).
+
+**Result:** the eraser hits curved edges along their route, and the page stays responsive. A cancelled gesture terminates the worker.
+
+## How it works
 
 ```mermaid
 sequenceDiagram
-  participant U as User
-  participant W as Whiteboard session
-  participant H as Host
-  participant S as Graph state
-  U->>W: Draw, erase or lasso gesture
-  W->>H: request(plan)
-  H-->>W: accept, reject or defer
-  alt accepted, no apply
-    W->>S: Sync the planned graph
-  else host apply
-    W->>H: apply(plan)
-    H->>S: Commit or propose
-    H-->>W: committed, partial, proposed or cancelled
+  participant User
+  participant Session as Whiteboard session
+  participant App as Your app
+  participant Graph as Graph state
+  User->>Session: Draw, lasso or erase gesture
+  Session->>App: request(plan) with the planned graph
+  App-->>Session: accept, reject or defer
+  alt Accepted and you supplied no apply
+    Session->>Graph: Write the planned graph
+  else You supplied apply
+    Session->>App: apply(plan)
+    App->>Graph: Commit or propose the change
+    App-->>Session: committed, partial, proposed or cancelled
   end
 ```
 
-## Create a whiteboard
+Each gesture becomes one plan: the graph before and the graph after. Your `request` decides whether the plan may run. Graph erasure is different: it uses the graph's prepared deletion and your `confirm`, not `apply`.
 
-```ts
-import { createWorkflowWhiteboard, type WorkflowCanvas } from '@beehexa/graphkit';
+The session never guesses what is visible. Your `bounds`, `edgePath` and hit test callbacks say what the user can see, in graph coordinates.
 
-declare const canvas: WorkflowCanvas;
-let next = 0;
-const whiteboard = createWorkflowWhiteboard({
-  state: canvas.graphState,
-  bounds: node => canvas.getNodeAbsoluteBounds(node.id) ?? null,
-  createId: () => `note-${++next}`,
-  annotationLabel: kind => (kind === 'rectangle' ? 'Box' : 'Sketch'),
-  annotationStyle: () => ({ tone: 'blue', strokeWidth: 2 }),
-  request: () => 'accept',
-  confirmErase: async () => true,
-});
-console.log(whiteboard.getAnnotationStyle());
-```
+## Reference
 
-| Option | Use |
+### Whiteboard options
+
+| Option | Default | Use |
+| --- | --- | --- |
+| `state` | Required | The graph state, usually `canvas.graphState` |
+| `bounds(node)` | Required | Graph-space bounds of a visible, hit-testable node. `null` leaves out hidden or offscreen nodes |
+| `createId()` | Required | A unique ID for a new annotation |
+| `request(plan)` | Required | Returns `'accept'`, `'reject'` or `'defer'` for each gesture |
+| `confirmErase(nodes, signal)` | Required | Confirms erasing annotations. Returns a boolean or a promise |
+| `apply(plan)` | Library writes the graph | Your own commit of accepted path edits |
+| `transact(operation)` | None | Wraps one commit in your history. Must run `operation` once, synchronously |
+| `annotationLabel(kind)` | `Rectangle annotation`, `Freehand annotation` | Stored label of a new annotation. Must be non-empty |
+| `annotationStyle(kind)` | Brand tokens | Brush style, read when a gesture starts. See [annotations](#annotations) |
+| `canErase(node)` | Annotations only | Return `true` to allow erasing another node |
+| `graphErase` | Off | Erasing nodes and edges. See [graph erase](#graph-erase) |
+| `lassoMode` | `'partial'` | `'partial'` selects touched nodes, `'full'` only enclosed nodes |
+| `eraserRadius()` | `0` | Eraser radius in graph units. Recompute it from the zoom |
+| `annotationStrokeRadius(node)` | `0` | Half the stroke width in graph units. See [eraser](#eraser) |
+| `annotationIntersectsStroke`, `annotationIntersectsStrokeAsync` | Built-in test | Your annotation hit test |
+| `onLateError(error)` | Thrown later | Errors from your work that fails after cancellation |
+
+### Session methods
+
+| Method | Use |
 | --- | --- |
-| `state` | The graph state |
-| `bounds(node)` | Graph-space bounds of visible, hit-testable nodes; `null` excludes hidden or offscreen nodes |
-| `createId()` | ID of a new annotation |
-| `request(plan)` | Accept, reject or defer each gesture |
-| `apply(plan)` | Own how accepted path edits are committed |
-| `transact(operation)` | Wrap one commit in your history; must run synchronously |
-| `confirmErase(nodes, signal)` | Confirm erasing nodes |
-| `annotationLabel(kind)` | Persisted label of a new annotation |
-| `annotationStyle(kind)` | Brush style snapshot at gesture start |
-| `canErase(node)` | Opt-in erasing of non-annotation nodes |
-| `graphErase` | Opt-in erasing of graph elements |
-| `lassoMode` | `'full'` or `'partial'` |
-| `eraserRadius()` | Eraser radius in graph space; update it when the viewport changes |
-| `annotationStrokeRadius(node)` | Half-width of an annotation stroke |
-| `annotationIntersectsStroke`, `annotationIntersectsStrokeAsync` | Custom annotation hit tests |
-| `onLateError(error)` | Errors from host work that rejects after cancellation |
+| `getTool()`, `setTool(tool)` | `'select'`, `'lasso'`, `'erase'`, `'freehand'` or `'rectangle'`. Changing the tool cancels a gesture |
+| `begin(point, { additive })`, `move(point)`, `end(point?)` | Drive a gesture from code. `begin` returns `false` for `select` |
+| `cancel()` | Cancels the current gesture |
+| `getState()` | The current gesture, or `null` |
+| `getAnnotationStyle()` | The style captured when the current gesture started |
+| `subscribe(listener)` | `start`, `progress`, `end` and `cancel` events with tool, point and outcome. Returns an unsubscribe function |
+| `dispose()` | Ends the session |
 
-## Gestures and commits
+### Apply results
 
-| `apply` result | Meaning |
+| Result | Meaning |
 | --- | --- |
-| `committed` | The full graph matches the plan |
-| `partial` | The graph holds a proper subset of the planned record changes and no unrelated changes |
-| `proposed` | Awaiting the host |
-| `cancelled` | Unchanged |
-
-- Without `apply`, accepting a path edit authorizes the library to sync the graph, including controlled collections.
-- The plan passed to `apply` is detached; do not keep it as live graph state.
-- Invalid results throw. Side effects you already performed cannot be rolled back by this check.
-- `transact` can record committed or partial changes in your history.
-- Graph erasure uses its prepared deletion transaction and does not call `apply`.
-
-### Ending a session
-
-- `end()` resolves `cancelled` promptly when the session is cancelled or disposed, even if host confirmation ignores its abort signal.
-- Check that signal before committing async work; cancellation cannot roll back host side effects.
-- Unexpected errors from cancelled host work go to `onLateError` while the session is alive, or surface asynchronously when no handler exists.
-
-## Annotations
-
-| Topic | Rule |
-| --- | --- |
-| Labels | `annotationLabel(kind)` chooses the persisted label of a new rectangle or freehand node. Without it labels are English. It must return a non-empty string |
-| Style | `annotationStyle(kind)` snapshots a palette tone (`blue`, `red`, `green` or `yellow`) and a positive finite `strokeWidth` in screen pixels when drawing starts. Without a style, the brand tokens apply |
-| Theme | Built-in renderers resolve tone roles through CSS variables, so theme changes never rewrite graph data |
-| Edits | Update `data.whiteboard.style` through your normal graph proposal and history transaction |
-| Retired tones | A stored annotation with a tone outside `WHITEBOARD_TONES` is rejected as `Invalid annotation tone.` |
-
-The browser demo offers labelled tone and width controls.
-
-### Freehand point editing
-
-`bindWorkflowFreehandPointEditor` exposes editable point handles on freehand annotations.
-
-- The host supplies the edit decision and may wrap commits in a history transaction.
-- Disable the binding when another whiteboard tool is active, and destroy it before destroying the canvas.
-- It uses the canvas geometry policy and current measured bounds, and supports pointer and arrow-key movement.
-- Each point is a 14 px visual dot with a separate screen-space target: at least 24 px for mouse and 44 px for coarse pointers. Targets update with zoom and pointer capability. Target tokens accept `px` and `rem`; other CSS expressions use the Beehexa defaults.
-- `pointLabel(node, index)` localizes each point's accessible name; `index` is zero-based. Call `setPointLabel(formatter)` after a locale change, or omit the formatter to restore English. Labels follow node updates without remounting the focused control.
-
-## Lasso
-
-- Full lasso selection uses even-odd polygon coverage and includes boundary contact. Retraced segments cancel by parity.
-- Geometry uses JavaScript floating-point numbers. Extremely close or nearly collinear segments can be numerically indistinguishable, especially across extreme coordinate scales.
-
-### Lasso preview
-
-`bindWhiteboardLassoPreview` reports temporary membership as added and removed IDs without changing selection or deciding the commit.
-
-- The host supplies target bounds through a separate `targets` callback and draws the feedback. It does not replace final gesture validation.
-- Partial mode keeps an incremental interval index.
-- Full mode runs at most one evaluation per animation frame when available, but each costs O(N × P²) for N targets and P polygon points.
-- Preview may stay visible while an async commit or confirmation is pending. Pending frames and feedback are discarded on cancellation, graph changes, gesture end or disposal.
-
-## Eraser
-
-### Erase annotations
-
-| Topic | Rule |
-| --- | --- |
-| Thick strokes | `annotationStrokeRadius(node)` is the stroke half-width in graph units, for example screen stroke width divided by twice the zoom when there are no other transforms. It defaults to zero and is added to `eraserRadius` |
-| Single-point freehand | Also has a scaled circle interior, so the half-width alone is not exact after arbitrary resizing or transforms |
-| Custom geometry | `annotationIntersectsStroke(node, from, to, radius, bounds)` replaces the built-in test and must return a boolean synchronously |
-| Coordinates | `from`, `to`, `radius` and `bounds` are in graph coordinates; `radius` is the eraser radius only, so account for the visible shape, transform and stroke width yourself |
-| Precedence | `annotationStrokeRadius` is not used while the override is present |
-| Data | The callback gets detached graph data; opaque host objects keep their identity |
-| Graph changes | A gesture is cancelled if the graph changes during the callback |
-| Preview consistency | Call the same predicate from the matching target's `intersects` in `bindWhiteboardErasePreview`. Preview and final deletion call it separately, so changing host geometry can change the final selection |
-
-- Built-in freehand erase and the playground preview use `whiteboardEraserHitsPath`. It reads each point once in `from`, `to`, path order, validates the whole path, and tests with exact integer arithmetic after a bounding-box rejection. Getter values are captured once per occurrence.
-
-`whiteboardEraserHitsFilledEllipse(from, to, ellipse, radius)` is an opt-in exact test for an authoritative filled, unclipped ellipse, used inside your predicate.
+| `committed` | The graph matches the plan |
+| `partial` | The graph holds part of the planned changes and nothing else |
+| `proposed` | Waiting for your app |
+| `cancelled` | The graph did not change |
 
 | Rule | Detail |
 | --- | --- |
-| Coordinates | Centre, non-singular unit-circle axis vectors, optional isotropic stroke radius and eraser coordinates share one space |
-| Host duties | Resolve paint, visibility, clipping and transforms, including non-uniform screen-space stroke transforms |
-| Arithmetic | Finite numbers are exact values. The operation count is constant; exact arithmetic cost depends on the values |
-| Scope | It does not infer browser rendering or replace the default annotation test |
+| Without `apply` | Accepting a path edit lets the library write the graph, including controlled collections |
+| The plan | Detached. Do not keep it as live graph state |
+| History | `transact` can record committed or partial changes |
+| `end()` | Resolves `cancelled` at once when the session is cancelled or disposed, even if your confirmation ignores its signal |
+| Async work | Check the signal before you commit. Cancellation cannot undo side effects you already made |
 
+### Annotations
 
-### Erase graph elements
+| Topic | Rule |
+| --- | --- |
+| Style | `{ tone, strokeWidth }`. `tone` is one of `WHITEBOARD_TONES`: `blue`, `red`, `green`, `yellow` |
+| Stroke width | Screen pixels, positive and finite |
+| Theme | Renderers read tone colours from CSS variables, so a theme change never rewrites graph data |
+| Edits | Change `data.whiteboard.style` through your normal graph proposal and history transaction |
+| Data | `createWhiteboardAnnotation(kind, points)` gives the box and the points relative to it |
 
-`graphErase` opts into erasing nodes and edges.
+### Freehand point editor
+
+`bindWorkflowFreehandPointEditor(canvas, options)` shows handles for the points of freehand annotations.
+
+| Option or method | Use |
+| --- | --- |
+| `request(plan)` | Accepts, rejects or defers each point edit |
+| `transact(operation)` | Wraps the commit in your history |
+| `onOutcome(outcome)`, `onError(error)` | Reports each edit and each failure |
+| `pointLabel(node, index)` | Accessible name of a point. `index` starts at zero. Default: English |
+| `setPointLabel(formatter?)` | Changes the names after a locale change. No argument restores English |
+| `setEnabled(enabled)`, `destroy()` | Turns the handles on or off, and removes them |
+
+| Rule | Detail |
+| --- | --- |
+| Geometry | Uses the canvas geometry policy and the current measured bounds |
+| Input | Pointer drag and arrow keys |
+| Size | A 14 px dot with a separate target of at least 24 px for a mouse and 44 px for touch. Targets follow zoom and pointer type |
+| Tokens | Target tokens accept `px` and `rem`. Other CSS expressions use the Beehexa defaults |
+| Labels | Follow node updates without remounting the focused control |
+
+### Lasso
+
+| Rule | Detail |
+| --- | --- |
+| Full mode | Uses even-odd polygon coverage and counts contact with the boundary. Retraced segments cancel each other |
+| Preview | `bindWhiteboardLassoPreview` reports added and removed IDs. It never changes the selection |
+| Preview mode | `mode: 'partial'` by default, with an incremental interval index |
+| Preview frames | At most one full-mode evaluation per animation frame when frames are available. `frame` overrides scheduling |
+| Preview lifetime | Discarded on cancellation, graph change, gesture end or destroy. It may stay while a commit is pending |
+
+### Eraser
+
+| Topic | Rule |
+| --- | --- |
+| Thick strokes | `annotationStrokeRadius(node)` is added to `eraserRadius`. For example: stroke width divided by twice the zoom |
+| Single-point strokes | Also have a scaled circle inside, so the half-width alone is not exact after a resize or transform |
+| Your test | `annotationIntersectsStroke(node, from, to, radius, bounds)` replaces the built-in test. It returns a boolean synchronously |
+| Coordinates | `from`, `to`, `radius` and `bounds` are graph coordinates. `radius` is only the eraser, so add stroke width yourself |
+| Precedence | `annotationStrokeRadius` is ignored while your test is present |
+| Data | Your test gets a copy of the graph data. Opaque objects keep their identity |
+| Preview | `bindWhiteboardErasePreview` takes the same test in each target's `intersects` |
+| Built-in freehand test | `whiteboardEraserHitsPath` reads each point once, validates the path, then tests with exact integer arithmetic |
+| Rectangle test | `whiteboardEraserHitsRect(from, to, rect, radius)` |
+| Ellipse test | `whiteboardEraserHitsFilledEllipse(from, to, ellipse, radius)` for a filled, unclipped ellipse inside your test |
+
+| Ellipse field | Meaning |
+| --- | --- |
+| `center` | The centre |
+| `axisX`, `axisY` | Columns of a non-singular transform from the unit circle |
+| `strokeRadius` | Optional radius of an even stroke. Default `0` |
+
+All ellipse inputs share one coordinate space. You resolve paint, visibility, clipping and transforms, including non-uniform stroke transforms. The step count is fixed, but exact arithmetic cost depends on the values.
+
+### Graph erase
 
 | Field | Use |
 | --- | --- |
 | `edgePath(edge)` | A graph-space polyline for a visible edge, or `null` |
-| `edgeIntersectsStroke(edge, from, to, radius)` | Host hit test for custom geometry |
-| `edgeIntersectsStrokeAsync(…, signal)` | Async override; wins over the sync callback |
-| `confirm(selection, signal)` | Confirm the complete node and edge deletion |
+| `edgeIntersectsStroke(edge, from, to, radius)` | Your hit test for custom edge geometry |
+| `edgeIntersectsStrokeAsync(edge, from, to, radius, signal)` | Async test. Wins over the sync test |
+| `confirm(selection, signal)` | Confirms the complete node and edge deletion |
 
-- Graph-state deletion hooks, protected elements and controlled ownership still apply. `partial` means only part of a controlled deletion was committed locally.
-- Supply geometry that matches the visible edge. Bézier routes and custom SVG paths are not converted into exact eraser tests automatically.
-- The playground demonstrates straight edges, with confirmation and undo.
+Deletion hooks, protected elements and controlled ownership still apply. `partial` means only part of a controlled deletion was committed locally.
 
 ### Async hit tests and workers
 
-- `annotationIntersectsStrokeAsync` and `graphErase.edgeIntersectsStrokeAsync` take precedence over their sync versions and receive an `AbortSignal`.
-- Final deletion waits for the result and cancels if the graph changes or the gesture is cancelled.
-- Preview targets can add `intersectsAsync` beside the required sync `intersects`; the async callback wins, and the preview's `onError` reports async failures. Use the same geometry and radius in preview and final callbacks.
-- `runWhiteboardHitInWorker(factory, job, signal)` runs a test in a dedicated host-created worker. The worker gets `job` and replies `{ hit: boolean }`; it is terminated after completion or cancellation. You own the worker script and bundler setup.
-- The ellipse helper is synchronous exact arithmetic; run it in a worker when you need cancellation during a costly test.
+| Rule | Detail |
+| --- | --- |
+| Precedence | `annotationIntersectsStrokeAsync` and `edgeIntersectsStrokeAsync` win over their sync versions and receive an `AbortSignal` |
+| Final deletion | Waits for the result. It cancels when the graph changes or the gesture is cancelled |
+| Preview | A target can add `intersectsAsync` next to `intersects`. Its errors go to the preview's `onError` |
+| Same geometry | Use the same geometry and radius in the preview and the final test |
+| `runWhiteboardHitInWorker(factory, job, signal)` | Posts `job` to a new worker, which replies `{ hit: boolean }`. The worker is terminated after the reply or on abort |
 
 ### Attested edge hits
 
-`createWhiteboardAttestedEdgeHit` adapts host evidence of the complete edge geometry and paint to `edgeIntersectsStrokeAsync`.
+`createWhiteboardAttestedEdgeHit(options)` turns your evidence about an edge's geometry and paint into an `edgeIntersectsStrokeAsync` test.
 
-| Input | Meaning |
+| Option | Meaning |
 | --- | --- |
-| Version token | Immutable; change it on every geometry, CSS, viewport or envelope change that affects the evidence |
-| Snapshot | Optional paint data and a graph-space envelope enclosing all rendered paint, including markers. Do not mutate it |
-| Baseline | An authoritative test such as centreline and markers |
-| Native check | Optional positive check |
+| `version(edge)` | A token that changes whenever geometry, CSS, viewport or envelope changes |
+| `capture(edge)` | `{ version, envelope?, paint? }`, or `null` when you cannot attest the edge. Do not mutate it |
+| `baseline(...)` | Your authoritative test, such as centreline and markers |
+| `paint(...)` | Runs only on paint you attest, for example as a worker job |
+| `nativePositive(...)` | Optional check that can only prove a hit |
+| `onLateError(error)` | Errors after abort |
 
-- A brush outside an attested envelope is a proven miss after the baseline. A near brush needs your attested paint callback.
-- Without enough evidence the adapter rejects with `WhiteboardEdgePaintUnresolvedError` instead of claiming a miss.
-- CSS serialization alone is not an attestation. Abort propagates; handle late errors with `onLateError`.
+A brush outside the attested envelope is a proven miss after the baseline. A brush near the edge needs your `paint` test. CSS text alone is not an attestation.
 
-## Geometry worker
+### Geometry worker
 
-The package ships a module worker entry: `@beehexa/graphkit/whiteboard-geometry-worker`. Configure its URL with your bundler or asset server and create a fresh module worker for each `runWhiteboardHitInWorker` call. Type the job you post with `WhiteboardGeometryWorkerJob`.
+The package entry `@beehexa/graphkit/whiteboard-geometry-worker` is a module worker. Create a fresh worker for each `runWhiteboardHitInWorker` call, and type its job with `WhiteboardGeometryWorkerJob`. The worker treats finite numbers as exact values.
 
 | Job `type` | Input |
 | --- | --- |
-| `route` | `from`, `to`, a graph-space `geometry` of L, Q and C segments, a non-negative graph-space `radius`, and an optional non-negative `strokeRadius` added exactly without overflow |
-| `ellipse` | An authoritative filled ellipse |
+| `route` | `from`, `to`, a graph-space `geometry` of L, Q and C segments, a non-negative `radius`, and an optional non-negative `strokeRadius` |
+| `ellipse` | `from`, `to`, an `ellipse` and a `radius` |
 
 ### Route stroke modes
 
 | `strokeMode` | Geometry |
 | --- | --- |
-| `round` (default) | The whole eraser segment against the expanded route centreline, including tangency |
-| `axis-butt` | One axis-aligned L segment: centreline hit plus the solid butt-capped stroke rectangle |
-| `axis-dash` with `dash: { length, gap, offset }` | One axis-aligned L segment: an ideal two-value butt-capped dash for a point or swept brush; checks at most two neighbouring dashes with exact integers |
-| `axis-dash-point` | The earlier point-brush dash mode |
-| `axis-round-dash`, `rational-round-dash` | Two-value round-capped dashes, including zero-length dots, on axis-aligned and other lines. The axis mode includes the zero-length route when its initial phase paints it |
-| `axis-square-dash`, `line-square-dash` | Square-capped dashes and dots on an axis-aligned or any line |
-| `axis-pattern-butt`, `axis-pattern-round`, `axis-pattern-square` | Axis-aligned line with `dashPattern: { values, offset }`: any non-empty non-negative list. Odd lists repeat, zero-length round dashes form dots, an all-zero list is solid |
-| `line-pattern-butt`, `line-pattern-round`, `line-pattern-square` | The same contract on any line orientation |
-| `rational-dash` | One non-axis-aligned line: exact rotated integers for dyadic lengths, exact quadratic algebraic arithmetic for irrational lengths |
+| `round` (default) | The whole eraser segment against the widened route centreline, tangency included |
+| `axis-butt` | One axis-aligned L segment: the centreline plus the solid butt-capped stroke rectangle |
+| `axis-dash` | One axis-aligned L segment with `dash: { length, gap, offset }`. Checks at most two neighbouring dashes |
+| `axis-dash-point` | The earlier dash mode for a point brush |
+| `axis-round-dash`, `rational-round-dash` | Round-capped dashes and zero-length dots, on axis-aligned and other lines |
+| `axis-square-dash`, `line-square-dash` | Square-capped dashes and dots on an axis-aligned line or any line |
+| `axis-pattern-butt`, `axis-pattern-round`, `axis-pattern-square` | Axis-aligned line with `dashPattern: { values, offset }` |
+| `line-pattern-butt`, `line-pattern-round`, `line-pattern-square` | The same pattern rules on a line of any direction |
+| `rational-dash` | One non-axis-aligned line, exact for dyadic and irrational lengths |
 
-- Pattern modes inspect at most two candidate dashes per pattern entry and sum in exact integer arithmetic.
-- A zero-length dash paints no butt-capped stroke. For two-value modes, an all-zero pattern is rejected; resolve it as solid yourself.
+| Pattern rule | Detail |
+| --- | --- |
+| `values` | Any non-empty, non-negative list. An odd list repeats |
+| Zero-length dashes | Round caps draw dots. Butt caps draw nothing |
+| All zeros | A pattern mode draws a solid line. A two-value mode rejects it; resolve it as solid yourself |
+| Cost | At most two candidate dashes per pattern entry, summed with exact integers |
 
 ### End markers
 
+Select at most one marker option per job.
+
 | Option | Geometry |
 | --- | --- |
-| `axisDefaultEndMarkerStrokeWidth` | A non-zero axis-aligned L segment: the filled triangle of the default end marker (fixed 7×7 viewport, 10×10 viewBox, reference 9 5, stroke-width units, auto orientation) |
-| `axisDefaultEndMarkerOutline: true` | Also the exact clipped outline, only when it is the verified solid one-unit miter stroke with miter limit at least 3 and the default viewport clip |
-| `orientedDefaultEndMarkerStrokeWidth`, `orientedDefaultEndMarkerOutline` | Any L, Q or C route, including a moveto-only route, using the SVG terminal tangent (including zero-length segments) with exact algebraic arithmetic |
-| `orientedExplicitEndMarker: { edgeStrokeWidth, closed }` | An attested end arrow with `viewBox="-10 -10 20 20"`, `refX=refY=0`, uniform scale, auto or certified cardinal orientation and a solid round 1-unit stroke. Optional `size` (smaller viewport dimension, default 7), `units` (`strokeWidth` default, or `userSpaceOnUse`), `direction` (0, 90, 180 or 270; omitted uses the route tangent). Checks the swept brush against the open stroke, or the closed stroke and fill |
+| `axisDefaultEndMarkerStrokeWidth` | Non-zero axis-aligned L segment: the filled triangle of a 7×7 marker, viewBox `0 0 10 10`, ref `9 5`, stroke-width units |
+| `axisDefaultEndMarkerOutline: true` | Also the clipped outline of a solid one-unit miter stroke with miter limit 3 or more |
+| `orientedDefaultEndMarkerStrokeWidth`, `orientedDefaultEndMarkerOutline` | The same marker on any L, Q or C route, using the SVG end tangent |
+| `orientedExplicitEndMarker` | An end arrow with viewBox `-10 -10 20 20`, ref `0 0`, a solid round 1-unit stroke. See below |
 
-- Select only one marker option per job.
-- Verify the actual SVG geometry, marker paint and transforms before opting in. Non-uniform aspect ratios, other orientations and other marker styles need a different test.
+| `orientedExplicitEndMarker` field | Meaning |
+| --- | --- |
+| `edgeStrokeWidth`, `closed` | Required. `closed` tests the closed stroke and fill; otherwise the open stroke |
+| `size` | The smaller viewport dimension. Default `7` |
+| `units` | `'strokeWidth'` (default) or `'userSpaceOnUse'` |
+| `direction` | `0`, `90`, `180` or `270`. Omitted: the route tangent |
 
-### Worker limits
+## Limits and errors
 
-- Finite input numbers are treated as exact dyadics.
-- You resolve the actual stroke width and choose geometry for caps, dashes, markers, clipping and custom renderers; the worker infers none of them.
-- The route test uses an exact bounding-box rejection and degree-bounded root isolation per segment; cost depends on numeric values.
-- Terminating the worker cancels without blocking the UI. No graph-size limit is imposed.
+### Gestures and data
+
+| Condition | Result | What to do |
+| --- | --- | --- |
+| `createId` returns an empty or existing ID | Throws `Whiteboard annotation ID must be unique.` | Return a new ID each time |
+| `annotationLabel` returns an empty string | Throws `TypeError` | Return a non-empty label |
+| A tone outside `WHITEBOARD_TONES` | Throws `Invalid annotation tone.` | Use `blue`, `red`, `green` or `yellow` |
+| A stroke width that is not positive and finite | Throws `TypeError` | Pass a positive number of pixels |
+| `eraserRadius` returns a negative or non-finite number | Throws `Invalid eraser radius.` | Return zero or more |
+| `apply` returns another value, or a result that does not match the graph | Throws | Return the outcome that matches what you did. Side effects you made are not undone |
+| `transact` does not run its operation exactly once, synchronously | Throws | Call `operation()` once and return its result |
+| The graph changes during a request, commit or hit test | The gesture is cancelled | Draw again |
+| A lasso with very close or nearly collinear segments | Can be numerically indistinguishable | Expect floating-point limits at extreme scales |
+| Full-mode lasso preview | Can cost O(N × P²) for N targets and P points in the worst case | Prefer `partial` mode for large graphs |
+| Preview and final tests use host geometry that changes | The final selection can differ from the preview | Use the same predicate and geometry in both |
+
+### Edges and the worker
+
+| Condition | Result | What to do |
+| --- | --- | --- |
+| A Bézier route or custom SVG path | Not converted into an exact test | Supply `edgePath`, your own test or the worker |
+| Not enough evidence for an attested edge | Rejects with `WhiteboardEdgePaintUnresolvedError` | Attest the paint, or treat the edge as not erasable |
+| Caps, dashes, markers, clipping or custom renderers | The worker infers none of them | Resolve the stroke and choose the mode yourself |
+| The default marker options | Model a 7×7 marker with viewBox `0 0 10 10` | Check the actual SVG marker, paint and transforms before you opt in |
+| Other marker styles, orientations or non-uniform aspect ratios | Not covered | Write a different test |
+| Very large or detailed inputs | Cost depends on the numbers; no graph-size limit applies | Run the test in a worker so it can be cancelled |
+| The worker is terminated | The test is cancelled without blocking the UI | Nothing |
+| The ellipse helper in a costly case | Runs synchronously | Run it in a worker when you need cancellation |
+
+## Related
+
+- [Editing](editing.md): undo history and other graph edits.
+- [Selection and interaction](interaction.md): selection, pointer input and keyboard.
+- [Theming](theming.md): the tone colours of annotations.
+- [Custom renderers](renderers.md): the renderer registry used by annotations.
