@@ -51,6 +51,8 @@ try {
   const restored = await evaluate('window.fixture.read()'); for (const key of keys) assert.equal(restored[key], tokens0[key], `${key} restored`);
 
   // Item 2: hidden dock actions leave the tab order; fullscreen and export are mounted in Chromium.
+  const font = await evaluate('window.fixture.traceFont()'); if (process.env.DEBUG) console.log(JSON.stringify(font));
+  assert.equal(font.bar, font.label, 'the trace bar uses the beehexa.design label font'); assert.notEqual(font.bar, font.page, 'the trace bar does not inherit the host page font');
   assert.deepEqual(await evaluate('window.fixture.dock()'), ['hidden', 'shown', 'shown', 'shown']);
   assert.notEqual(await evaluate("window.fixture.focusAction('resetView')"), 'resetView', 'a button hidden at creation cannot take focus');
   await evaluate("window.fixture.canvas.setControlsPolicy({ showResetView: true, showFullscreen: false })");

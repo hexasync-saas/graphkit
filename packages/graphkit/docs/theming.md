@@ -389,6 +389,7 @@ Find also reads the focus variables. It uses `:focus-within`, so its focus cue s
 | Trace bar controls | `--graphkit-trace-bar-control-radius`, `--graphkit-trace-bar-control-height`, `--graphkit-trace-bar-accent` |
 | Segmented control | `--graphkit-segment-gap`, `--graphkit-segment-padding`, `--graphkit-segment-item-padding` |
 | Segment colours | `--graphkit-segment-fg`, `--graphkit-segment-on-bg` (the selected direction), `--graphkit-segment-on-shadow` |
+| Font | The bar uses `--bh-font-label-default`, like Find, not the host page font. `--graphkit-chrome-font-size` still sets the size |
 | Shared | `--graphkit-chrome-font-size`, `--graphkit-control-font-weight`, the shared chrome colours and the focus variables |
 
 #### Detail panel

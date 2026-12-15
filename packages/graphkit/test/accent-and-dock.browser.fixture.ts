@@ -50,6 +50,12 @@ const mix = (color: string) => probe(root, 'background-color', `color-mix(in srg
 const dock = () => ['resetView', 'relayout', 'fullscreen', 'exportPng'].map(name => { const button = canvasHost.querySelector<HTMLElement>(`[data-workflow-viewer-action="${name}"]`); return button ? button.hidden ? 'hidden' : 'shown' : 'absent'; });
 const focusAction = (name: string) => { canvasHost.querySelector<HTMLElement>(`[data-workflow-viewer-action="${name}"]`)!.focus(); return document.activeElement?.getAttribute('data-workflow-viewer-action') ?? document.activeElement?.className ?? null; };
 const motion = () => ({ still: getComputedStyle(q('[data-edge-id="moving"]', staticHost)).animationName, pauseHidden: q<HTMLButtonElement>('[data-workflow-animation-pause]', staticHost).hidden, moving: getComputedStyle(q('[data-edge-id="rest"]', canvasHost)).animationName });
+/** The trace bar font against the beehexa.design label font and the host page font. */
+const traceFont = () => {
+  const label = document.createElement('span'); label.style.font = 'var(--bh-font-label-default)'; traceHost.append(label);
+  const result = { bar: getComputedStyle(traceHost.firstElementChild!).fontFamily, label: getComputedStyle(label).fontFamily, page: getComputedStyle(document.body).fontFamily };
+  label.remove(); return result;
+};
 /** Count export pixels close to an RGB colour. */
 const exported = async (rgb: [number, number, number]) => {
   const bitmap = await createImageBitmap(await canvas.exportPng());
@@ -58,5 +64,5 @@ const exported = async (rgb: [number, number, number]) => {
   let count = 0; for (let index = 0; index < data.length; index += 4) if (Math.abs(data[index]! - rgb[0]) < 12 && Math.abs(data[index + 1]! - rgb[1]) < 12 && Math.abs(data[index + 2]! - rgb[2]) < 12 && data[index + 3]! > 200) count++;
   return count;
 };
-Object.assign(window, { fixture: { read, tokens, mix, dock, focusAction, motion, exported, canvas, set: (name: string, value: string) => host.style.setProperty(name, value), unset: (name: string) => host.style.removeProperty(name), contrast: (on: boolean) => { if (on) host.dataset.bhContrast = 'high'; else delete host.dataset.bhContrast; }, destroy: () => { canvas.destroy(); still.destroy(); minimap.destroy(); } } });
+Object.assign(window, { fixture: { read, tokens, traceFont, mix, dock, focusAction, motion, exported, canvas, set: (name: string, value: string) => host.style.setProperty(name, value), unset: (name: string) => host.style.removeProperty(name), contrast: (on: boolean) => { if (on) host.dataset.bhContrast = 'high'; else delete host.dataset.bhContrast; }, destroy: () => { canvas.destroy(); still.destroy(); minimap.destroy(); } } });
 document.querySelector('#result')!.textContent = 'ready';
