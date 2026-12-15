@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { inspectPackage, stylesheetEntrypoints } from '../check-package-payloads.mjs';
+import { inspectPackage, literalFileEntries, stylesheetEntrypoints } from '../check-package-payloads.mjs';
 import { packedManifest, tree } from './helpers.mjs';
 
 const files = { LICENSE: 'Licence text\n', 'README.md': '# readme\n', 'dist/index.js': '', 'dist/index.d.ts': '' };
@@ -54,4 +54,13 @@ test('a draft licence is a warning here, not a payload failure', () => {
 
 test('stylesheet subpaths are the attw exclusions', () => {
   assert.deepEqual(stylesheetEntrypoints({ exports: { '.': {}, './theme.css': './dist/theme.css', './package.json': './package.json' } }), ['./theme.css']);
+});
+
+test('a literal files entry missing from the tarball is reported; present files and folders pass', () => {
+  const manifest = packedManifest('@beehexa/graphkit', '2612.14.1', { files: ['dist', 'LICENSE', 'README.md', 'MIGRATION.md', 'docs/', 'dist/*.css'] });
+  const missing = inspectPackage(tree({ ...files, 'package.json': manifest }), { siblings, version: '2612.14.1' }).problems;
+  assert.deepEqual(missing, ['files entry MIGRATION.md is not in the tarball.', 'files entry docs is not in the tarball.']);
+  const present = inspectPackage(tree({ ...files, 'MIGRATION.md': '# migration\n', 'docs/README.md': '# docs\n', 'package.json': manifest }), { siblings, version: '2612.14.1' }).problems;
+  assert.deepEqual(present, []);
+  assert.deepEqual(literalFileEntries(manifest), ['dist', 'LICENSE', 'README.md', 'MIGRATION.md', 'docs']);
 });

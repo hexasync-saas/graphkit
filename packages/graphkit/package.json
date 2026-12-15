@@ -44,7 +44,8 @@
     "LICENSE",
     "README.md",
     "MIGRATION.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "docs"
   ],
   "scripts": {
     "build": "yarn run -T tsc -p tsconfig.build.json && node -e \"require('node:fs').cpSync('styles','dist',{recursive:true})\"",

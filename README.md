@@ -1,26 +1,23 @@
 # graphkit
 
-graphkit is a framework-free canvas for graphs and workflows. It draws nodes,
-groups and edges with the DOM and SVG, routes edges around obstacles, and
-supports selection, history, clipboard, search, minimap, PNG export and a
-whiteboard layer. Its default look follows beehexa.design, and a host can
-override every colour, renderer and CSS variable.
+**A framework-free DOM and SVG canvas for node-and-edge graphs, with thin Vue and React bindings.** It routes edges around nodes, lays graphs out, supports selection, history, clipboard, find, trace, minimap, whiteboard and PNG export, and draws the beehexa.design look out of the box. A host can override every colour, renderer and CSS variable.
 
-| Package | What it gives you |
-| --- | --- |
-| [`@beehexa/graphkit`](packages/graphkit) | The canvas core: `createWorkflowCanvas`, layout, routing, renderers and `theme.css` |
-| [`@beehexa/graphkit.vue`](packages/graphkit.vue) | A thin Vue 3 binding: `GraphkitCanvas`, `useGraphkit`, `createVueRenderer` |
-| [`@beehexa/graphkit.react`](packages/graphkit.react) | A thin React 18/19 binding: `GraphkitCanvas`, `useGraphkit`, `createReactRenderer` |
+## Packages
+
+| Package | What it is for | Main exports | Docs |
+| --- | --- | --- | --- |
+| [`@beehexa/graphkit`](packages/graphkit) | The canvas core, usable from any page or framework | `createWorkflowCanvas`, layouts, routing, renderers, `theme.css` | [README](packages/graphkit/README.md), [capability docs](packages/graphkit/docs/README.md) |
+| [`@beehexa/graphkit.vue`](packages/graphkit.vue) | Use the canvas in Vue 3 | `GraphkitCanvas`, `useGraphkit`, `createVueRenderer` | [README](packages/graphkit.vue/README.md) |
+| [`@beehexa/graphkit.react`](packages/graphkit.react) | Use the canvas in React 18 or 19 | `GraphkitCanvas`, `useGraphkit`, `createReactRenderer` | [README](packages/graphkit.react/README.md) |
+
+```mermaid
+flowchart LR
+  V["@beehexa/graphkit.vue"] --> C["@beehexa/graphkit"]
+  R["@beehexa/graphkit.react"] --> C
+  C --> T["@beehexa/design-tokens"]
+```
 
 ## Quick start
-
-Every host imports `@beehexa/graphkit/theme.css` once. It loads the Beehexa
-design tokens, and with no other styling option the canvas draws the
-beehexa.design look: an icon control dock, cards with an icon tile and kind
-line, brand-blue edges and pill edge labels, in light, dark and high contrast.
-Give the canvas container an explicit height.
-
-### Vanilla
 
 ```sh
 npm install @beehexa/graphkit
@@ -37,86 +34,58 @@ const canvas = createWorkflowCanvas(document.getElementById('canvas')!, {
   ],
   edges: [{ id: 'a-b', source: 'a', target: 'b' }],
 });
+canvas.fitView();
 ```
 
-### Vue 3
+- Every host imports `@beehexa/graphkit/theme.css` once. It loads the Beehexa design tokens; with no other styling option the canvas draws an icon control dock, cards with an icon tile and kind line, brand-blue edges and pill edge labels, in light, dark and high contrast.
+- Give the canvas container an explicit height.
+- For Vue and React, start from the binding READMEs: [Vue 3](packages/graphkit.vue/README.md#quick-start), [React](packages/graphkit.react/README.md#quick-start).
+- Each binding also renders graph nodes with framework components and exposes the graph reactively. The runnable apps under [`examples/`](examples) show both.
 
-```sh
-npm install @beehexa/graphkit @beehexa/graphkit.vue vue
-```
+## Documentation
 
-```ts
-import '@beehexa/graphkit/theme.css';
-import { createApp, defineComponent, h } from 'vue';
-import { GraphkitCanvas } from '@beehexa/graphkit.vue';
-
-const graph = {
-  nodes: [
-    { id: 'a', label: 'Start', position: { x: 0, y: 0 } },
-    { id: 'b', label: 'Finish', position: { x: 280, y: 0 } },
-  ],
-  edges: [{ id: 'a-b', source: 'a', target: 'b' }],
-};
-
-createApp(defineComponent({
-  setup: () => () => h(GraphkitCanvas, { graph, style: { height: '480px' }, onReady: canvas => canvas.fitView() }),
-})).mount('#app');
-```
-
-### React 18 or 19
-
-```sh
-npm install @beehexa/graphkit @beehexa/graphkit.react react react-dom
-```
-
-```tsx
-import '@beehexa/graphkit/theme.css';
-import { createRoot } from 'react-dom/client';
-import { GraphkitCanvas } from '@beehexa/graphkit.react';
-
-// Create the graph once, outside render: a new graph object replaces the graph on the canvas.
-const graph = {
-  nodes: [
-    { id: 'a', label: 'Start', position: { x: 0, y: 0 } },
-    { id: 'b', label: 'Finish', position: { x: 280, y: 0 } },
-  ],
-  edges: [{ id: 'a-b', source: 'a', target: 'b' }],
-};
-
-createRoot(document.getElementById('app')!).render(
-  <GraphkitCanvas graph={graph} style={{ height: 480 }} ref={canvas => canvas?.fitView()} />,
-);
-```
-
-Each binding also renders a graph node with a framework component
-(`createVueRenderer`, `createReactRenderer`) and exposes the graph reactively
-(`useGraphkit`). The runnable apps under [`examples/`](examples) show both.
-
-See [`packages/graphkit/README.md`](packages/graphkit/README.md) for the full
-API, and [`packages/graphkit/MIGRATION.md`](packages/graphkit/MIGRATION.md)
-if you are moving from `@beehexa/hexasync-workflow-vanilla`.
+| Read | For |
+| --- | --- |
+| [packages/graphkit/README.md](packages/graphkit/README.md) | Install, quick start, domain model and capability index |
+| [packages/graphkit/docs/](packages/graphkit/docs/README.md) | One page per capability: rendering, data, layout, viewport, interaction, export, theming and more |
+| [packages/graphkit/MIGRATION.md](packages/graphkit/MIGRATION.md) | Moving from `@beehexa/hexasync-workflow-vanilla` |
+| [CHANGELOG.md](CHANGELOG.md) | Release notes |
 
 ## Repository layout
 
 | Folder | Content |
 | --- | --- |
-| `packages/` | The published packages |
-| `examples/` | Runnable consumer apps: `vanilla`, `vue`, `react` (built from the packed packages) and `playground` (every canvas feature) |
+| `packages/graphkit/` | The core package: `src/`, `styles/theme.css`, `docs/` |
+| `packages/graphkit.vue/`, `packages/graphkit.react/` | The framework bindings |
+| `examples/` | Runnable consumer apps: `vanilla`, `vue`, `react` (built from the packed packages) and `playground` (one page per canvas capability) |
+| `scripts/` | Release and package checks, with their specs in `scripts/__tests__/` |
+| `tests/e2e/` | Playwright browser tests over the examples |
 | `.github/` | Issue and pull request templates |
 
 ## Develop
 
-```sh
-corepack enable
-yarn install --immutable
-yarn build
-yarn test
-yarn test:e2e   # builds the examples from the packed packages and captures light and dark screenshots
-```
+| Goal | Command |
+| --- | --- |
+| Set up | `corepack enable` then `yarn install --immutable` |
+| Build | `yarn build` |
+| Type-check | `yarn typecheck` |
+| Unit tests | `yarn test` |
+| Browser tests | `yarn test:e2e` (builds the examples from the packed packages and captures light and dark screenshots) |
+| Package lint | `yarn lint:package` |
+| Packed payload check | `yarn check:payloads` |
+| Script specs | `yarn check:scripts` |
+| Playground | `yarn workspace @beehexa/graphkit-example-playground dev` |
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request.
+Requirements: Node.js 22.13 or later and Yarn 4 through Corepack.
+
+## Contribute
+
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) before you open a pull request.
+- Keep product, customer and business vocabulary out of the packages; a spec enforces it.
+- Add a row to `MIGRATION.md` for every renamed public name.
+- Update the capability page under `packages/graphkit/docs/` when behaviour changes.
+- Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues as described in [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-graphkit is source-available. See [LICENSE](LICENSE); each package ships the
-same text. Website: https://www.beehexa.com/
+graphkit is source-available. See [LICENSE](LICENSE); each package ships the same text. Website: https://www.beehexa.com/

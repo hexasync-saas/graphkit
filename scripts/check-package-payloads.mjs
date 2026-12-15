@@ -11,6 +11,8 @@
  *     `license` is the same in every package, and `publishConfig` is `{ access: public,
  *     provenance: false }` (AD-5);
  *   - every `main`, `types`, `module` and `exports` target exists in the tarball;
+ *   - every literal `files` entry (a file or a folder, such as `docs` or `MIGRATION.md`) is in the
+ *     tarball: npm silently skips a missing entry, and the package README points readers to them;
  *   - no dependency range still uses `workspace:`, `portal:`, `link:` or `file:`, and a range on
  *     a sibling package names the version packed beside it;
  *   - no dependency section names `@vue-flow/*`, `@xyflow/*` or `elkjs`: graphkit draws, routes and
@@ -61,6 +63,15 @@ export function entryTargets(manifest) {
   }
   collect(manifest.exports);
   return [...targets];
+}
+
+/** The `files` entries without glob characters, normalized to tarball-relative paths. */
+export function literalFileEntries(manifest) {
+  if (!Array.isArray(manifest.files)) return [];
+  return manifest.files
+    .filter((entry) => typeof entry === 'string' && !/[*?[\]{}!]/.test(entry))
+    .map((entry) => entry.replace(/^\.\//, '').replace(/\/+$/, ''))
+    .filter(Boolean);
 }
 
 /** Export subpaths that point at a stylesheet; attw cannot type-check them. */
@@ -117,6 +128,10 @@ export function inspectPackage(packageDir, { siblings, version }) {
       const pattern = new RegExp(`^${path.split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.+')}$`);
       if (![...files].some((file) => pattern.test(file))) problems.push(`exports pattern ${target} matches no file.`);
     } else if (!files.has(path)) problems.push(`${target} is declared but not in the tarball.`);
+  }
+
+  for (const entry of literalFileEntries(manifest)) {
+    if (!files.has(entry) && ![...files].some((file) => file.startsWith(`${entry}/`))) problems.push(`files entry ${entry} is not in the tarball.`);
   }
 
   for (const section of DEPENDENCY_SECTIONS) {
