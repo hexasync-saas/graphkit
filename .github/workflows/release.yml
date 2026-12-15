@@ -113,7 +113,7 @@ jobs:
           test "$(npm --version)" = "11.15.0"
 
       - name: Download the verified tarballs
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: graphkit-tarballs
           path: ${{ runner.temp }}/graphkit-tarballs
