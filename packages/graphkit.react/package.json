@@ -17,13 +17,6 @@
     "url": "https://www.beehexa.com/"
   },
   "homepage": "https://www.beehexa.com/",
-  "bugs": {
-    "url": "https://www.beehexa.com/"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://www.beehexa.com/"
-  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

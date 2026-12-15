@@ -7,7 +7,7 @@
  * For each tarball it checks:
  *   - LICENSE and README.md are present and not empty, and the LICENSE text is the same in
  *     every package (AD-5);
- *   - `homepage`, `bugs.url`, `author.url` and `repository.url` point to https://www.beehexa.com/,
+ *   - `homepage` (and `author.url` when present) point to https://www.beehexa.com/; `repository` and `bugs` are omitted,
  *     `license` is the same in every package, and `publishConfig` is `{ access: public,
  *     provenance: false }` (AD-5);
  *   - every `main`, `types`, `module` and `exports` target exists in the tarball;
@@ -17,7 +17,7 @@
  *     lays out on its own, so no shipped package may pull those engines back in (AD-3);
  *   - the clean-manifest plugin removed `scripts` and `devDependencies`;
  *   - with `--version`, the packed version is the release version;
- *   - `publint` (no `--strict`: a beehexa.com `repository.url` fails it by design) and
+ *   - `publint` (no `--strict`: the manifests carry no `repository` by design) and
  *     `attw --profile esm-only` pass on the tarball itself (skipped with `--no-lint`).
  *
  * A LICENSE that still carries the DRAFT banner is reported as a warning here. The publish
@@ -99,8 +99,12 @@ export function inspectPackage(packageDir, { siblings, version }) {
     'repository.url': manifest.repository?.url,
   };
   for (const [field, url] of Object.entries(urls)) {
+    // Owner rule 2026-12-15: the npm page shows one Homepage link, www.beehexa.com. `homepage` is required;
+    // the other URL fields are omitted (npm then shows no repository link), and any that is present must also be beehexa.com.
+    if (field !== 'homepage' && url === undefined) continue;
     if (typeof url !== 'string' || !BEEHEXA.test(url)) problems.push(`${field} is '${url}', expected a https://www.beehexa.com/ URL.`);
   }
+  if (manifest.repository !== undefined || manifest.bugs !== undefined) problems.push('repository and bugs must be omitted: the npm page shows only the www.beehexa.com Homepage link.');
   if (manifest.publishConfig?.provenance !== false) problems.push('publishConfig.provenance must be false.');
   if (manifest.publishConfig?.access !== 'public') problems.push("publishConfig.access must be 'public'.");
   if (version !== undefined && manifest.version !== version) problems.push(`version is ${manifest.version}, the release is ${version}.`);

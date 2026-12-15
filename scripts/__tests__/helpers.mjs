@@ -26,8 +26,6 @@ export function packedManifest(name, version, extra = {}) {
     license: 'SEE LICENSE IN LICENSE',
     author: { name: 'Beehexa Corp', url: BEEHEXA },
     homepage: BEEHEXA,
-    bugs: { url: BEEHEXA },
-    repository: { type: 'git', url: BEEHEXA },
     type: 'module',
     main: './dist/index.js',
     types: './dist/index.d.ts',
