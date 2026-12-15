@@ -1,0 +1,2 @@
+import {createWorkflowCanvas} from '../src/canvas.js';
+const host=document.querySelector<HTMLElement>('#host')!;let before=0;const canvas=createWorkflowCanvas(host,{nodes:[{id:'a',label:'A',position:{x:0,y:0},width:40,height:40},{id:'b',label:'B',position:{x:240,y:0},width:40,height:40}],edges:[{id:'e',source:'a',target:'b',selected:true}]},{jumps:false,onBeforeDelete:()=>{before++;return true;}});Object.assign(window,{canvas,getBefore:()=>before});

@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import { JSDOM } from 'jsdom';
+
+assert.equal(typeof globalThis.window, 'undefined');
+assert.equal(typeof globalThis.document, 'undefined');
+const { createGraphState, serializeWorkflowGraph, deserializeWorkflowGraph, exportWorkflowPng, createWorkflowCanvas } = await import('../dist/index.js');
+const state = createGraphState({ nodes: [{ id: 'a', label: 'Trước', position: { x: 20, y: 30 }, extent: [[-Infinity, -Infinity], [Infinity, Infinity]] }, { id: 'b', label: 'Sau', position: { x: 220, y: 30 } }], edges: [{ id: 'ab', source: 'a', target: 'b' }] });
+state.updateNode('a', { label: 'Tiếng Việt' });
+const snapshot = state.getSnapshot(); const viewport = { x: 4, y: 5, zoom: 1.5 };
+const decoded = deserializeWorkflowGraph(serializeWorkflowGraph(snapshot, viewport));
+assert.deepEqual(decoded.graph, snapshot); assert.deepEqual(decoded.viewport, viewport);
+const graph = { nodes: snapshot.nodes.map(node => ({ id: node.id, label: node.label, ...node.position, width: 100, height: 50 })), edges: [{ id: 'ab', path: 'M120 55 L220 55', bounds: { x: 120, y: 55, width: 100, height: 0 } }], theme: { background: '#fff', nodeFill: '#fff', nodeBorder: '#000', nodeText: '#000', edge: '#000', font: '12px sans-serif' } };
+await assert.rejects(exportWorkflowPng(graph), /rasterizer unavailable/i);
+let hostSvg = ''; const png = new Blob(['image'], { type: 'image/png' });
+const actual = await exportWorkflowPng(graph, { rasterize: async svg => { hostSvg = svg; return png; }, measureNodeLabel: node => ({ x: node.x, y: node.y, width: 100, height: 20 }) });
+assert.equal(actual, png); assert.match(hostSvg, /Tiếng Việt/); assert.match(hostSvg, /M120 55 L220 55/);
+const controller = new AbortController(); const reason = new Error('cancel server renderer');
+const pending = exportWorkflowPng(graph, { signal: controller.signal, rasterize: () => new Promise(() => {}) }); controller.abort(reason);
+await assert.rejects(pending, error => error === reason);
+const dom = new JSDOM('<div id="host"></div>', { pretendToBeVisual: true }); const host = dom.window.document.querySelector('#host');
+const canvas = createWorkflowCanvas(host, decoded.graph); canvas.setViewport(decoded.viewport); assert.deepEqual(canvas.getSnapshot(), snapshot); assert.deepEqual(canvas.getViewport(), viewport);
+assert.match(host.querySelector('[data-node-id="a"]').textContent, /Tiếng Việt/); canvas.destroy(); state.destroy(); dom.window.close();
+assert.equal(typeof globalThis.window, 'undefined'); assert.equal(typeof globalThis.document, 'undefined');
+console.log('Node package import, graph serialization, host rasterizer, abort and DOM hydration passed.');

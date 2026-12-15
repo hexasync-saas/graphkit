@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>graphkit: React example</title>
+  <link rel="stylesheet" href="./main.css">
+  <style>
+    /* The page itself uses the design tokens that @beehexa/graphkit/theme.css loads, so it follows the system theme. */
+    :root { color-scheme: light dark; }
+    body { margin: 0; font: var(--bh-font-body-default); color: var(--bh-color-text); background: var(--bh-color-surface-page); }
+    h1 { margin: 16px; font: var(--bh-font-heading-small); }
+    #graph { height: 480px; margin: 0 16px; border: var(--bh-border-width-default) solid var(--bh-color-border); border-radius: var(--bh-radius-card); overflow: hidden; }
+    #status { margin: 8px 16px; font: var(--bh-font-body-small); color: var(--bh-color-text-subtle); }
+  </style>
+</head>
+<body>
+  <h1>graphkit: React example</h1>
+  <div id="app"></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

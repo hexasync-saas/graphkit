@@ -1,0 +1,28 @@
+{
+  "name": "@beehexa/graphkit-example-playground",
+  "version": "0.0.0",
+  "private": true,
+  "description": "graphkit playground: one page per canvas capability, with vanilla, Vue and React hosts side by side.",
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "type": "module",
+  "scripts": {
+    "dev": "node playground.mjs",
+    "build": "node playground.mjs --build",
+    "test": "cd ../.. && yarn run -T vitest run --config examples/playground/vitest.config.ts",
+    "test:png-browser": "cd ../.. && node examples/playground/test/png-browser.mjs",
+    "test:find-browser": "cd ../.. && node examples/playground/test/find-browser.mjs",
+    "test:connection-geometry-browser": "cd ../.. && node examples/playground/test/connection-geometry-browser.mjs"
+  },
+  "dependencies": {
+    "@beehexa/design-tokens": "^2612.12.2",
+    "@beehexa/graphkit": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.28.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "vue": "^3.5.0"
+  }
+}

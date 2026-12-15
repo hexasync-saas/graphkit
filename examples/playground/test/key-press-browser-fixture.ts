@@ -1,0 +1,10 @@
+import { createWorkflowKeyPress } from '@beehexa/graphkit';
+const left=document.createElement('section'); left.id='left'; left.tabIndex=0;
+const input=document.createElement('input');input.id='edit';input.value='readable text';const button=document.createElement('button');button.id='button';button.textContent='Native button';left.append(input,button);
+const right=document.createElement('section');right.id='right';right.tabIndex=0;document.body.append(left,right);
+const first=createWorkflowKeyPress('Control+a',{target:left});const second=createWorkflowKeyPress('Control+a',{target:right});
+const events:{instance:string;pressed:boolean;type:string|null}[]=[];
+first.subscribe(event=>events.push({instance:'first',pressed:event.pressed,type:event.nativeEvent?.type??null}));second.subscribe(event=>events.push({instance:'second',pressed:event.pressed,type:event.nativeEvent?.type??null}));
+const defaults:{key:string;prevented:boolean;id:string}[]=[];document.addEventListener('keydown',event=>{defaults.push({key:event.key,prevented:event.defaultPrevented,id:(event.target as HTMLElement)?.id});});
+let clicks=0;button.addEventListener('click',()=>clicks++);
+Object.assign(window,{keyPressFixture:{first,second,events,defaults,createOpt:()=>createWorkflowKeyPress('z',{target:left,preventDefault:true}),get clicks(){return clicks;}}});

@@ -1,0 +1,21 @@
+import {createWorkflowCanvas, type WorkflowCanvasRendererContext} from '../src/canvas.js';
+import {createWorkflowRendererRegistry} from '../src/renderer-registry.js';
+let canvas: ReturnType<typeof createWorkflowCanvas> | undefined; let container: HTMLElement; let shell: HTMLElement; let shadow: ShadowRoot | undefined; let requests:string[]=[];let style:HTMLStyleElement | undefined;let observer:MutationObserver | undefined;let mutations:MutationRecord[]=[];
+const init=(mode:string, tree:string) => {
+  canvas?.destroy(); shell?.remove(); style?.remove();style=undefined;observer?.disconnect(); mutations=[];requests=[]; shadow=undefined;
+  shell=document.createElement('div');document.querySelector('#host')!.append(shell);
+  shell.style.width='800px';shell.style.height='600px'; if(tree!=='light')shadow=shell.attachShadow({mode:tree as 'open'|'closed'});
+  container=document.createElement('div');container.style.width='800px';container.style.height='600px';(shadow??shell).append(container);
+  const renderers=createWorkflowRendererRegistry<WorkflowCanvasRendererContext>(()=>{});
+  renderers.register('edge','line',(_g,ctx)=>{ctx.commands.setEdgeInteractionPath!('M100 120 L400 120');return{update(){},dispose(){}}});
+  const edges=[{id:'low',source:'a',target:'b',type:'line',zIndex:0,...(mode==='zero'?{interactionWidth:0}:mode==='wide'?{interactionWidth:30}:{})},...(mode==='stack'?[{id:'high',source:'a',target:'b',type:'line',zIndex:10}]:[])];
+  canvas=createWorkflowCanvas(container,{nodes:[{id:'a',label:'A',position:{x:0,y:0},width:40,height:40},{id:'b',label:'B',position:{x:500,y:0},width:40,height:40},{id:'m',label:'M',position:{x:100,y:200},width:40,height:40},{id:'c',label:'C',position:{x:500,y:250},width:40,height:40}],edges},{renderers,jumps:false,onNodeDropOnEdge:drop=>{requests.push(drop.edgeId);return 'cancelled'}});
+  canvas.setViewport({x:0,y:0,zoom:1});
+};
+const sample=()=>{const n=container.querySelector<HTMLElement>('[data-node-id=m]')!,hit=container.querySelector<SVGPathElement>('[data-edge-hit=low]')!,r=n.getBoundingClientRect(),p=new DOMPoint(250,120).matrixTransform(hit.getScreenCTM()!);return{sx:r.left+r.width/2,sy:r.top+r.height/2,tx:p.x,ty:p.y,paths:[...container.querySelectorAll('[data-edge-hit]')].map(e=>({id:e.getAttribute('data-edge-hit'),path:e.getAttribute('d'),width:e.getAttribute('stroke-width')}))}};
+const shift=()=>{for(const hit of container.querySelectorAll('[data-edge-hit]'))hit.setAttribute('d','M100 40 L400 40')};
+const css=(y:number)=>{if(!style){style=document.createElement('style');document.head.append(style)}style.textContent=`[data-edge-hit] { d: path("M100 ${y} L400 ${y}") !important; stroke-width:30px !important; }`};
+const cssDash=(offset:number)=>{if(!style){style=document.createElement('style');document.head.append(style)}style.textContent=`[data-edge-hit] { stroke-dasharray:20px 20px !important; stroke-dashoffset:${offset}px !important; }`};
+const watch=()=>{observer=new MutationObserver(records=>mutations.push(...records));observer.observe(container,{childList:true,subtree:true})};
+const observed=()=>{mutations.push(...(observer?.takeRecords()??[]));return mutations.flatMap(r=>[...r.addedNodes].filter(n=>n instanceof SVGPathElement && n.getAttribute('stroke')==='transparent').map(n=>(n as Element).outerHTML))};
+Object.assign(window,{fixture:{init,sample,shift,css,cssDash,watch,observed,retarget:()=>canvas!.graphState.updateEdge('low',{source:'b',target:'c'}), recreate:()=>{canvas!.graphState.removeEdge('low');canvas!.graphState.addEdge({id:'low',source:'a',target:'b',type:'line'})}, changeWidth:(width:number)=>canvas!.graphState.updateEdge('low',{interactionWidth:width}), raise:()=>canvas!.graphState.updateEdge('low',{zIndex:20,interactionWidth:30,label:'metadata changed'}), requests:()=>requests,canvas:()=>canvas}});document.querySelector('#result')!.textContent='ready';

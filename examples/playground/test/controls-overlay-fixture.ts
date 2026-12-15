@@ -1,0 +1,11 @@
+import { createWorkflowControlsOverlay } from '../../../packages/graphkit/src/controls-overlay.js';
+const scene = document.querySelector<HTMLElement>('#scene')!;
+const background = document.querySelector<HTMLElement>('#background')!;
+const button = document.createElement('button'); button.textContent = 'Control'; button.id = 'control';
+Object.assign(button.style, { position: 'absolute', left: '0', top: '0', width: '30px', height: '20px' });
+scene.append(button); const fallback = document.querySelector<HTMLElement>('#fallback')!;
+const manager = createWorkflowControlsOverlay(scene, { focusFallback: () => fallback });
+manager.mount('node', 'control', button, { bounds: { x: 40, y: 30, width: 100, height: 80 }, zIndex: 10 });
+let backgroundClicks = 0; let controlClicks = 0;
+background.addEventListener('click', () => backgroundClicks++); button.addEventListener('click', () => controlClicks++);
+Object.assign(window, { overlayTest: { manager, button, getClicks: () => ({ backgroundClicks, controlClicks }) } });

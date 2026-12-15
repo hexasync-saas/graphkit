@@ -1,0 +1,15 @@
+import '@beehexa/design-tokens/css';
+import { createWorkflowCanvas } from '@beehexa/graphkit';
+import { createWorkflowNativeEdgeHitLayer } from '../../../packages/graphkit/test/prototypes/native-edge-hit-layer.js';
+import { captureWorkflowScene } from '../../../packages/graphkit/src/scene-snapshot.js';
+import { createBrowserPngRasterizer, exportWorkflowPng } from '../../../packages/graphkit/src/export-png.js';
+const host=document.querySelector<HTMLElement>('#canvas')!;
+const graph={nodes:[{id:'a',label:'A',position:{x:20,y:50},width:100,height:60},{id:'b',label:'B',position:{x:360,y:50},width:100,height:60}],edges:[{id:'edge',source:'a',target:'b',type:'bezier'}]};
+const canvas=createWorkflowCanvas(host,graph,{jumps:false});const scene=host.querySelector<HTMLElement>('[data-workflow-scene]')!,hit=scene.querySelector<SVGPathElement>('[data-edge-hit=edge]')!,visible=scene.querySelector<SVGPathElement>('[data-edge-id=edge]')!;
+const bounds={x:0,y:0,width:500,height:160};
+async function capture(){const captured=await captureWorkflowScene(scene,{bounds,prepareClone:clone=>{for(const item of clone.querySelectorAll('[data-workflow-native-edge-hit-layer], [data-edge-hit]'))item.remove();}});return exportWorkflowPng({nodes:[{id:'bounds',label:'',...bounds}],edges:[],theme:{background:'white',nodeFill:'',nodeBorder:'',nodeText:'',edge:'',font:''},...captured},{rasterize:createBrowserPngRasterizer(document)});}
+async function probe(){const before=await capture(),oldParent=hit.parentNode!;const manager=createWorkflowNativeEdgeHitLayer(scene);manager.mount(hit,{id:'edge',geometry:canvas.getEdgeRoute('edge')!.geometry,strokeWidth:16,zIndex:2,raisedZIndex:100,fallbackZIndex:1});
+  const after=await capture();const a=await createImageBitmap(before),b=await createImageBitmap(after);const surface=document.createElement('canvas');surface.width=a.width;surface.height=a.height;const ctx=surface.getContext('2d')!;ctx.drawImage(a,0,0);const first=ctx.getImageData(0,0,a.width,a.height).data;ctx.clearRect(0,0,a.width,a.height);ctx.drawImage(b,0,0);const second=ctx.getImageData(0,0,b.width,b.height).data;let mismatch=0;for(let i=0;i<first.length;i+=4)if(first[i]!==second[i]||first[i+1]!==second[i+1]||first[i+2]!==second[i+2]||first[i+3]!==second[i+3])mismatch++;
+  const marker=visible.getAttribute('marker-end'),markerId=marker?.match(/#([^)]*)/)?.[1];if(markerId)document.getElementById(markerId)?.replaceChildren();const noMarker=await createImageBitmap(await capture());ctx.clearRect(0,0,a.width,a.height);ctx.drawImage(noMarker,0,0);const third=ctx.getImageData(0,0,a.width,a.height).data;let markerPixels=0;for(let i=0;i<first.length;i+=4)if(first[i]!==third[i]||first[i+1]!==third[i+1]||first[i+2]!==third[i+2]||first[i+3]!==third[i+3])markerPixels++;
+  manager.destroy();const restored=hit.parentNode===oldParent;canvas.destroy();return {mismatch,markerPixels,restored,before:{w:a.width,h:a.height},after:{w:b.width,h:b.height}};}
+Object.assign(window,{nativeHitPngProbe:probe});

@@ -1,0 +1,132 @@
+name: Release
+
+# A published GitHub Release whose tag is YYMM.DD.N publishes the graphkit packages at that
+# version (AD-6). The tag decides the version; no manifest is edited by hand.
+#
+#   version   scripts/releaseVersion.mjs turns the tag into the version, or refuses.
+#   verify    ci.yml with that version: stamp, build, typecheck, test, lint, then pack ONCE and
+#             check the packed bytes. The tarballs and payloads.json become the
+#             `graphkit-tarballs` artifact.
+#   security  security.yml, the same scan a pull request gets.
+#   publish   Downloads that artifact, checks every tarball against its verified integrity,
+#             and publishes core first, then the bindings. It never builds or packs, so the
+#             bytes published are the bytes verified. A version already on npm is skipped.
+#
+# Only the bindings that exist are published: the publishable set comes from the workspaces
+# (scripts/lib/workspaces.mjs), so a binding that has not landed yet is simply not in it.
+#
+# workflow_dispatch is a DRY RUN and nothing else: every job runs, and the publish step runs
+# `npm publish --dry-run`, which sends nothing to the registry.
+#
+# npm trusted publishing (OIDC) needs Node 22.22.0 and npm 11.15.0 here. Each new package name
+# needs the owner's one-time bootstrap before its first OIDC publish (O-6). `--provenance=false`
+# and `publishConfig.provenance: false`: repository.url points to beehexa.com (AD-5).
+#
+# Adapted from hexasync-templates-vscode-ext `publish-extension.yml`.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to rehearse, YYMM.DD.N (e.g. 2612.14.1). Validated like a real tag. Nothing is published."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event_name }}-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Version from the tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      dry-run: ${{ steps.mode.outputs.dry-run }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.0
+
+      - name: Derive and validate the version
+        id: version
+        env:
+          TAG: ${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
+        run: node scripts/releaseVersion.mjs "$TAG"
+
+      - name: Release or dry run
+        id: mode
+        run: |
+          if [[ "${{ github.event_name }}" == "release" ]]; then
+            echo "dry-run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::DRY RUN of ${{ steps.version.outputs.version }}: everything runs, nothing is published."
+            echo "dry-run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  verify:
+    name: Verify
+    needs: version
+    uses: ./.github/workflows/ci.yml
+    with:
+      release-version: ${{ needs.version.outputs.version }}
+
+  security:
+    name: Security
+    uses: ./.github/workflows/security.yml
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+
+  publish:
+    name: Publish the verified tarballs
+    needs: [version, verify, security]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.0
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Use the pinned OIDC-capable npm CLI
+        run: |
+          npm install --global npm@11.15.0
+          test "$(npm --version)" = "11.15.0"
+
+      - name: Download the verified tarballs
+        uses: actions/download-artifact@v4
+        with:
+          name: graphkit-tarballs
+          path: ${{ runner.temp }}/graphkit-tarballs
+
+      - name: Publish core first, then the bindings
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          DRY_RUN: ${{ needs.version.outputs.dry-run }}
+        run: |
+          # Trusted publishing authenticates through OIDC; no token may take part.
+          unset NODE_AUTH_TOKEN NPM_TOKEN
+          args=(--dir "$RUNNER_TEMP/graphkit-tarballs" --version "$VERSION")
+          if [[ "$DRY_RUN" != "false" ]]; then
+            args+=(--dry-run)
+          fi
+          node scripts/publish-verified-tarballs.mjs "${args[@]}"

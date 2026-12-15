@@ -1,0 +1,110 @@
+name: Security
+
+# Two questions, two jobs.
+#
+#   trivy         What does this repository depend on, and is a credential committed?
+#                 Trivy reads yarn.lock directly; no install.
+#   shipped-deps  What does a consumer install with the graphkit packages?
+#                 Packs every publishable package, walks the installed tree from the packed
+#                 manifests to the full dependency closure, and scans exactly that closure
+#                 (scripts/check-shipped-deps.mjs). It fails on an actionable HIGH or CRITICAL
+#                 advisory and on any closure entry Trivy did not read.
+#
+# Runs on pull requests, on push to main, weekly (new advisories arrive without a commit), on
+# demand, and from release.yml through workflow_call so a release gates on the same scan.
+#
+# Adapted from hexasync-templates-vscode-ext `security-scan.yml`; the action pins are the same.
+# TRIVY_VERSION: 0.70.0
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  trivy:
+    name: Trivy, dependencies and secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # The report for the Security tab. Not the gate.
+      - name: Scan for vulnerable dependencies and secrets
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret
+          format: sarif
+          output: trivy-results.sarif
+          version: v0.70.0
+
+      # Code scanning needs GitHub Advanced Security on a private repository; without it this
+      # upload cannot succeed, so it does not fail the job. The gate below prints the findings.
+      - name: Publish the findings to the Security tab
+        uses: github/codeql-action/upload-sarif@5595ccaf912efad79be6eef63a5619ff05969be3 # v4
+        continue-on-error: true
+        with:
+          sarif_file: trivy-results.sarif
+          category: trivy-fs
+
+      # The gate: an actionable HIGH or CRITICAL advisory, or any committed secret.
+      - name: Fail on an actionable HIGH or CRITICAL finding
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret
+          format: table
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          skip-setup-trivy: "true"
+
+  shipped-deps:
+    name: Trivy, the packed tarballs' dependency closure
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: yarn
+
+      # The closure is read from each installed package's own package.json: the versions a
+      # consumer resolves, not a lockfile parser's reading of them.
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Install the pinned Trivy
+        uses: aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514 # v0.2.6
+        with:
+          version: v0.70.0
+          cache: "true"
+
+      - name: Scan the dependencies the packages ship
+        run: node scripts/check-shipped-deps.mjs --trivy-version 0.70.0

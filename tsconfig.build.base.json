@@ -1,0 +1,11 @@
+{
+  // Emits JavaScript, declarations and maps for the published packages.
+  // Relative imports carry `.js` extensions, so the ESM output runs under
+  // Node and bundlers without a rewrite step.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "emitDeclarationOnly": false,
+    "declarationMap": true,
+    "sourceMap": true
+  }
+}

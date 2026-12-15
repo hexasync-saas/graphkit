@@ -1,0 +1,6 @@
+import { createWorkflowCanvas } from '../../../packages/graphkit/src/canvas.js';
+const host=document.querySelector<HTMLElement>('#host')!;
+const canvas=createWorkflowCanvas(host,{nodes:[{id:'a',label:'A',position:{x:20,y:20},width:100,height:60},{id:'b',label:'B',position:{x:400,y:150},width:100,height:60}],edges:[{id:'e',source:'a',target:'b'}]},{jumps:false});
+canvas.setViewport({x:0,y:0,zoom:1});host.querySelector<SVGElement>('[data-edge-hit="e"]')!.focus();const focus=host.querySelector<SVGPathElement>('[data-edge-focus="e"]')!,mask=host.querySelector<SVGMaskElement>('[data-edge-focus-mask="e"]')!;
+let mutations=0;const observer=new MutationObserver(entries=>mutations+=entries.length);observer.observe(focus,{attributes:true});observer.observe(mask,{attributes:true,subtree:true});
+Object.assign(window,{fixture:{begin(){mutations=0;return this.sample()},pan(x:number){canvas.setViewport({x,y:0,zoom:1})},zoom(zoom:number){canvas.setViewport({x:2,y:0,zoom})},hostStyle(){focus.style.strokeWidth='20px';canvas.setViewport({x:3,y:0,zoom:2})},moveNode(){canvas.graphState.updateNode('b',{position:{x:600,y:150}})},sample(){return {mutations,width:focus.getAttribute('stroke-width'),maskWidth:Number(mask.getAttribute('width'))}},destroy(){observer.disconnect();canvas.destroy()}}});document.querySelector('#result')!.textContent='ready';

@@ -1,0 +1,13 @@
+import '@beehexa/graphkit/theme.css';
+import { createWorkflowCanvas, createWorkflowRendererRegistry, type WorkflowCanvas, type WorkflowCanvasRendererContext, type WorkflowCanvasGraph } from '@beehexa/graphkit';
+import { easyConnectHandle } from './easy-connect-logic.js';
+import './style.css';
+const host = document.querySelector<HTMLElement>('#canvas'); const status = document.querySelector<HTMLElement>('#status'); const decision = document.querySelector<HTMLSelectElement>('#decision');
+if (!host || !status || !decision) throw new Error('Easy Connect controls are missing.');
+const registry = createWorkflowRendererRegistry<WorkflowCanvasRendererContext>(failure => { status.textContent = `Renderer error: ${String(failure.error)}`; });
+registry.register('handle', 'easy-connect', easyConnectHandle);
+const initial: WorkflowCanvasGraph = { nodes: ['one', 'two', 'three'].map((id, index) => ({ id, label: `Step ${index + 1}`, position: { x: 50 + index * 260, y: 100 }, width: 180, height: 70, connectOnBody: true, handles: [{ id: 'out', kind: 'source', side: 'right', type: 'easy-connect' }, { id: 'in', kind: 'target', side: 'left', canStart: false }] })), edges: [] };
+let canvas: WorkflowCanvas;
+canvas = createWorkflowCanvas(host, initial, { renderers: registry, controlled: { edges: true }, onChange: next => { if (decision.value === 'accept') canvas.setGraph(next); }, connection: { validate: connection => connection.source !== connection.target } });
+canvas.on('connection', event => { if (event.type === 'connectEnd' || event.type === 'clickConnectEnd') status.textContent = `Connection: ${event.outcome ?? 'cancelled'}.`; });
+window.addEventListener('pagehide', event => { if (!event.persisted) canvas.destroy(); });

@@ -1,0 +1,80 @@
+{
+  "indexTitle": "graphkit documentation",
+  "head": "overview.md",
+  "startTitle": "Start here",
+  "start": [
+    "tutorial.md",
+    "concepts.md"
+  ],
+  "layers": [
+    {
+      "layer": "app",
+      "title": "App layer",
+      "purpose": "Set up and scale the canvas inside your application.",
+      "pages": [
+        "large-graphs.md"
+      ]
+    },
+    {
+      "layer": "widgets",
+      "title": "Widgets layer",
+      "purpose": "Ready-made UI around the graph: dock, panels, minimap and whiteboard tools.",
+      "pages": [
+        "controls-and-panels.md",
+        "whiteboard.md"
+      ]
+    },
+    {
+      "layer": "features",
+      "title": "Features layer",
+      "purpose": "One user capability per page, each with its own entry point.",
+      "pages": [
+        "layout.md",
+        "routing.md",
+        "viewport.md",
+        "interaction.md",
+        "connections.md",
+        "editing.md",
+        "resize.md",
+        "find-and-trace.md",
+        "export.md"
+      ]
+    },
+    {
+      "layer": "entities",
+      "title": "Entities layer",
+      "purpose": "The graph model: nodes, edges and groups, their data and their look.",
+      "pages": [
+        "graph-data.md",
+        "groups.md",
+        "rendering.md"
+      ]
+    },
+    {
+      "layer": "shared",
+      "title": "Shared layer",
+      "purpose": "Building blocks every slice uses: theme, custom renderers, accessibility and the API reference.",
+      "pages": [
+        "theming.md",
+        "renderers.md",
+        "accessibility.md",
+        "api-reference.md"
+      ]
+    }
+  ],
+  "tail": "about.md",
+  "npmName": "@beehexa/graphkit",
+  "packageDir": "graphkit",
+  "siblings": {
+    "graphkit.vue": "@beehexa/graphkit.vue",
+    "graphkit.react": "@beehexa/graphkit.react"
+  },
+  "bindings": [
+    {
+      "readme": "../../graphkit.vue/README.md"
+    },
+    {
+      "readme": "../../graphkit.react/README.md"
+    }
+  ]
+}

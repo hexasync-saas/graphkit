@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workflow contextual actions</title><link rel="stylesheet" href="/dist/editor-actions.css"></head>
+<body><header><h1>Workflow contextual actions</h1><a href="/">Back to workflow canvas</a></header><main>
+<p>Open actions on a node, connection or canvas with right click, long press or the keyboard context-menu key. Drag the step onto the canvas or a connection. You can also select a connection and use the insert button.</p>
+<div class="actions"><label for="menu-target">Actions for</label><select id="menu-target"><option value="pane">Canvas</option><option value="node">Source node</option><option value="edge">Connection</option><option value="selection">Selection</option></select><button id="show-menu" type="button">Show actions</button><label for="decision">Host decision</label><select id="decision"><option value="accept">Accept</option><option value="reject">Reject</option><option value="defer">Defer</option></select><button id="add-step" type="button">Add step at canvas center</button><button id="undo" type="button">Undo</button><button id="redo" type="button">Redo</button><span id="status" role="status" aria-live="polite">Ready.</span></div>
+<label><input id="reject-connections" type="checkbox"> Reject connections</label>
+<div id="external-step" draggable="true" role="button" tabindex="0" aria-label="External step; use the add or insert buttons for keyboard">Drag external step</div><button id="insert-on-edge" type="button">Insert step on selected connection</button><button id="insert-existing" type="button">Insert selected step on selected connection</button>
+<div id="canvas" aria-label="Context actions example"></div>
+</main><script type="module" src="/dist/editor-actions.js"></script></body></html>

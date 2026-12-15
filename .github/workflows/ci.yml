@@ -1,0 +1,145 @@
+name: CI
+
+# Every gate this repository has, on every pull request and on every push to `main`.
+#
+# The release calls this same file (`workflow_call`) with `release-version` set. It then stamps
+# that version before the build and keeps the verified tarballs as the `graphkit-tarballs`
+# artifact, which is exactly what `release.yml` publishes. One definition of "verified", so a
+# pull request and a release can never disagree about it (AD-6).
+#
+# Adapted from hexasync-templates-vscode-ext `pr-checks.yml`.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+    inputs:
+      release-version:
+        description: "YYMM.DD.N to stamp before the build. Empty for a pull request."
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ inputs.release-version }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gates:
+    name: Build, typecheck, test and package checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: yarn
+
+      # Before the install, so the message names the protocol rather than a missing path.
+      - name: No portal, link or file:../ dependency protocol
+        run: node scripts/check-dependency-protocols.mjs
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Release script specs
+        run: yarn check:scripts
+
+      - name: Stamp the release version
+        if: inputs.release-version != ''
+        run: node scripts/stamp-release-version.mjs "${{ inputs.release-version }}"
+
+      - name: Build
+        run: yarn build
+
+      - name: Typecheck
+        run: yarn typecheck
+
+      - name: Test
+        run: yarn test --maxWorkers=2
+
+      # publint without --strict (a beehexa.com repository.url fails --strict by design) and
+      # attw --profile esm-only, per package.
+      - name: Lint the packages
+        run: yarn lint:package
+
+      # Packs each publishable package once and checks the packed bytes: LICENSE, README,
+      # beehexa.com metadata, provenance false, every exports target, sibling ranges, publint
+      # and attw on the tarball itself.
+      - name: Pack and check the payloads
+        run: |
+          args=(--out "$RUNNER_TEMP/graphkit-tarballs")
+          if [[ -n "${{ inputs.release-version }}" ]]; then
+            args+=(--version "${{ inputs.release-version }}")
+          fi
+          node scripts/check-package-payloads.mjs "${args[@]}"
+
+      - name: Keep the verified tarballs
+        uses: actions/upload-artifact@v4
+        with:
+          name: graphkit-tarballs
+          path: ${{ runner.temp }}/graphkit-tarballs
+          if-no-files-found: error
+          retention-days: ${{ inputs.release-version != '' && 90 || 14 }}
+
+  e2e:
+    name: Browser end-to-end tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # The suite arrives with plan step G7. Until then this job says so in a warning
+      # annotation instead of passing silently.
+      - name: Find the e2e suite
+        id: suite
+        run: |
+          if [[ -d tests/e2e ]]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::tests/e2e does not exist yet (plan step G7); no browser test ran."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Enable Corepack
+        if: steps.suite.outputs.present == 'true'
+        run: corepack enable
+
+      - name: Set up Node.js
+        if: steps.suite.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: yarn
+
+      - name: Install dependencies
+        if: steps.suite.outputs.present == 'true'
+        run: yarn install --immutable
+
+      - name: Stamp the release version
+        if: steps.suite.outputs.present == 'true' && inputs.release-version != ''
+        run: node scripts/stamp-release-version.mjs "${{ inputs.release-version }}"
+
+      - name: Build
+        if: steps.suite.outputs.present == 'true'
+        run: yarn build
+
+      - name: Install Chromium for Playwright
+        if: steps.suite.outputs.present == 'true'
+        run: yarn playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        if: steps.suite.outputs.present == 'true'
+        run: yarn test:e2e

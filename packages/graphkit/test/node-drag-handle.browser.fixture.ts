@@ -1,0 +1,7 @@
+import { createWorkflowCanvas, type WorkflowCanvasRendererContext } from '../src/canvas.js';
+import { createWorkflowRendererRegistry } from '../src/renderer-registry.js';
+const host=document.querySelector<HTMLElement>('#host')!, result=document.querySelector<HTMLElement>('#result')!;
+let canvas:ReturnType<typeof createWorkflowCanvas>|undefined;
+const setup=(controlled:boolean)=>{canvas?.destroy();const renderers=createWorkflowRendererRegistry<WorkflowCanvasRendererContext>(()=>{});renderers.register('node','custom',container=>{container.innerHTML='<div class="grab" style="height:30px;background:lightblue">Drag here</div><div class="body" style="height:30px">Body</div>';return{update(){},dispose(){}}});canvas=createWorkflowCanvas(host,{nodes:[{id:'a',label:'A',type:'custom',selected:true,dragHandle:'.grab',position:{x:80,y:80},width:120,height:80},{id:'b',label:'B',selected:true,position:{x:300,y:80},width:100,height:80}],edges:[]},{renderers,controlled:{nodes:controlled}});canvas.setViewport({x:0,y:0,zoom:1});};
+const point=(selector:string)=>{const r=host.querySelector<HTMLElement>(`[data-node-id=a] ${selector}`)!.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}};
+Object.assign(window,{fixture:{setup,point,read:()=>canvas!.getSnapshot().nodes.map(n=>n.position.x),cancel:()=>canvas!.interaction.setFlags({nodesDraggable:false}),destroy:()=>canvas?.destroy()}});result.textContent='ready';

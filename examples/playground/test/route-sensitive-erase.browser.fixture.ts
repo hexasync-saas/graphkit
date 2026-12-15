@@ -1,0 +1,21 @@
+import { bindRouteSensitiveErase } from '../demo/route-sensitive-erase.js';
+import { createWorkflowCanvas, createWorkflowWhiteboard } from '@beehexa/graphkit';
+import { whiteboardEraserHitsRoute } from '../../../packages/graphkit/src/whiteboard-bezier-hit.js';
+(async()=>{try{
+ const host=document.createElement('div');Object.assign(host.style,{width:'800px',height:'600px'});document.body.append(host);
+ const canvas=createWorkflowCanvas(host,{nodes:[{id:'a',label:'a',position:{x:20,y:20},width:80,height:40},{id:'b',label:'b',position:{x:20,y:300},width:80,height:40}],edges:[{id:'e',source:'a',target:'b',type:'straight'}]});
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ const before=canvas.getEdgeRoute('e')!.geometry, start=before.start, end=before.segments[0]!.to, point={x:(start.x+end.x)/2,y:(start.y+end.y)/2},revision=canvas.graphState.getRevision();
+ let resume!:()=>void; const wait=new Promise<void>(resolve=>{resume=resolve}); let started=false;
+ const whiteboard=createWorkflowWhiteboard({state:canvas.graphState,bounds:()=>null,createId:()=>'',request:()=> 'accept',confirmErase:()=>true,eraserRadius:()=>1,graphErase:{edgeIntersectsStrokeAsync:async(edge,from,to,radius)=>{const g=canvas.getEdgeRoute(edge.id)!.geometry;started=true;await wait;return whiteboardEraserHitsRoute(from,to,g,radius);},confirm:()=>true}});
+ const stop=bindRouteSensitiveErase(canvas,whiteboard);whiteboard.setTool('erase');whiteboard.begin(point);const pending=whiteboard.end();if(!started)throw Error('worker not started');
+ const layout=canvas.beginLayoutPreview(()=>{});layout.update([{id:'a',x:400,y:20,width:80,height:40},{id:'b',x:400,y:300,width:80,height:40}]);
+ const after=canvas.getEdgeRoute('e')!.geometry, sameRevision=canvas.graphState.getRevision()===revision, oldHit=whiteboardEraserHitsRoute(point,point,before,1),newHit=whiteboardEraserHitsRoute(point,point,after,1);resume();const outcome=await pending;
+ const edgeExists=!!canvas.graphState.getEdge('e');layout.clear();
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ const route=canvas.getEdgeRoute('e')!.geometry, routeEnd=route.segments[0]!.to;
+ const commitPoint={x:(route.start.x+routeEnd.x)/2,y:(route.start.y+routeEnd.y)/2};
+ whiteboard.begin(commitPoint);const committed=await whiteboard.end();
+ const edgeAfterCommit=!!canvas.graphState.getEdge('e');
+ document.body.textContent=JSON.stringify({sameRevision,oldHit,newHit,outcome,edgeExists,committed,edgeAfterCommit});stop();whiteboard.dispose();canvas.destroy();
+ }catch(error){document.body.textContent='FAIL '+String(error)}})();

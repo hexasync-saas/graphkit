@@ -1,0 +1,52 @@
+{
+  "name": "graphkit-monorepo",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": {
+    "name": "Beehexa Corp",
+    "url": "https://www.beehexa.com/"
+  },
+  "homepage": "https://www.beehexa.com/",
+  "bugs": {
+    "url": "https://www.beehexa.com/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://www.beehexa.com/"
+  },
+  "packageManager": "yarn@4.18.0+sha512.fcb8716fe7cd0eece141ffc18b92193a9df9204c1ba83189c288835223fc0bbe64af473bab0d5e9927a7daeb5caf2bb07eb2787cc9338ca040ea125f2a1f2f7e",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "yarn workspaces foreach -A --topological-dev --no-private run build",
+    "typecheck": "yarn workspaces foreach -A --no-private run typecheck",
+    "test": "vitest run",
+    "lint:package": "yarn workspaces foreach -A --no-private run lint:package",
+    "check:protocols": "node scripts/check-dependency-protocols.mjs",
+    "check:payloads": "node scripts/check-package-payloads.mjs",
+    "check:shipped-deps": "node scripts/check-shipped-deps.mjs",
+    "build:readme": "node scripts/build-readme.mjs packages/graphkit/docs/readme.json",
+    "check:docs": "node scripts/build-readme.mjs packages/graphkit/docs/readme.json --check && node scripts/check-docs.mjs",
+    "check:scripts": "node --test \"scripts/__tests__/*.test.mjs\"",
+    "release:version": "node scripts/releaseVersion.mjs",
+    "release:stamp": "node scripts/stamp-release-version.mjs",
+    "release:publish": "node scripts/publish-verified-tarballs.mjs",
+    "test:e2e": "playwright test --config tests/e2e/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
+    "@playwright/test": "1.64.0",
+    "@types/jsdom": "^27",
+    "@types/node": "^22.13.0",
+    "jsdom": "^27.0.0",
+    "publint": "0.3.25",
+    "typescript": "7.0.2",
+    "vitest": "^3.2.0"
+  }
+}

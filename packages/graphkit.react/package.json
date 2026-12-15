@@ -1,0 +1,61 @@
+{
+  "name": "@beehexa/graphkit.react",
+  "version": "0.0.0",
+  "description": "React binding for @beehexa/graphkit: the GraphkitCanvas component, the useGraphkit hook and a renderer factory that draws nodes, edges, edge labels and handles with React components. Works with React 18 and 19.",
+  "keywords": [
+    "graph",
+    "workflow",
+    "canvas",
+    "diagram",
+    "flowchart",
+    "node-editor",
+    "react"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "author": {
+    "name": "Beehexa Corp",
+    "url": "https://www.beehexa.com/"
+  },
+  "homepage": "https://www.beehexa.com/",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "yarn run -T tsc -p tsconfig.build.json",
+    "typecheck": "yarn run -T tsc --noEmit",
+    "test": "cd ../.. && yarn run -T vitest run --project \"graphkit.react*\"",
+    "lint:package": "yarn run -T publint --pack yarn && yarn run -T attw --pack . --profile esm-only"
+  },
+  "peerDependencies": {
+    "@beehexa/graphkit": "workspace:^",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@beehexa/graphkit": "workspace:^",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-18": "npm:react@^18.3.1",
+    "react-dom": "^19.0.0",
+    "react-dom-18": "npm:react-dom@^18.3.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": false
+  }
+}

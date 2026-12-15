@@ -1,0 +1,74 @@
+{
+  "name": "@beehexa/graphkit",
+  "version": "0.0.0",
+  "description": "Framework-free DOM and SVG canvas for graphs and workflows, with obstacle-avoiding edge routing, jump links, history, minimap, whiteboard and PNG export.",
+  "keywords": [
+    "graph",
+    "workflow",
+    "canvas",
+    "diagram",
+    "flowchart",
+    "node-editor",
+    "svg"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "author": {
+    "name": "Beehexa Corp",
+    "url": "https://www.beehexa.com/"
+  },
+  "homepage": "https://www.beehexa.com/",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./whiteboard-geometry-worker": {
+      "types": "./dist/whiteboard-geometry-worker.d.ts",
+      "default": "./dist/whiteboard-geometry-worker.js"
+    },
+    "./theme.css": {
+      "types": "./dist/theme.css.d.ts",
+      "default": "./dist/theme.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css",
+    "./dist/whiteboard-geometry-worker.js"
+  ],
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "MIGRATION.md",
+    "CHANGELOG.md",
+    "docs"
+  ],
+  "scripts": {
+    "build": "yarn run -T tsc -p tsconfig.build.json && node -e \"require('node:fs').cpSync('styles','dist',{recursive:true})\"",
+    "typecheck": "yarn run -T tsc --noEmit",
+    "test": "yarn run -T vitest run",
+    "lint:package": "yarn run -T publint --pack yarn && yarn run -T attw --pack . --profile esm-only"
+  },
+  "dependencies": {
+    "@beehexa/design-tokens": "^2612.12.2",
+    "d3-interpolate": "^3.0.1"
+  },
+  "devDependencies": {
+    "@types/d3-interpolate": "^3.0.4",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vue/server-renderer": "3.5.47",
+    "esbuild": "^0.28.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "vue": "^3.5.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": false
+  }
+}
