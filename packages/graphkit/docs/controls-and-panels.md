@@ -26,7 +26,19 @@ The canvas mounts every part for you. You choose which parts are visible, where 
    canvas.setControlsPolicy({ showZoomOut: false, showFitView: false });
    ```
 
-2. Hide the find, keyboard help and legend buttons through the composition.
+2. Hide the reset view, auto layout, fullscreen or export button with the same policy.
+
+   ```ts
+   // main.ts
+   canvas.setControlsPolicy({
+     showResetView: false,
+     showRelayout: false,
+     showFullscreen: false,
+     showExport: false,
+   });
+   ```
+
+3. Hide the find, keyboard help and legend buttons through the composition.
 
    ```ts
    // main.ts
@@ -37,16 +49,16 @@ The canvas mounts every part for you. You choose which parts are visible, where 
    });
    ```
 
-3. Optional: hide the export button with `viewerActions: { exportButton: false }` when you create the canvas. See [dock export settings](export.md#dock-export-settings).
-4. Optional: hide the whole dock with `canvas.setComposition({ controls: { visible: false } })`.
-5. Optional: show a hidden button again by setting its field to `true`.
+4. Optional: pass the same fields as `controlsPolicy` when you create the canvas, so the button never appears.
+5. Optional: hide the whole dock with `canvas.setComposition({ controls: { visible: false } })`.
+6. Optional: show a hidden button again by setting its field to `true`.
 
    ```ts
    // main.ts
-   canvas.setControlsPolicy({ showFitView: true });
+   canvas.setControlsPolicy({ showFitView: true, showExport: true });
    ```
 
-**Result:** the dock shows only the buttons you keep. A runtime update keeps the fields you set earlier.
+**Result:** the dock shows only the buttons you keep, and Tab skips the hidden ones. A runtime update keeps the fields you set earlier.
 
 ### Add your own button to the dock
 
@@ -221,14 +233,17 @@ The canvas mounts every part for you. You choose which parts are visible, where 
 
 **Before you start:** you have a `canvas` from the [tutorial](tutorial.md).
 
-1. Give the legend one entry for each node kind.
+1. Give the legend one entry for each node kind. Type the list with `LegendKind`.
 
    ```ts
    // main.ts
-   canvas.setLegendKinds([
+   import type { LegendKind } from '@beehexa/graphkit';
+
+   const kinds: LegendKind[] = [
      { kind: 'task', label: 'Task', shape: 'rect' },
      { kind: 'decision', label: 'Decision', shape: 'diamond' },
-   ]);
+   ];
+   canvas.setLegendKinds(kinds);
    ```
 
 2. Optional: move the legend with `canvas.setComposition({ legend: { placement } })`.
@@ -394,6 +409,10 @@ Your code owns what goes inside: dock controls, icons, the panel form and the st
 | `showZoomIn`, `showZoomOut` | `true` | One built-in zoom button while `showZoom` is on. Custom slots are not affected |
 | `showFitView` | `true` | The Fit button and its custom slot |
 | `showInteractive` | `false`, or `true` with `accessibility.showInteractiveControl` | The interaction toggle and its custom slot |
+| `showResetView` | `true` | The Reset view button |
+| `showRelayout` | `true` | The Auto layout button |
+| `showFullscreen` | `true` | The Fullscreen button, when the browser supports it or you pass `viewerActions.fullscreen` |
+| `showExport` | `true` | The Export button. `viewerActions.exportButton: false` removes it whatever this field says |
 | `disableZoomAtBounds` | `false` | Disables a zoom button at the minimum or maximum zoom |
 | `orientation` | `'horizontal'` | `'horizontal'` or `'vertical'` dock |
 | `sourceDefaults` | `false` | Uses Vue Flow defaults: interaction toggle on, zoom disabled at bounds, vertical dock |
@@ -404,7 +423,7 @@ With `sourceDefaults`, the DOM and keyboard order is zoom in, zoom out, fit, int
 
 | Action | Default | Options |
 | --- | --- | --- |
-| Reset view | Always shown | None |
+| Reset view | Shown | Hide it with `showResetView: false` |
 | Auto layout | The built-in layered layout | `viewerActions.relayout`. See [Layout](layout.md) |
 | Fullscreen | Shown when the browser supports it | `viewerActions.fullscreen(enter)` replaces it; `viewerActions.fullscreenTarget` sets the element |
 | Export | Downloads `workflow.png` | See [dock export settings](export.md#dock-export-settings) |
@@ -587,7 +606,10 @@ The refit runs after two equal, measurable frames. This is a heuristic, not proo
 | A centred axis has an offset | The offset is ignored on that axis | Nothing; the other axis keeps its offset |
 | A composition label is empty | Throws `TypeError` | Pass non-empty strings |
 | A controls policy field is not a boolean | Throws `Invalid controls policy.` | Pass booleans |
+| `showExport: true` with `viewerActions.exportButton: false` | No export button | Remove `exportButton: false` |
+| `showFullscreen: true` in a browser without fullscreen | No fullscreen button | Pass `viewerActions.fullscreen` to use your own |
 | The browser does not support fullscreen | No built-in fullscreen button; `supported` is `false` | Hide your button |
+| `edgePresentation.reducedMotion` is `true` | No Pause edge animation button; edges stay still | See [Rendering](rendering.md) |
 | A fullscreen change cannot be observed, such as inside a closed shadow root | No refit | Call `notifyLayoutChange()` or `canvas.fitViewAsync()` |
 | Neither a modal dialog nor a popover top layer is available | The panel isolates background focus and reports `PANEL_MODAL_UNAVAILABLE` | Supply `panel.fallbackHost` |
 | Clipping or stacking of an ancestor | Can still hide the panel | Give the panel a surface outside clipped ancestors |

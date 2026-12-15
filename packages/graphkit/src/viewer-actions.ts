@@ -164,6 +164,18 @@ export function mountWorkflowViewerActions(container: HTMLElement, options: Work
       const active = activeElement(); const fallback = container.closest<HTMLElement>('.graphkit-canvas');
       if (wasFocused && (active === before || !active || active === doc.body) && fallback?.isConnected) fallback.focus({ preventScroll: true });
     },
+    /**
+     * Show or hide mounted action buttons; an action left out is shown. A hidden button leaves the layout and the tab
+     * order. When the hidden button had focus, focus moves to the enclosing canvas, as when a dock slot is hidden.
+     */
+    setActionVisibility(visibility: Readonly<Partial<Record<WorkflowViewerAction, boolean>>>): void {
+      if (destroyed) throw new Error('Viewer actions are destroyed.');
+      if (!visibility || typeof visibility !== 'object' || Object.entries(visibility).some(([key, flag]) => !(['resetView', 'relayout', 'fullscreen', 'exportPng'] as string[]).includes(key) || (flag !== undefined && typeof flag !== 'boolean'))) throw new TypeError('Invalid viewer action visibility.');
+      const before = activeElement(); let wasFocused = false;
+      for (const [action, button] of buttons) { const hidden = visibility[action] === false; if (hidden && button.contains(before)) wasFocused = true; button.hidden = hidden; }
+      const active = activeElement(); const fallback = container.closest<HTMLElement>('.graphkit-canvas');
+      if (wasFocused && (active === before || !active || active === doc.body) && fallback?.isConnected) fallback.focus({ preventScroll: true });
+    },
     setTexts(next: Partial<WorkflowViewerActionTexts>): void { if (destroyed) throw new Error('Viewer actions are destroyed.'); texts = { ...defaults, ...next }; update(); },
     setFullscreen(active: boolean): void { if (destroyed) throw new Error('Viewer actions are destroyed.'); fullscreen = active; update(); },
     setLayoutPending(active: boolean): void { if (destroyed) throw new Error('Viewer actions are destroyed.'); pending = active; update(); },

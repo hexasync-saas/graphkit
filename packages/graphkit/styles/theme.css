@@ -38,6 +38,12 @@
  *   edge label    pill (radius = half the height),          labelBgPadding, labelBgBorderRadius,
  *                 label-small font                          --graphkit-label-font
  *
+ * One accent: `--graphkit-accent`, unset here, recolours the resting and
+ * selected edge, the pressed dock button, the trace bar checkbox, the selected
+ * minimap node and the card icon tile (its background becomes a 15 % tint).
+ * Each part's own variable still wins over the accent, and with the accent
+ * unset every part keeps its design token.
+ *
  * Light and dark follow the design tokens (`data-theme` or the system colour
  * scheme). High contrast (`data-bh-contrast="high"` or forced colours) sets the
  * `--graphkit-contrast-*` roles, which every default reads first.

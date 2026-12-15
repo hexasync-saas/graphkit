@@ -54,7 +54,7 @@ try {
   const liveBefore = await evaluate(`(() => { const p=document.querySelector('[data-edge-id=one]'); const id=p.getAttribute('marker-end').slice(5,-1); return document.getElementById(id).querySelector('path').getAttribute('fill'); })()`);
   const fallback = await read('exportMarkerEvidence()');
   const liveAfter = await evaluate(`(() => { const p=document.querySelector('[data-edge-id=one]'); const id=p.getAttribute('marker-end').slice(5,-1); return document.getElementById(id).querySelector('path').getAttribute('fill'); })()`);
-  assert.equal(liveBefore,'var(--graphkit-edge-active, var(--bh-diagram-selection-ring))'); assert.equal(liveAfter,liveBefore, 'Export must not mutate the live selection marker');
+  assert.equal(liveBefore,'var(--graphkit-edge-active, var(--graphkit-accent, var(--bh-diagram-selection-ring)))'); assert.equal(liveAfter,liveBefore, 'Export must not mutate the live selection marker');
   assert.ok(fallback.magenta>20, `PNG selected edge should restore default marker color: ${fallback.magenta}`);
   await read("canvas.setDefaultEdgeOptions({deletable:false})");
   await read("canvas.graphState.removeEdges(['one','two'])"); assert.deepEqual((await read('canvas.getSnapshot()')).edges.map(edge=>edge.id),['one']);

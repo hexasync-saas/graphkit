@@ -22,18 +22,12 @@ You never rebuild or remount the canvas to theme it. A variable change applies a
 
 The accent appears on edges, the selected dock button, the trace bar, the minimap selection and the card icon tile.
 
-1. Set the accent variables in a rule for a class of your own.
+1. Set `--graphkit-accent` in a rule for a class of your own.
 
    ```css
    /* graph-theme.css */
    .brand-graph {
-     --graphkit-edge: #7c3aed;
-     --graphkit-edge-active: #5b21b6;
-     --graphkit-dock-fg-selected: #5b21b6;
-     --graphkit-trace-bar-accent: #5b21b6;
-     --graphkit-minimap-selected: #5b21b6;
-     --graphkit-card-tile-bg: #ede9fe;
-     --graphkit-card-tile-fg: #5b21b6;
+     --graphkit-accent: #5b21b6;
    }
    ```
 
@@ -47,7 +41,9 @@ The accent appears on edges, the selected dock button, the trace bar, the minima
    host.classList.add('brand-graph');
    ```
 
-**Result:** edges, selection cues and card icon tiles use your accent. Every other part keeps its design token.
+3. Optional: set one of the [accent variables](#accent) to give that part its own colour.
+
+**Result:** edges, selection cues and card icon tiles use your accent, and the tile background is a 15 % tint of it. Every other part keeps its design token.
 
 ### Give a node a tone
 
@@ -217,7 +213,9 @@ flowchart LR
   Own -- "Yes" --> UseOwn["Your value is drawn"]
   Own -- "No" --> Contrast{"High contrast is on?"}
   Contrast -- "Yes" --> UseContrast["--graphkit-contrast-* role is drawn"]
-  Contrast -- "No" --> UseToken["Beehexa design token --bh-* is drawn"]
+  Contrast -- "No" --> Accent{"The part follows the accent and --graphkit-accent is set?"}
+  Accent -- "Yes" --> UseAccent["Your accent is drawn"]
+  Accent -- "No" --> UseToken["Beehexa design token --bh-* is drawn"]
 ```
 
 `theme.css` loads the Beehexa design tokens. graphkit defines no colour of its own: each part reads a `--graphkit-*` variable and falls back to a token.
@@ -233,6 +231,7 @@ A few parts read the contrast role before your variable, for example the edge co
 | Layer | Owner | Example |
 | --- | --- | --- |
 | Design tokens `--bh-*` | `@beehexa/design-tokens`, loaded by `theme.css` | `--bh-color-border-info` |
+| Accent `--graphkit-accent` | You, on the canvas container or an ancestor | `--graphkit-accent` |
 | Component variables `--graphkit-*` | You, on the canvas container or an ancestor | `--graphkit-edge` |
 | Contrast roles `--graphkit-contrast-*` | The canvas, under `data-bh-contrast="high"` | `--graphkit-contrast-edge` |
 
@@ -292,8 +291,26 @@ The older semantic tone names stay supported. Detail-panel header icons read the
 | `tones` | Your stroke and dash per tone name |
 | `executionColors` | Colours per execution state: `reached`, `unfinished`, `failed`, `notTaken` |
 | `name(edge)` | Builds the accessible name of an edge |
+| `reducedMotion` | `true` keeps every edge still. See [Reduced motion](accessibility.md#reduced-motion) |
 
 A failure edge, or an edge whose execution failed, shows a danger-coloured circle-x icon beside its label.
+
+### Accent
+
+`--graphkit-accent` is unset by default. Each part below reads its own variable and its high-contrast role, then the accent, then its design token. The high-contrast column says whether the role is read before or after your variable.
+
+| Part | Own variable | High-contrast role | Token when the accent is unset |
+| --- | --- | --- | --- |
+| Resting edge and arrowhead | `--graphkit-edge` | `--graphkit-contrast-edge`, before | `--bh-color-border-info` |
+| Selected or highlighted edge | `--graphkit-edge-active` | None | `--bh-diagram-selection-ring` |
+| Selection ring of a node, and the stroke of a selected edge | `--graphkit-selection-ring` | None | `--bh-diagram-selection-ring` |
+| Pressed dock button icon | `--graphkit-dock-fg-selected` | `--graphkit-contrast-muted`, after | `--bh-color-text-info` |
+| Trace bar checkbox | `--graphkit-trace-bar-accent` | None | `--bh-color-border-selected` |
+| Selected minimap node | `--graphkit-minimap-selected` | None | `--bh-color-border-selected` |
+| Card icon tile, icon | `--graphkit-card-tile-fg` | `--graphkit-contrast-tone`, before | `--bh-color-icon-info` |
+| Card icon tile, background | `--graphkit-card-tile-bg` | None | `--bh-color-background-info-subtle` |
+
+The tile background uses `color-mix(in srgb, <accent> 15%, transparent)` only when the accent is set. PNG export reads computed colours, so it captures the accent too.
 
 ### Component variables
 
@@ -407,6 +424,7 @@ The skeleton shimmer stops under reduced motion. It does not change the loading 
 
 | Condition | Result | What to do |
 | --- | --- | --- |
+| You set `--graphkit-accent` in a browser without `color-mix()` | The card icon tile has no background; every other part follows the accent | Set `--graphkit-card-tile-bg` too |
 | `--graphkit-label-font: inherit` | A custom property cannot carry `inherit`; the label keeps its font | Use a rule such as `.graphkit-canvas [data-edge-label] { font: inherit }` |
 | A tone name with characters other than letters, digits, `_` and `-` | Ignored; the part uses neutral roles | Use a safe name |
 | An unknown card tone with no `cardTones` entry and no variables | The badge uses neutral roles | Define the tone |

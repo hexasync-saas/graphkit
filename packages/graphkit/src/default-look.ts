@@ -8,7 +8,7 @@
  * through the `--graphkit-contrast-*` roles, as it reaches the cards and edges.
  */
 /** The resting edge and arrowhead ink: the brand blue of the info border role, which flips with the theme. */
-export const workflowDefaultEdgeInk = 'var(--graphkit-contrast-edge, var(--graphkit-edge, var(--bh-color-border-info)))';
+export const workflowDefaultEdgeInk = 'var(--graphkit-contrast-edge, var(--graphkit-edge, var(--graphkit-accent, var(--bh-color-border-info))))';
 const focusWidth = 'var(--graphkit-contrast-focus-width, var(--bh-border-width-focused))';
 const iconInk = 'var(--graphkit-contrast-muted, var(--bh-color-icon))';
 const visuallyHidden = 'position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;';
@@ -21,7 +21,7 @@ export const workflowDefaultLookCss = `
   :where(.graphkit-canvas .graphkit-dock-button[hidden]) { display: none; }
   :where(.graphkit-canvas .graphkit-dock-button:hover:not(:disabled)) { color: var(--graphkit-dock-fg-hover, var(--bh-color-text)); background: var(--graphkit-dock-hover, var(--graphkit-chrome-hover, var(--bh-color-background-neutral-subtle-hover))); }
   :where(.graphkit-canvas .graphkit-dock-button:active:not(:disabled)) { background: var(--graphkit-dock-pressed, var(--bh-color-background-neutral-subtle-pressed)); }
-  :where(.graphkit-canvas .graphkit-dock-button:is([aria-pressed="true"], [aria-expanded="true"]):not(:disabled)) { color: var(--graphkit-dock-fg-selected, var(--graphkit-contrast-muted, var(--bh-color-text-info))); background: var(--graphkit-dock-selected, var(--bh-color-background-selected)); }
+  :where(.graphkit-canvas .graphkit-dock-button:is([aria-pressed="true"], [aria-expanded="true"]):not(:disabled)) { color: var(--graphkit-dock-fg-selected, var(--graphkit-contrast-muted, var(--graphkit-accent, var(--bh-color-text-info)))); background: var(--graphkit-dock-selected, var(--bh-color-background-selected)); }
   :where(.graphkit-canvas .graphkit-dock-button:disabled) { color: var(--graphkit-dock-fg-disabled, var(--bh-color-icon-disabled)); background: transparent; cursor: not-allowed; }
   :where(.graphkit-canvas .graphkit-dock-button:focus-visible) { outline: ${focusWidth} solid var(--bh-color-border-focus); outline-offset: calc(-1 * ${focusWidth}); }
   :where(.graphkit-canvas .graphkit-dock-button:has(> [data-workflow-dock-icon]) > [data-workflow-control-label]) { ${visuallyHidden} }

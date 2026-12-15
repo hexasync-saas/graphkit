@@ -211,7 +211,7 @@ export function resolveWorkflowEdgePresentation(edge: WorkflowEdgeSemantics, opt
   const builtinTone = safeTone && !Object.hasOwn(options.tones ?? {}, safeTone) && Object.hasOwn(builtinEdgeTones, safeTone) ? builtinEdgeTones[safeTone] : undefined;
   const execution = ['reached', 'unfinished', 'failed', 'notTaken'].includes(edge.execution ?? '') ? edge.execution : undefined;
   const runDash = execution === 'unfinished' ? '4 3' : execution === 'notTaken' ? '6 3' : undefined;
-  const fallback = edge.failure || execution === 'failed' ? 'var(--graphkit-edge-failure, var(--bh-diagram-fail-stroke))' : highlighted ? 'var(--graphkit-edge-active, var(--bh-diagram-selection-ring))' : workflowDefaultEdgeInk;
+  const fallback = edge.failure || execution === 'failed' ? 'var(--graphkit-edge-failure, var(--bh-diagram-fail-stroke))' : highlighted ? 'var(--graphkit-edge-active, var(--graphkit-accent, var(--bh-diagram-selection-ring)))' : workflowDefaultEdgeInk;
   const tone = hostTone ?? builtinTone ?? (safeTone ? { stroke: `var(--graphkit-edge-tone-${safeTone}, ${fallback})`, dash: 'none' } : undefined);
   const stroke = (execution && (options.executionColors?.[execution] || executionInk[execution])) || tone?.stroke || fallback;
   const cssTone = safeTone && !hostTone ? safeTone : undefined;

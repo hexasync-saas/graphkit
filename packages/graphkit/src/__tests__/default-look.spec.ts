@@ -17,8 +17,8 @@ it('draws a card without an icon with the built-in icon in an info-toned tile; a
     const rows = (id: string) => host.querySelector<HTMLElement>(`[data-node-id="${id}"] [data-card-rows]`)!;
     const icon = rows('a').querySelector<HTMLElement>('[data-card-field="icon"][data-card-default-icon][aria-hidden="true"]')!;
     expect(icon.querySelector('svg[data-graphkit-icon="node"][aria-hidden="true"]')).not.toBeNull();
-    expect(icon.style.background).toBe('var(--graphkit-card-tile-bg, var(--bh-color-background-info-subtle))');
-    expect(icon.style.color).toBe('var(--graphkit-contrast-tone, var(--graphkit-card-tile-fg, var(--bh-color-icon-info)))');
+    expect(icon.style.background).toBe('var(--graphkit-card-tile-bg, var(--graphkit-internal-accent-tile, var(--bh-color-background-info-subtle)))');
+    expect(icon.style.color).toBe('var(--graphkit-contrast-tone, var(--graphkit-card-tile-fg, var(--graphkit-accent, var(--bh-color-icon-info))))');
     expect(rows('a').querySelector('[data-card-field="kind"]')?.textContent).toBe('Step');
     expect(rows('b').querySelector('[data-card-field="icon"]')).toBeNull();
   } finally { canvas.destroy(); }
@@ -68,7 +68,7 @@ it('draws a resting edge and its arrowhead in the brand blue, and a host edge co
   const { host, canvas } = mount(graph);
   try {
     const path = host.querySelector<SVGPathElement>('path[data-edge-id="e"]')!;
-    const ink = 'var(--graphkit-contrast-edge, var(--graphkit-edge, var(--bh-color-border-info)))';
+    const ink = 'var(--graphkit-contrast-edge, var(--graphkit-edge, var(--graphkit-accent, var(--bh-color-border-info))))';
     expect(path.getAttribute('stroke')).toBe(ink);
     const marker = host.querySelector(`marker[id="${path.getAttribute('marker-end')!.slice(5, -1)}"] path`)!;
     expect(marker.getAttribute('fill')).toBe(ink);

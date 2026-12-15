@@ -282,6 +282,15 @@ In these tables, an outcome is `'committed'`, `'proposed'` or `'cancelled'`. A `
 | `texts` | [Accessibility](accessibility.md) |
 | `onlyRenderVisibleElements`, `culling`, `progressive` | [Large graphs](large-graphs.md#canvas-options) |
 
+| `controlsPolicy` and `setControlsPolicy` field | Default | Hides |
+| --- | --- | --- |
+| `showZoom`, `showZoomIn`, `showZoomOut`, `showFitView` | `true` | Zoom and fit buttons |
+| `showInteractive` | `false` | The interaction toggle |
+| `showResetView`, `showRelayout` | `true` | The Reset view and Auto layout buttons |
+| `showFullscreen`, `showExport` | `true` | The Fullscreen and Export buttons, when they are mounted |
+
+See [visibility policy](controls-and-panels.md#visibility-policy) for every field and rule.
+
 ### Presentation exports
 
 | Export | Kind | Purpose | Page |
@@ -304,6 +313,8 @@ In these tables, an outcome is `'committed'`, `'proposed'` or `'cancelled'`. A `
 | `createWorkflowEdgeToolbar`, `bindWorkflowEdgeToolbar` | function | Edge toolbar | [Controls and panels](controls-and-panels.md) |
 | `createWorkflowDetailPanel`, `createWorkflowCanvasStatus` | function | Detail panel and status display | [Controls and panels](controls-and-panels.md) |
 | `mountWorkflowViewerActions`, `resolveWorkflowControlsPolicy`, `applyWorkflowControlsPolicy` | function | Dock actions and control visibility | [Controls and panels](controls-and-panels.md) |
+| `WorkflowControlsPolicy` | type | Fields of `controlsPolicy` and `setControlsPolicy` | [Controls and panels](controls-and-panels.md#visibility-policy) |
+| `LegendKind`, `LegendTexts` | type | One `setLegendKinds` entry; the legend's text labels | [Controls and panels](controls-and-panels.md#legend) |
 | `createWorkflowDockIcons`, `createWorkflowFullscreen` | function | Dock icons and fullscreen | [Controls and panels](controls-and-panels.md) |
 | `createWorkflowProgressiveMount`, `createWorkflowProgressiveClock` | function | Mount a graph in priority order | [Large graphs](large-graphs.md#mount-a-graph-in-priority-order-in-your-own-renderer) |
 | `createWorkflowProgressiveGeometryHost`, `prepareWorkflowProgressiveGeometry` | function | Geometry for progressive mounting | [Large graphs](large-graphs.md#show-a-large-graph-quickly-on-first-load) |

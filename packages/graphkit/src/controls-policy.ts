@@ -6,14 +6,25 @@ export interface WorkflowControlsPolicy {
   showZoomOut?: boolean;
   showFitView: boolean;
   showInteractive: boolean;
+  /**
+   * Hide a viewer action in the control dock. Each defaults to `true` (shown). A hidden button is removed from the
+   * layout and the tab order. A button that is not mounted stays absent whatever its flag says: export when
+   * `viewerActions.exportButton` is `false` or no export path exists, fullscreen when the browser cannot enter it.
+   */
+  showResetView?: boolean;
+  showRelayout?: boolean;
+  showFullscreen?: boolean;
+  showExport?: boolean;
   disableZoomAtBounds: boolean;
   orientation: 'horizontal' | 'vertical';
 }
 
+const viewerActionFlags = ['showResetView', 'showRelayout', 'showFullscreen', 'showExport'] as const;
+
 /** The legacy defaults retain the existing Beehexa controls; source defaults are opt-in. */
 export function resolveWorkflowControlsPolicy(options: Partial<WorkflowControlsPolicy> = {}, sourceDefaults = false): WorkflowControlsPolicy {
   const result = { showZoom: true, showFitView: true, showInteractive: sourceDefaults, disableZoomAtBounds: sourceDefaults, orientation: sourceDefaults ? 'vertical' as const : 'horizontal' as const, ...options };
-  if (typeof result.showZoom !== 'boolean' || (result.showZoomIn !== undefined && typeof result.showZoomIn !== 'boolean') || (result.showZoomOut !== undefined && typeof result.showZoomOut !== 'boolean') || typeof result.showFitView !== 'boolean' || typeof result.showInteractive !== 'boolean' || typeof result.disableZoomAtBounds !== 'boolean' || (result.orientation !== 'horizontal' && result.orientation !== 'vertical')) throw new TypeError('Invalid controls policy.');
+  if (typeof result.showZoom !== 'boolean' || (result.showZoomIn !== undefined && typeof result.showZoomIn !== 'boolean') || (result.showZoomOut !== undefined && typeof result.showZoomOut !== 'boolean') || viewerActionFlags.some(key => result[key] !== undefined && typeof result[key] !== 'boolean') || typeof result.showFitView !== 'boolean' || typeof result.showInteractive !== 'boolean' || typeof result.disableZoomAtBounds !== 'boolean' || (result.orientation !== 'horizontal' && result.orientation !== 'vertical')) throw new TypeError('Invalid controls policy.');
   return result;
 }
 

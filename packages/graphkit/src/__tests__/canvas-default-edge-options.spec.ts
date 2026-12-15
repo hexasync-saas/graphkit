@@ -38,7 +38,7 @@ it('uses optional default marker color without overriding selected or failure co
   const { host, canvas } = mount({ defaultMarkerColor: 'rebeccapurple' });
   const marker = (id: string) => { const path = host.querySelector(`[data-edge-id="${id}"]`)!; const markerId = path.getAttribute('marker-end')!.slice(5, -1); return host.querySelector<SVGPathElement>(`marker[id="${markerId}"] path`)!; };
   expect(marker('one').getAttribute('fill')).toBe('rebeccapurple');
-  canvas.graphState.updateEdge('one', { selected: true }); expect(marker('one').getAttribute('fill')).toBe('var(--graphkit-edge-active, var(--bh-diagram-selection-ring))');
+  canvas.graphState.updateEdge('one', { selected: true }); expect(marker('one').getAttribute('fill')).toBe('var(--graphkit-edge-active, var(--graphkit-accent, var(--bh-diagram-selection-ring)))');
   canvas.graphState.updateEdge('one', { selected: false, variant: 'failure' }); expect(marker('one').getAttribute('fill')).toBe('var(--graphkit-edge-failure, var(--bh-diagram-fail-stroke))');
   canvas.graphState.updateEdge('one', { variant: 'default', data: { execution: 'failed' } }); expect(marker('one').getAttribute('fill')).toBe('var(--graphkit-edge-execution-failed, var(--bh-diagram-fail-stroke))');
   canvas.destroy();
@@ -132,17 +132,17 @@ it('updates default marker color at runtime and returns to theme tokens on reset
   const { host, canvas } = mount(); const path = host.querySelector('[data-edge-id="one"]')!; const id = path.getAttribute('marker-end')!.slice(5, -1); const shape = host.querySelector(`marker[id="${id}"] path`)!;
   canvas.setDefaultMarkerColor('orange'); expect(shape.getAttribute('fill')).toBe('orange');
   expect(() => canvas.setDefaultMarkerColor('')).toThrow(TypeError); expect(shape.getAttribute('fill')).toBe('orange');
-  canvas.setDefaultMarkerColor(); expect(shape.getAttribute('fill')).toBe('var(--graphkit-contrast-edge, var(--graphkit-edge, var(--bh-color-border-info)))'); canvas.destroy();
+  canvas.setDefaultMarkerColor(); expect(shape.getAttribute('fill')).toBe('var(--graphkit-contrast-edge, var(--graphkit-edge, var(--graphkit-accent, var(--bh-color-border-info))))'); canvas.destroy();
 });
 it('applies edge CSS defaults and overrides while preserving semantic focus, selection and failure', () => {
   const { host, canvas } = mount({ defaultEdgeOptions: { style: { stroke: 'red', strokeWidth: 5, opacity: 0.7 } } });
   const path = host.querySelector<SVGPathElement>('[data-edge-id="one"]')!;
   expect(path.style.stroke).toBe('red'); expect(path.style.strokeWidth).toBe('5'); expect(path.style.opacity).toBe('0.7');
-  canvas.graphState.updateEdge('one', { selected: true }); expect(path.style.stroke).toBe('var(--graphkit-edge-active, var(--bh-diagram-selection-ring))');
+  canvas.graphState.updateEdge('one', { selected: true }); expect(path.style.stroke).toBe('var(--graphkit-edge-active, var(--graphkit-accent, var(--bh-diagram-selection-ring)))');
   canvas.graphState.updateEdge('one', { selected: false, variant: 'failure' }); expect(path.style.stroke).toBe('var(--graphkit-edge-failure, var(--bh-diagram-fail-stroke))');
   canvas.graphState.updateEdge('one', { variant: 'default', style: { stroke: 'blue', strokeWidth: 3 } }); expect(path.style.stroke).toBe('blue'); expect(path.style.strokeWidth).toBe('3'); expect(path.style.opacity).toBe('');
   canvas.setDefaultEdgeOptions({ style: { stroke: 'green' } }); expect(path.style.stroke).toBe('blue');
-  canvas.graphState.updateEdge('one', { style: undefined }); expect(path.getAttribute('stroke')).toBe('var(--graphkit-contrast-edge, var(--graphkit-edge, var(--bh-color-border-info)))'); expect(path.style.stroke).toBe(''); canvas.destroy();
+  canvas.graphState.updateEdge('one', { style: undefined }); expect(path.getAttribute('stroke')).toBe('var(--graphkit-contrast-edge, var(--graphkit-edge, var(--graphkit-accent, var(--bh-color-border-info))))'); expect(path.style.stroke).toBe(''); canvas.destroy();
 });
 it('exposes an accessible animation pause control only when needed and preserves edge overrides', () => {
   const { host, canvas } = mount({ defaultEdgeOptions: { animated: true } });
@@ -157,7 +157,7 @@ it('exposes an accessible animation pause control only when needed and preserves
 it('keeps styled edge focus and trace visible and returns to the host style afterwards', () => {
   const { host, canvas } = mount({ defaultEdgeOptions: { style: { stroke: 'red' } } }); const path = host.querySelector<SVGPathElement>('[data-edge-id="one"]')!;
   const hit = host.querySelector<SVGElement>('[data-edge-hit="one"]')!; hit.focus(); expect(host.querySelector('[data-edge-focus="one"]')).not.toBeNull(); expect(path.style.stroke).toBe('red');
-  hit.blur(); canvas.trace('a', { direction: 'out', depth: 1 }); expect(path.style.stroke).toBe('var(--graphkit-edge-active, var(--bh-diagram-selection-ring))');
+  hit.blur(); canvas.trace('a', { direction: 'out', depth: 1 }); expect(path.style.stroke).toBe('var(--graphkit-edge-active, var(--graphkit-accent, var(--bh-diagram-selection-ring)))');
   canvas.clearTrace(); expect(path.style.stroke).toBe('red'); canvas.destroy();
 });
 it('rejects malformed style before changing the effective defaults', () => {
@@ -173,7 +173,7 @@ it('derives selected presentation from defaults while selection queries retain a
   expect(host.querySelector('[data-edge-hit="one"]')?.getAttribute('aria-pressed')).toBe('true');
   expect(host.querySelector('[data-edge-hit="two"]')?.getAttribute('aria-pressed')).toBe('false');
   const first = host.querySelector<SVGPathElement>('[data-edge-id="one"]')!;
-  expect(first.style.stroke).toBe('var(--graphkit-edge-active, var(--bh-diagram-selection-ring))'); expect(first.style.opacity).toBe('1');
+  expect(first.style.stroke).toBe('var(--graphkit-edge-active, var(--graphkit-accent, var(--bh-diagram-selection-ring)))'); expect(first.style.opacity).toBe('1');
   expect(canvas.getSelectedEdges()).toEqual([]); expect(canvas.getSnapshot().edges[0]).not.toHaveProperty('selected');
   canvas.setDefaultEdgeOptions({ selected: false }); expect(host.querySelector('[data-edge-hit="one"]')?.getAttribute('aria-pressed')).toBe('false');
   expect(canvas.getSelectedEdges()).toEqual([]); canvas.destroy();

@@ -484,7 +484,7 @@ These types cover native attribute values and event functions. They do not imple
 | `markerStart`, `markerEnd` | descriptor, ID string or `null` | Arrowheads; see [Edge markers](#edge-markers) |
 | `tone` | `string` | Stroke tone; see [Tones](theming.md#tones) |
 | `variant` | `'default'`, `'failure'` | A failure edge gets a failure cue |
-| `animated` | `boolean` | Animated stroke; the dock offers pause and resume |
+| `animated` | `boolean` | Animated stroke; the dock offers pause and resume. [`edgePresentation.reducedMotion`](accessibility.md#reduced-motion) keeps it still |
 | `style` | style record | CSS on the edge path. Semantic interaction states keep precedence |
 | `hidden` | `boolean` | Hides the edge |
 

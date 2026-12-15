@@ -56,7 +56,7 @@ try {
   const paths = await evaluate("['one','two'].map(id=>document.querySelector('[data-edge-id='+id+']').getAttribute('d'))"); assert.notEqual(paths[0],paths[1]);
   const snapshot=await read('canvas.getSnapshot()'); assert.equal(snapshot.edges[0].type,undefined); assert.equal(snapshot.edges[0].label,undefined);
   assert.equal(await marker('one'),'rebeccapurple');
-  await read("canvas.graphState.updateEdge('one',{selected:true})"); assert.equal(await marker('one'),'var(--graphkit-edge-active, var(--bh-diagram-selection-ring))'); assert.equal(await ink('one'),await token('--bh-diagram-selection-ring'));
+  await read("canvas.graphState.updateEdge('one',{selected:true})"); assert.equal(await marker('one'),'var(--graphkit-edge-active, var(--graphkit-accent, var(--bh-diagram-selection-ring)))'); assert.equal(await ink('one'),await token('--bh-diagram-selection-ring'));
   await read("canvas.graphState.updateEdge('one',{selected:false,variant:'failure'})"); assert.equal(await marker('one'),'var(--graphkit-edge-failure, var(--bh-diagram-fail-stroke))'); const lightFailure=await ink('one'); assert.equal(lightFailure,await token('--bh-color-text-danger'));
   await evaluate("document.documentElement.dataset.theme='dark'"); assert.equal(await ink('one'),await token('--bh-color-text-danger')); assert.notEqual(await ink('one'),lightFailure,'The failure marker must follow the theme.');
   await evaluate("document.querySelector('.graphkit-canvas').style.setProperty('--graphkit-edge-failure','rgb(1, 2, 3)')"); assert.equal(await ink('one'),'rgb(1, 2, 3)','A host edge token must reach the marker.'); await evaluate("document.querySelector('.graphkit-canvas').style.removeProperty('--graphkit-edge-failure')");

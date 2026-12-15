@@ -73,7 +73,7 @@ describe('workflow edge semantics', () => {
     expect(presentation.dash).toBe('6 3');
     expect(presentation.animate).toBe(false);
     expect(presentation.accessibleName).toBe('A to B: notTaken');
-    expect(resolveWorkflowEdgePresentation({ ...base, tone: 'unsafe\n' }, { tones: { 'unsafe\n': { stroke: 'red' } } }).stroke).toBe('var(--graphkit-contrast-edge, var(--graphkit-edge, var(--bh-color-border-info)))');
+    expect(resolveWorkflowEdgePresentation({ ...base, tone: 'unsafe\n' }, { tones: { 'unsafe\n': { stroke: 'red' } } }).stroke).toBe('var(--graphkit-contrast-edge, var(--graphkit-edge, var(--graphkit-accent, var(--bh-color-border-info))))');
   });
   it('keeps hover dashes static even when reduced motion is not requested', () => {
     expect(resolveWorkflowEdgePresentation({ ...base, active: true })).toMatchObject({ dash: '6 4', animate: false });
@@ -113,7 +113,7 @@ describe('Beehexa generic edge tones', () => {
   });
   it('keeps host overrides and resolves safe custom tone aliases', () => {
     expect(resolveWorkflowEdgePresentation({source:'A',target:'B',tone:'red'},{tones:{red:{stroke:'purple',dash:'1 3'}}})).toMatchObject({stroke:'purple',dash:'1 3'});
-    expect(resolveWorkflowEdgePresentation({source:'A',target:'B',tone:'unknown'})).toMatchObject({stroke:'var(--graphkit-edge-tone-unknown, var(--graphkit-contrast-edge, var(--graphkit-edge, var(--bh-color-border-info))))',dash:'none',cssDash:'var(--graphkit-edge-tone-unknown-dash, none)'});
+    expect(resolveWorkflowEdgePresentation({source:'A',target:'B',tone:'unknown'})).toMatchObject({stroke:'var(--graphkit-edge-tone-unknown, var(--graphkit-contrast-edge, var(--graphkit-edge, var(--graphkit-accent, var(--bh-color-border-info)))))',dash:'none',cssDash:'var(--graphkit-edge-tone-unknown-dash, none)'});
   });
 });
 

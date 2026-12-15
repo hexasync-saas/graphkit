@@ -225,7 +225,7 @@ export function createWorkflowMinimap(host: HTMLElement, initial: MinimapState, 
         const defaultFill = parents.has(n.id) ? 'var(--graphkit-group-bg, var(--bh-diagram-node-fill))' : 'var(--graphkit-minimap-node, var(--bh-diagram-node-fill))';
         const fill = config.geometryMode === 'vue-flow' ? nodeColor || background || defaultFill : nodeColor ?? defaultFill;
         const strokeValue = valueFor(config.nodeStrokeColor); if (destroyed) return;
-        const stroke = strokeValue ?? (n.selected ? 'var(--graphkit-minimap-selected, var(--bh-color-border-selected))' : parents.has(n.id) ? 'var(--graphkit-group-border, var(--bh-diagram-node-border))' : 'none');
+        const stroke = strokeValue ?? (n.selected ? 'var(--graphkit-minimap-selected, var(--graphkit-accent, var(--bh-color-border-selected)))' : parents.has(n.id) ? 'var(--graphkit-group-border, var(--bh-diagram-node-border))' : 'none');
         const scaleStroke = config.nodeStrokeWidth === undefined && (n.selected === true || parents.has(n.id));
         const strokeWidth = String(config.nodeStrokeWidth ?? (n.selected ? 6 : parents.has(n.id) ? 2 : 1));
         const bands = config.nodeShapeMode === 'vue-flow' ? undefined : shapeBands(shape, n.position.x, n.position.y, n.width, n.height, 8, n.width * .2).bands;
@@ -243,7 +243,7 @@ export function createWorkflowMinimap(host: HTMLElement, initial: MinimapState, 
       if (selectedFactory) {
         const color = valueFor(config.nodeColor); if (destroyed) return; const background = config.geometryMode === 'vue-flow' ? n.style?.background || n.style?.backgroundColor : undefined;
         const contextNode = callbackNode(); if (destroyed) return; const isParent = parents.has(n.id); const faded = !!state.trace && !state.trace.has(n.id); const defaultFill = isParent ? 'var(--graphkit-group-bg, var(--bh-diagram-node-fill))' : 'var(--graphkit-minimap-node, var(--bh-diagram-node-fill))'; const contextColor = config.geometryMode === 'vue-flow' ? color || background || defaultFill : color ?? defaultFill;
-        const strokeColor = valueFor(config.nodeStrokeColor) ?? (n.selected ? 'var(--graphkit-minimap-selected, var(--bh-color-border-selected))' : isParent ? 'var(--graphkit-group-border, var(--bh-diagram-node-border))' : 'none'); if (destroyed) return;
+        const strokeColor = valueFor(config.nodeStrokeColor) ?? (n.selected ? 'var(--graphkit-minimap-selected, var(--graphkit-accent, var(--bh-color-border-selected)))' : isParent ? 'var(--graphkit-group-border, var(--bh-diagram-node-border))' : 'none'); if (destroyed) return;
         const context: WorkflowMinimapNodeContext = { node: contextNode, isParent, faded, color: contextColor, strokeColor, strokeWidth: config.nodeStrokeWidth ?? (n.selected ? 6 : isParent ? 2 : 1), borderRadius: config.nodeBorderRadius ?? (config.nodeShapeMode === 'vue-flow' ? 5 : 8) };
         if (item) item.renderer.update(context);
         else { const factory = selectedFactory; const renderer = factory(group, context); if (!renderer || typeof renderer.update !== 'function' || typeof renderer.dispose !== 'function') { if (renderer && typeof renderer.dispose === 'function') renderer.dispose(); throw new TypeError('Minimap renderer must provide update and dispose.'); } if (destroyed || revision !== frame) { renderer.dispose(); return; } item = { group, renderer, factory }; rendered.set(n.id, item); }
@@ -260,7 +260,7 @@ export function createWorkflowMinimap(host: HTMLElement, initial: MinimapState, 
       const defaultFill = parents.has(n.id) ? 'var(--graphkit-group-bg, var(--bh-diagram-node-fill))' : 'var(--graphkit-minimap-node, var(--bh-diagram-node-fill))';
       outline.setAttribute('fill', config.geometryMode === 'vue-flow' ? nodeColor || sourceBackground || defaultFill : nodeColor ?? defaultFill);
       const strokeColor = valueFor(config.nodeStrokeColor); if (destroyed) return;
-      outline.setAttribute('stroke', strokeColor ?? (n.selected ? 'var(--graphkit-minimap-selected, var(--bh-color-border-selected))' : parents.has(n.id) ? 'var(--graphkit-group-border, var(--bh-diagram-node-border))' : 'none'));
+      outline.setAttribute('stroke', strokeColor ?? (n.selected ? 'var(--graphkit-minimap-selected, var(--graphkit-accent, var(--bh-color-border-selected)))' : parents.has(n.id) ? 'var(--graphkit-group-border, var(--bh-diagram-node-border))' : 'none'));
       if (strokeColor === undefined) outline.setAttribute('data-minimap-default-stroke', '');
       if (config.nodeStrokeWidth === undefined) outline.setAttribute('data-minimap-default-width', '');
       outline.setAttribute('stroke-width', String(config.nodeStrokeWidth ?? (n.selected ? 6 : parents.has(n.id) ? 2 : 1)));

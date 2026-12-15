@@ -407,6 +407,7 @@ Fields of `texts.accessibility`. Call `canvas.setTexts(texts)` to update mounted
 | Page class `bh-motion-reduced` | Honoured, also through exposed ancestors across shadow roots and open slots |
 | System preference | Honoured |
 | `reducedMotion: true` in a transition's options, such as `fitViewAsync` | Suppresses motion too; `false` cannot override the page or the system |
+| `edgePresentation.reducedMotion: true` when you create the canvas | Edges of that canvas never animate, and the dock hides its Pause edge animation button. Default `false` |
 
 | Method | Description |
 | --- | --- |
@@ -474,6 +475,7 @@ Set `data-bh-contrast="high"` on the canvas, an ancestor or its shadow host. See
 | The canvas is in a closed shadow root | Document capture keeps precedence, because the inner event path is hidden | Nothing |
 | You move the canvas into a closed shadow root | Motion changes are not observed | Call `canvas.refreshMotionContext()`, or put `bh-motion-reduced` on an observable ancestor |
 | `reducedMotion: false` on a transition | Cannot override the page or system preference | Nothing |
+| You change `edgePresentation.reducedMotion` after creation | No effect; the canvas reads it once | Create the canvas again, or call `canvas.setEdgeAnimationPaused(true)` |
 | A standalone scheduler transition | Has no DOM context for motion | Pass `reducedMotion` yourself |
 | A system reduced-motion preference and the panel setting | The system wins while it applies; the user's choice returns after | Nothing |
 | The panel cannot write `localStorage` | Shows your `saveFailed` text | Nothing |

@@ -23,7 +23,7 @@ it('uses source theme variables for frames, nodes, selection and mask', () => {
     expect(outline('other').getAttribute('fill')).toBe('var(--graphkit-minimap-node, var(--bh-diagram-node-fill))');
     expect(host.querySelector('[data-minimap-mask]')!.getAttribute('fill')).toBe('var(--graphkit-minimap-mask, var(--bh-color-surface-scrim))');
     map.update({ ...state, nodes: state.nodes.map(node => node.id === 'group' ? { ...node, selected: true } : node) });
-    expect(outline('group').getAttribute('stroke')).toBe('var(--graphkit-minimap-selected, var(--bh-color-border-selected))');
+    expect(outline('group').getAttribute('stroke')).toBe('var(--graphkit-minimap-selected, var(--graphkit-accent, var(--bh-color-border-selected)))');
     expect(outline('group').getAttribute('stroke-width')).toBe('6');
     expect(outline('group').hasAttribute('vector-effect')).toBe(false);
     map.update({ ...state, nodes: state.nodes.filter(node => node.id !== 'child') });

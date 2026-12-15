@@ -1156,6 +1156,9 @@ export function createWorkflowCanvas(host: HTMLElement, initialGraph: WorkflowCa
   let invalidateCulling = () => {};
   const root = doc.createElement('div');
   root.className = 'graphkit-canvas';
+  // edgePresentation.reducedMotion keeps this canvas's edges still. Its own attribute: the motion context toggles and removes data-workflow-reduced-motion.
+  const staticEdges = options.edgePresentation?.reducedMotion === true;
+  if (staticEdges) root.setAttribute('data-workflow-static-edges', '');
   const motionPreferenceListeners = new Set<(reduced: boolean) => void>();
   let refreshMotionContext = () => {};
   let destroyMotionContext = () => {};
@@ -1196,7 +1199,7 @@ export function createWorkflowCanvas(host: HTMLElement, initialGraph: WorkflowCa
       .graphkit-canvas [data-workflow-forced-marker="selected"] > path:not([fill="none"]) { fill: Highlight !important; }
     }
     .graphkit-canvas [data-workflow-jump-flashed="true"] { outline: var(--bh-border-width-focused) solid var(--bh-color-border-focus) !important; outline-offset: var(--bh-state-focus-offset) !important; }
-    .bh-motion-reduced .graphkit-canvas [data-edge-id], .graphkit-canvas.bh-motion-reduced [data-edge-id], .graphkit-canvas[data-workflow-reduced-motion] [data-edge-id] { animation: none !important; transition: none !important; }
+    .bh-motion-reduced .graphkit-canvas [data-edge-id], .graphkit-canvas.bh-motion-reduced [data-edge-id], .graphkit-canvas[data-workflow-reduced-motion] [data-edge-id], .graphkit-canvas[data-workflow-static-edges] [data-edge-id] { animation: none !important; transition: none !important; }
     @media (prefers-reduced-motion: reduce) { .graphkit-canvas [data-edge-id] { animation: none !important; transition: none !important; } }`;
   motionStyle.textContent += workflowDefaultLookCss + workflowContrastStyles;
   root.append(motionStyle);
@@ -3753,7 +3756,7 @@ export function createWorkflowCanvas(host: HTMLElement, initialGraph: WorkflowCa
       nodePreviewShadow.delete(element);
       for (const key of nodeStyleKeys.get(node.id) ?? []) element.style.removeProperty(key);
       const previewShadowBase = element.style.getPropertyValue('box-shadow'); const previewShadowPriority = element.style.getPropertyPriority('box-shadow');
-      element.style.boxShadow = node.selected ? '0 0 0 2px var(--bh-diagram-selection-ring)' : node.id === previewed ? '0 0 0 2px var(--bh-color-border-focus)' : '';
+      element.style.boxShadow = node.selected ? '0 0 0 2px var(--graphkit-selection-ring, var(--graphkit-accent, var(--bh-diagram-selection-ring)))' : node.id === previewed ? '0 0 0 2px var(--bh-color-border-focus)' : '';
       const shaped = !builtInGroup && !!node.shape && node.shape !== 'rect';
       const annotation = registeredType === 'whiteboard-freehand' || registeredType === 'whiteboard-rectangle';
       // The default look raises a rectangular card off the canvas (`default-look.ts`); groups, outlines and annotations draw their own.
@@ -3992,7 +3995,7 @@ export function createWorkflowCanvas(host: HTMLElement, initialGraph: WorkflowCa
         path.setAttribute('fill', 'none'); path.setAttribute('stroke-width', '2');
         paths.set(edge.id, path); edgeElementIds.set(path, edge.id);
       }
-      path.setAttribute('stroke', edge.selected ? 'var(--bh-diagram-selection-ring)' : edge.variant === 'failure' ? 'var(--bh-color-text-danger)' : workflowDefaultEdgeInk);
+      path.setAttribute('stroke', edge.selected ? 'var(--graphkit-selection-ring, var(--graphkit-accent, var(--bh-diagram-selection-ring)))' : edge.variant === 'failure' ? 'var(--bh-color-text-danger)' : workflowDefaultEdgeInk);
       path.setAttribute('stroke-width', edge.selected ? '4' : '2');
       if (edge.variant === 'failure') path.setAttribute('stroke-dasharray', '5 4'); else path.removeAttribute('stroke-dasharray');
       path.setAttribute('marker-end', `url(#${edge.variant === 'failure' ? failureMarkerId : markerId})`);
@@ -5725,7 +5728,7 @@ export function createWorkflowCanvas(host: HTMLElement, initialGraph: WorkflowCa
   animationButton.dataset.workflowAnimationPause = '';
   updateEdgeAnimationControl = () => {
     const hasAnimation = visibleEdges.some(edge => edge.animated === true || !!edge.style?.animation || !!edge.style?.animationName || !!edge.style?.['animation-name']);
-    animationButton.hidden = !hasAnimation;
+    animationButton.hidden = !hasAnimation || staticEdges;
     const paused = edgeAnimationPaused || !composition.controls.visible;
     root.dataset.edgeAnimationPaused = String(paused);
     const label = edgeAnimationPaused ? canvasTexts.edgeAnimation?.resume ?? 'Resume edge animation' : canvasTexts.edgeAnimation?.pause ?? 'Pause edge animation';
@@ -5790,6 +5793,8 @@ export function createWorkflowCanvas(host: HTMLElement, initialGraph: WorkflowCa
     if (destroyed || revision !== controlsPolicyRevision) return;
     const labels = accessibility.ariaLabelConfig; const flags = interaction.get();
     applyWorkflowControlsPolicy({ container: controls, zoomIn: zoomInButton, zoomOut: zoomOutButton, fitView: fitButton, interactive: interactiveButton, focusFallback: root }, policy, { zoom: viewportController.get().zoom, minZoom: minimumZoom, maxZoom: maximumZoom, ...flags }, { zoomIn: labels?.['controls.zoomIn.ariaLabel'] ?? composition.labels.zoomIn, zoomOut: labels?.['controls.zoomOut.ariaLabel'] ?? composition.labels.zoomOut, fitView: labels?.['controls.fitView.ariaLabel'] ?? composition.labels.fitView, interactive: labels?.['controls.interactive.ariaLabel'] ?? 'Toggle interactivity' });
+    if (destroyed || revision !== controlsPolicyRevision) return;
+    viewerActions?.setActionVisibility({ resetView: policy.showResetView !== false, relayout: policy.showRelayout !== false, fullscreen: policy.showFullscreen !== false, exportPng: policy.showExport !== false });
     if (destroyed || revision !== controlsPolicyRevision) return;
     viewerActions?.setControlSlotVisibility(policy);
   };
@@ -7604,7 +7609,7 @@ export function createWorkflowCanvas(host: HTMLElement, initialGraph: WorkflowCa
         else {
           if (!isSelected && !element.dataset.previewed && previousPreview) {
             if (previewOwned) { element.style.removeProperty('box-shadow'); if (previousPreview.base) element.style.setProperty('box-shadow', previousPreview.base, previousPreview.priority); }
-          } else element.style.boxShadow = isSelected ? '0 0 0 2px var(--bh-diagram-selection-ring)' : element.dataset.previewed ? '0 0 0 2px var(--bh-color-border-focus)' : '';
+          } else element.style.boxShadow = isSelected ? '0 0 0 2px var(--graphkit-selection-ring, var(--graphkit-accent, var(--bh-diagram-selection-ring)))' : element.dataset.previewed ? '0 0 0 2px var(--bh-color-border-focus)' : '';
           if (element.dataset.previewed && (previousPreview || !isSelected)) nodePreviewShadow.set(element, { base: previewBase, priority: previewPriority, applied: element.style.getPropertyValue('box-shadow'), appliedPriority: element.style.getPropertyPriority('box-shadow') });
         }
       }

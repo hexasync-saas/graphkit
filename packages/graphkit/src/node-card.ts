@@ -97,6 +97,9 @@ export function createWorkflowNodeCardRenderer(options: {
     const doc = container.ownerDocument;
     const root = doc.createElement('div'); root.dataset.workflowNodeCard = ''; root.setAttribute('role', 'group');
     Object.assign(root.style, { position: 'relative', minWidth: '0', width: '100%', boxSizing: 'border-box', color: 'var(--graphkit-node-title, var(--bh-diagram-node-title))' });
+    // The default tile background tints --graphkit-accent only when the host sets it. With the accent unset this property
+    // is invalid at computed-value time, so the tile's var() falls back to the design token exactly as before.
+    root.style.setProperty('--graphkit-internal-accent-tile', 'color-mix(in srgb, var(--graphkit-accent) 15%, transparent)');
     const rows = doc.createElement('div'); rows.dataset.cardRows = '';
     const overview = doc.createElement('div'); overview.dataset.cardOverview = ''; overview.setAttribute('aria-hidden', 'true');
     Object.assign(overview.style, { position: 'absolute', inset: '0', display: 'flex', alignItems: 'center', boxSizing: 'border-box', gap: 'var(--bh-space-100)' });
@@ -265,7 +268,7 @@ export function createWorkflowNodeCardRenderer(options: {
       if (tone) root.dataset.cardTone = tone; else delete root.dataset.cardTone;
       // Without a tone the default look paints the tile in the brand's info tone, as beehexa.design's step tiles; a tone
       // that neither the host nor the design tokens define stays neutral.
-      const badgeTone = resolveWorkflowNodeCardTone(tone, options.tones) ?? (tone ? { background: 'var(--bh-color-background-neutral-subtle)', color: 'var(--bh-color-icon)' } : { background: 'var(--graphkit-card-tile-bg, var(--bh-color-background-info-subtle))', color: 'var(--graphkit-card-tile-fg, var(--bh-color-icon-info))' });
+      const badgeTone = resolveWorkflowNodeCardTone(tone, options.tones) ?? (tone ? { background: 'var(--bh-color-background-neutral-subtle)', color: 'var(--bh-color-icon)' } : { background: 'var(--graphkit-card-tile-bg, var(--graphkit-internal-accent-tile, var(--bh-color-background-info-subtle)))', color: 'var(--graphkit-card-tile-fg, var(--graphkit-accent, var(--bh-color-icon-info)))' });
       const explicitTone = !!tone && Object.hasOwn(options.tones ?? {}, tone);
       const badgeBackground = tone && !explicitTone ? `var(--graphkit-tone-${tone}-bg, ${badgeTone.background})` : badgeTone.background;
       const badgeColor = explicitTone ? badgeTone.color : tone ? `var(--graphkit-tone-${tone}-fg, var(--graphkit-contrast-tone, ${badgeTone.color}))` : `var(--graphkit-contrast-tone, ${badgeTone.color})`;

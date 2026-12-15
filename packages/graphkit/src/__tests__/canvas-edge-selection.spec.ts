@@ -18,7 +18,7 @@ describe('edge selection', () => {
     host.querySelector<HTMLElement>('[data-node-id="a"]')!.click();
     hit('e1').dispatchEvent(new MouseEvent('click', { bubbles: true, ctrlKey: true }));
     expect(canvas.getSelectedNodes().map(node => node.id)).toEqual(['a']); expect(canvas.getSelectedEdges().map(edge => edge.id)).toEqual(['e1']);
-    expect(hit('e1').getAttribute('aria-pressed')).toBe('true'); expect(host.querySelector('[data-edge-id="e1"]')?.getAttribute('stroke')).toBe('var(--graphkit-edge-active, var(--bh-diagram-selection-ring))');
+    expect(hit('e1').getAttribute('aria-pressed')).toBe('true'); expect(host.querySelector('[data-edge-id="e1"]')?.getAttribute('stroke')).toBe('var(--graphkit-edge-active, var(--graphkit-accent, var(--bh-diagram-selection-ring)))');
     hit('e2').dispatchEvent(new MouseEvent('click', { bubbles: true }));
     expect(canvas.getSelectedNodes()).toEqual([]); expect(canvas.getSelectedEdges().map(edge => edge.id)).toEqual(['e2']);
     expect(events).toEqual([['e1'], ['e2']]); canvas.destroy();
@@ -60,7 +60,7 @@ it('updates custom edge renderers and allows selecting their non-interactive sur
 it('shows keyboard focus using the focus token and clears selection on the pane', () => {
   const { host, canvas, hit } = setup(); const path = host.querySelector('[data-edge-id="e1"]')!;
   const semanticStroke = path.getAttribute('stroke');
-  expect(semanticStroke).toBe('var(--graphkit-contrast-edge, var(--graphkit-edge, var(--bh-color-border-info)))');
+  expect(semanticStroke).toBe('var(--graphkit-contrast-edge, var(--graphkit-edge, var(--graphkit-accent, var(--bh-color-border-info))))');
   hit('e1').focus(); expect(host.querySelector('[data-edge-focus="e1"]')?.getAttribute('stroke')).toBe('var(--bh-color-border-focus)'); expect(path.getAttribute('stroke')).toBe(semanticStroke);
   hit('e1').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
   host.querySelector<HTMLElement>('.graphkit-canvas')!.click(); expect(canvas.getSelectedEdges()).toEqual([]); canvas.destroy();
