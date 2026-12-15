@@ -5,6 +5,7 @@ export * from './routing/index.js';
 export * from './persistence.js';
 export { loopEdges, traceNodes, searchNodes } from './graph-query.js';
 export type { TraceDirection, TraceDepth, TraceOptions, NodeTrace, TraceNode, TraceEdge, SearchOptions } from './graph-query.js';
+export type { LegendKind, LegendTexts } from './legend.js';
 export { mainArrows, JUMP_DRAW_BACK, gapBetween, decideJumps, decideClearness, classifyJumps, groupJumpLinks, revealedJumpLinks, jumpViewport, fitJumpViewport, createJumpHistory, type JumpEdge, type JumpViewport } from './jump-links.js';
 export * from './jump-controls.js';
 
