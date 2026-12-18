@@ -59,7 +59,7 @@
   },
   "devDependencies": {
     "@types/d3-interpolate": "^3.0.4",
-    "@types/react": "^19.0.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.0.0",
     "@vue/server-renderer": "3.5.47",
     "esbuild": "^0.28.0",
