@@ -146,14 +146,15 @@ it('restores authored node opacity after trace and in PNG while trace is active'
   canvas.destroy(); host.remove();
 });
 
-it('restores the trace dimming when a graph style update leaves opacity unset', () => {
+it.each([
+  ['undefined', undefined, '0.8'], ['an empty fallback array', [], '0.8'], ['a rejected value', 'not-an-opacity', '0.8'], ['undefined without a host opacity', undefined, ''],
+] as const)('restores the authored opacity after a trace when a graph style update writes %s', (_name, opacity, expected) => {
   const host=document.createElement('div');document.body.append(host);
   const canvas=createWorkflowCanvas(host,{nodes:[{id:'a',label:'A',position:{x:0,y:0}},{id:'b',label:'B',position:{x:300,y:0}}],edges:[]},{jumps:false});
-  const node=host.querySelector<HTMLElement>('[data-node-id=b]')!;
-  canvas.trace('a',{direction:'out',depth:'all'}); canvas.graphState.updateNode('b',{style:{opacity:undefined}}); canvas.clearTrace();
-  expect(node.style.opacity).toBe('');
-  node.style.opacity='0.8'; canvas.trace('a',{direction:'out',depth:'all'}); canvas.graphState.updateNode('b',{style:{opacity:undefined}}); canvas.clearTrace();
-  expect(node.style.opacity).toBe('0.8');
+  const node=host.querySelector<HTMLElement>('[data-node-id=b]')!; if (expected) node.style.opacity=expected;
+  canvas.trace('a',{direction:'out',depth:'all'}); expect(node.style.opacity).toBe('0.35');
+  canvas.graphState.updateNode('b',{style:{opacity:opacity as never}}); canvas.clearTrace();
+  expect(node.style.opacity).toBe(expected);
   canvas.destroy(); host.remove();
 });
 
