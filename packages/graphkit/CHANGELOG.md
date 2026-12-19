@@ -24,3 +24,7 @@ what it draws. Names change; see [MIGRATION.md](./MIGRATION.md).
 - The editor-host bridge and the serializable renderer projection
   (`createVsCodeHostBridge`, `createVanillaRenderer` and their types) are
   removed; they belong to the host.
+- A node opacity set through the graph while a trace is active stays after
+  `clearTrace()`, also when it equals the trace dimming opacity (0.35).
+  Previously the canvas took it for its own dimming and restored the earlier
+  opacity.

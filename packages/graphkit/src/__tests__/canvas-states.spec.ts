@@ -38,7 +38,7 @@ describe('host-owned canvas states', () => {
     const {host,control}=fixture({...base,loading:true,nodeCount:2});
     try {
       const loading=host.querySelector<HTMLElement>('[data-canvas-loading]')!;
-      expect(loading.style.position).toBe('absolute');expect(loading.style.inset).toBe('0');expect(loading.style.background).toBe('var(--graphkit-bg, var(--bh-diagram-canvas))');expect(loading.style.pointerEvents).toBe('none');
+      expect(loading.style.position).toBe('absolute');expect(loading.style.inset).toBe('0px');expect(loading.style.background).toBe('var(--graphkit-bg, var(--bh-diagram-canvas))');expect(loading.style.pointerEvents).toBe('none');
       const parts=[...loading.querySelectorAll<HTMLElement>('[data-canvas-skeleton-part]')];expect(parts.map(part=>part.dataset.canvasSkeletonPart)).toEqual(['node','link','node','link','node']);
       expect(parts.every(part=>part.style.backgroundColor==='var(--graphkit-skeleton, var(--bh-color-skeleton))')).toBe(true);
       control.update({...base,nodeCount:2,firstLayoutComplete:true});expect(host.querySelector('[data-canvas-loading]')).toBeNull();

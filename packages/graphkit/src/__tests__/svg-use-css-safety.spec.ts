@@ -28,12 +28,14 @@ it('does not certify a pending stylesheet link', () => {
 
 it('rejects namespaced selectors it cannot prove', () => {
   const style = document.createElement('style'); style.textContent = 'rect { fill: red }'; document.head.append(style);
-  try { (style.sheet!.cssRules[0] as CSSStyleRule).selectorText = 'svg|rect'; expect(snapshotWorkflowSvgUseCss(document)).toBeUndefined(); } finally { style.remove(); }
+  try { // An undeclared prefix such as svg|rect is invalid CSS and ignored; |rect (no namespace) stays namespaced.
+    const rule = style.sheet!.cssRules[0] as CSSStyleRule; rule.selectorText = '|rect'; expect(rule.selectorText).toBe('|rect'); expect(snapshotWorkflowSvgUseCss(document)).toBeUndefined(); } finally { style.remove(); }
 });
 
 it('rejects CSSOM selectors with unresolved escapes', () => {
   const style = document.createElement('style'); style.textContent = 'rect { fill: red }'; document.head.append(style);
-  try { (style.sheet!.cssRules[0] as CSSStyleRule).selectorText = String.raw`r\65 ct`; expect(snapshotWorkflowSvgUseCss(document)).toBeUndefined(); } finally { style.remove(); }
+  try { // CSSOM serializes r\65 ct as rect; a class starting with a digit keeps its escape.
+    const rule = style.sheet!.cssRules[0] as CSSStyleRule; rule.selectorText = String.raw`.\31 23`; expect(rule.selectorText).toBe(String.raw`.\31 23`); expect(snapshotWorkflowSvgUseCss(document)).toBeUndefined(); } finally { style.remove(); }
 });
 
 it('does not treat universal font-feature rules as shape selectors when raw geometry is font-independent', () => {

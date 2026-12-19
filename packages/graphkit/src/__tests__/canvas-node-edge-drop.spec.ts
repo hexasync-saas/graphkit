@@ -2,6 +2,7 @@ import { JSDOM } from 'jsdom';
 import { expect, it, vi } from 'vitest';
 import { createWorkflowCanvas } from '../canvas.js';
 import { applyPathEdit, planInsertExistingNodeOnEdge } from '../path-editing.js';
+import { mapSvgPresentationAttributes } from './svg-presentation-style.js';
 
 it('does not offer an edge hidden during a drag using its captured path', () => {
   const dom = new JSDOM('<div id="host"></div>', { pretendToBeVisual: true }); const doc = dom.window.document; const host = doc.querySelector<HTMLElement>('#host')!;
@@ -86,6 +87,7 @@ it('detects reentrant graph changes when the host rejects the drop', () => {
 
 it('uses the edge geometry captured at gesture start when routing moves its live hit path', () => {
   const dom = new JSDOM('<div id="host"></div>', { pretendToBeVisual: true }); const doc = dom.window.document; const host = doc.querySelector<HTMLElement>('#host')!;
+  mapSvgPresentationAttributes(dom.window as unknown as Window & typeof globalThis);
   const request = vi.fn((_drop: { edgeId: string }) => 'cancelled' as const);
   const canvas = createWorkflowCanvas(host, { nodes: [{ id: 'a', label: 'A', position: { x: 0, y: 0 } }, { id: 'b', label: 'B', position: { x: 400, y: 0 } }, { id: 'm', label: 'M', position: { x: 0, y: 100 } }], edges: [{ id: 'ab', source: 'a', target: 'b' }] }, { onNodeDropOnEdge: request });
   try {

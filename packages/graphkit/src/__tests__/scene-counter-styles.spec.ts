@@ -72,6 +72,8 @@ describe('snapshotMarkerCounterStyles', () => {
       setup({ ...imported, layerName: 'theme' });
       expect(() => snapshotMarkerCounterStyles(scene, new Set(['custom']))).toThrow(/counter style/i);
       setup({ ...imported, supportsText: '(display: grid)' });
+      // Without CSS.supports the import condition cannot be evaluated.
+      vi.stubGlobal('CSS', undefined);
       expect(() => snapshotMarkerCounterStyles(scene, new Set(['custom']))).toThrow(/counter style/i);
       vi.stubGlobal('CSS', { supports: () => true });
       expect(snapshotMarkerCounterStyles(scene, new Set(['custom'])).get('custom')).toBe(fixed.cssText);

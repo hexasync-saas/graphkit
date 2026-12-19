@@ -65,11 +65,11 @@ it('moves controls from an edge-centered position back to a corner without retai
   const canvas = createWorkflowCanvas(host, { nodes: [], edges: [] }, { composition: { controls: { placement: { horizontal: 'center', vertical: 'top' } } } });
   try {
     const controls = host.querySelector<HTMLButtonElement>('[aria-label="Zoom in"]')!.parentElement!;
-    expect(controls.style.left).toBe('50%'); expect(controls.style.translate).toBe('-50% 0');
+    expect(controls.style.left).toBe('50%'); expect(controls.style.translate).toBe('-50%');
     canvas.setComposition({ controls: { placement: { horizontal: 'right', vertical: 'bottom' } } });
     expect(controls.style.left).toBe(''); expect(controls.style.right).toBe('8px'); expect(controls.style.translate).toBe('');
     canvas.setComposition({ controls: { placement: { horizontal: 'left', vertical: 'center' } } });
-    expect(controls.style.top).toBe('50%'); expect(controls.style.translate).toBe('0 -50%');
+    expect(controls.style.top).toBe('50%'); expect(controls.style.translate).toBe('0px -50%');
     expect(() => canvas.setComposition({ controls: { placement: { horizontal: 'center', vertical: 'center' } } })).toThrow(/placement/);
     expect(controls.style.top).toBe('50%');
   } finally { canvas.destroy(); host.remove(); }

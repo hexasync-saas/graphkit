@@ -13,6 +13,7 @@ import { collectWorkflowPseudoClipBoundsEach } from './scene-pseudo-clip.js';
 import { restoreWorkflowScroll, workflowScrollScreenScale, isBinaryPowerOfTwo, divideScrollCoordinateExactly, subtractScrollCoordinateExactly, type WorkflowScrollRect, type WorkflowScrollSnapshot } from './scene-scroll.js';
 import { isWorkflowNonExpandingFilter, WorkflowUnmeasurableAncestorInkError, workflowAncestorInkBounds } from './scene-ancestor-ink.js';
 import { snapshotMarkerCounterStyles } from './scene-counter-styles.js';
+import { setWorkflowStyleDeclarations, type WorkflowStyleDeclaration } from './scene-style-declarations.js';
 import { createSvgMarkerSceneFactory, normalizeSvgMarkerData, validateStaticMarkerSvg, type DeferredSvgMarker } from './svg-marker-scene.js';
 import type { PngSceneFactory } from './export-png.js';
 import { hasMarkerImageSignature, selectUnambiguousMarkerImage } from './marker-image-set.js';
@@ -389,11 +390,12 @@ async function captureWorkflowSceneInternal(scene: HTMLElement, options: Workflo
   const cssResourceStyles = new Map<Element, Map<string, string | undefined>>();
   const capturePseudo = typeof view.CSS?.supports === 'function' && view.CSS.supports('selector(::before)');
   const copyComputed = (computed: CSSStyleDeclaration) => {
-    const snapshot = targetDocument.createElement('span').style;
+    const snapshot = targetDocument.createElement('span').style; const declarations: WorkflowStyleDeclaration[] = [];
     for (let property = 0; property < computed.length; property++) {
       const name = computed.item(property); const value = computed.getPropertyValue(name);
-      if (value && name !== '-webkit-border-image') snapshot.setProperty(name, value, computed.getPropertyPriority(name));
+      if (value && name !== '-webkit-border-image') declarations.push([name, value, computed.getPropertyPriority(name)]);
     }
+    setWorkflowStyleDeclarations(snapshot, declarations);
     return snapshot;
   };
   for (let i = 0; i < originals.length; i++) {
@@ -474,7 +476,7 @@ async function captureWorkflowSceneInternal(scene: HTMLElement, options: Workflo
     pseudoStyles.set(source, pseudos);
     const style = (copy as HTMLElement | SVGElement).style;
     if (style) {
-      style.removeProperty('-webkit-border-image');
+      style.removeProperty('-webkit-border-image'); const declarations: WorkflowStyleDeclaration[] = [];
       for (let property = 0; property < computed.length; property++) {
         const name = computed.item(property);
         const value = computed.getPropertyValue(name);
@@ -485,8 +487,9 @@ async function captureWorkflowSceneInternal(scene: HTMLElement, options: Workflo
         if ((name === 'mask-image' || name === 'border-image-source' || (name === 'content' && source.localName === 'img') || contentImage) && value && value !== 'none' && value !== 'normal') {
           const properties = cssResourceStyles.get(copy) ?? new Map<string, string | undefined>(); properties.set(name, undefined); cssResourceStyles.set(copy, properties);
         }
-        if (value) style.setProperty(name, value, shadowOriginals.has(source) || (name === 'content' && source.localName === 'img') || contentImage ? 'important' : computed.getPropertyPriority(name));
+        if (value) declarations.push([name, value, shadowOriginals.has(source) || (name === 'content' && source.localName === 'img') || contentImage ? 'important' : computed.getPropertyPriority(name)]);
       }
+      setWorkflowStyleDeclarations(style, declarations);
     }
   }
   // Flattening shadow roots merges their ID namespaces. Rewrite local gradient
@@ -1199,14 +1202,14 @@ async function captureWorkflowSceneInternal(scene: HTMLElement, options: Workflo
       if (typeof view.CSS?.supports !== 'function' || !view.CSS.supports(`selector(${pseudo})`)) throw new Error(`Cannot capture ${pseudo} in the workflow scene.`);
       const computed = pseudoStyles.get(source)!.get(pseudo)!;
       passiveRules.push(observe((async () => {
-        const declaration = targetDocument.createElement('span').style;
+        const declaration = targetDocument.createElement('span').style; const declarations: WorkflowStyleDeclaration[] = [];
         for (let n = 0; n < computed.length; n++) {
           const name = computed.item(n); const value = computed.getPropertyValue(name); if (!value || name.startsWith('animation') || name.startsWith('transition')) continue;
           if (/\bpaint\s*\(/i.test(value)) throw new Error('Cannot capture CSS paint worklets in the workflow scene.');
           const resolved = /url\s*\(/i.test(value) ? await resolveWorkflowCssImages(value, baseUri, resolveImage, signal, cssImages) : value;
-          signal?.throwIfAborted(); declaration.setProperty(name, resolved, 'important');
+          signal?.throwIfAborted(); declarations.push([name, resolved, 'important']);
         }
-        declaration.setProperty('animation', 'none', 'important'); declaration.setProperty('transition', 'none', 'important');
+        declarations.push(['animation', 'none', 'important'], ['transition', 'none', 'important']); setWorkflowStyleDeclarations(declaration, declarations);
         return `[data-workflow-snapshot-passive="${passiveToken}"]${pseudo}{${declaration.cssText}}`;
       })()));
     }
@@ -1226,13 +1229,14 @@ async function captureWorkflowSceneInternal(scene: HTMLElement, options: Workflo
       if (/^url\("(?:[^"\\]|\\.)*"\)(?:\s*\/\s*(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'))?\s*$/i.test(content) && (!(parseFloat(computed.width) > 0) || !(parseFloat(computed.height) > 0))) throw new Error('Cannot determine generated image dimensions in the workflow scene.');
       const token = `wf-pseudo-${++pseudoSequence}`; copy.setAttribute(pseudo === '::before' ? 'data-workflow-snapshot-before' : 'data-workflow-snapshot-after', token);
       pseudoRules.push(observe((async () => {
-        const declaration = targetDocument.createElement('span').style;
+        const declaration = targetDocument.createElement('span').style; const declarations: WorkflowStyleDeclaration[] = [];
         for (let n = 0; n < computed.length; n++) {
           const name = computed.item(n); const value = computed.getPropertyValue(name); if (!value || name.startsWith('animation') || name.startsWith('transition')) continue;
           if (name === 'background-image' && /\bpaint\s*\(/i.test(value)) throw new Error('Cannot capture CSS paint worklets in the workflow scene.');
           const resolved = /url\s*\(/i.test(value) ? await resolveWorkflowCssImages(value, baseUri, resolveImage, signal, cssImages) : value;
-          declaration.setProperty(name, resolved, computed.getPropertyPriority(name));
+          declarations.push([name, resolved, computed.getPropertyPriority(name)]);
         }
+        setWorkflowStyleDeclarations(declaration, declarations);
         const resolvedContent = await resolveWorkflowCssImages(content, baseUri, resolveImage, signal, cssImages);
         const transform = pseudoTransforms.get(source)?.get(pseudo);
         if (transform !== undefined) declaration.setProperty('transform', transform);
@@ -1425,7 +1429,7 @@ async function captureWorkflowSceneInternal(scene: HTMLElement, options: Workflo
     const pseudoStyle = (item: (typeof pseudoCss)[number]) => {
       const computed = targetDocument.defaultView!.getComputedStyle(item.copy, item.pseudo);
       const declaration = targetDocument.createElement('span').style;
-      for (let i = 0; i < computed.length; i++) { const name = computed.item(i); declaration.setProperty(name, computed.getPropertyValue(name), computed.getPropertyPriority(name)); }
+      setWorkflowStyleDeclarations(declaration, Array.from({ length: computed.length }, (_, i) => { const name = computed.item(i); return [name, computed.getPropertyValue(name), computed.getPropertyPriority(name)] as const; }));
       return declaration.cssText;
     };
     const projectedPseudoStyles = options.resolvePseudoBounds ? [] : pseudoCss.map(pseudoStyle);
@@ -1460,7 +1464,7 @@ async function captureWorkflowSceneInternal(scene: HTMLElement, options: Workflo
         const effects = ['transform', 'translate', 'rotate', 'scale', 'perspective', 'offset-path', 'filter', 'backdrop-filter', 'box-shadow'];
         const outset = style.getPropertyValue('border-image-outset'); const clipMargin = style.getPropertyValue('overflow-clip-margin');
         if (style.position !== 'absolute' || !clipped || !dimension(style.width) || !dimension(style.height) || effects.some(name => { const value = style.getPropertyValue(name); return value && value !== 'none'; }) || (style.outlineStyle && style.outlineStyle !== 'none') || (outset && !/^0(?:px)?(?:\s+0(?:px)?){0,3}$/.test(outset)) || (clipMargin && clipMargin !== '0px')) throw new Error('Cannot measure generated image and text in this writing mode.');
-        for (const name of Array.from(style)) style.setProperty(name, style.getPropertyValue(name), 'important');
+        setWorkflowStyleDeclarations(style, Array.from(style, name => [name, style.getPropertyValue(name), 'important'] as const));
         if (item.pseudo === '::before') item.copy.insertBefore(proxy, item.copy.firstChild); else item.copy.append(proxy);
         pseudoProxies.push(proxy); selfClippedParents.push(item.copy); continue;
       }
@@ -1474,7 +1478,7 @@ async function captureWorkflowSceneInternal(scene: HTMLElement, options: Workflo
         for (let element: Element | null = item.copy; !inside && proxy.style.position === 'absolute' && element && element !== clone; element = element.parentElement) inside = establishes(targetDocument.defaultView!.getComputedStyle(element));
         if (!inside) throw new Error('Cannot measure generated content whose containing block lies outside the exported scene.');
       }
-      for (const name of Array.from(proxy.style)) proxy.style.setProperty(name, proxy.style.getPropertyValue(name), 'important');
+      setWorkflowStyleDeclarations(proxy.style, Array.from(proxy.style, name => [name, proxy.style.getPropertyValue(name), 'important'] as const));
       if (text !== undefined) proxy.textContent = text;
       if (mixed) {
         mixedProxies.push(proxy);
@@ -1817,7 +1821,7 @@ async function captureWorkflowSceneInternal(scene: HTMLElement, options: Workflo
       const textOwners = [...shadowOriginals].filter(source => !shadowSuppressed.has(source) && !shadowReplacements.has(source) && !shadowHosts.has(source) && [...(slottedNodes.get(source) ?? source.childNodes)].some(node => node.nodeType === 3 && !!node.textContent?.trim()));
       const clipItems = textOwners.map(source => {
         const copy = copyForOriginal.get(source)!; const computed = targetDocument.defaultView!.getComputedStyle(copy); const declaration = targetDocument.createElement('span').style;
-        for (let index = 0; index < computed.length; index++) { const name = computed.item(index); declaration.setProperty(name, computed.getPropertyValue(name), computed.getPropertyPriority(name)); }
+        setWorkflowStyleDeclarations(declaration, Array.from({ length: computed.length }, (_, index) => { const name = computed.item(index); return [name, computed.getPropertyValue(name), computed.getPropertyPriority(name)] as const; }));
         return { copy, style: declaration.cssText };
       });
       const textClips = collectWorkflowPseudoClipBoundsEach(clone, clipItems, pseudoScroll);

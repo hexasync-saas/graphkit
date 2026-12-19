@@ -146,6 +146,17 @@ it('restores authored node opacity after trace and in PNG while trace is active'
   canvas.destroy(); host.remove();
 });
 
+it('restores the trace dimming when a graph style update leaves opacity unset', () => {
+  const host=document.createElement('div');document.body.append(host);
+  const canvas=createWorkflowCanvas(host,{nodes:[{id:'a',label:'A',position:{x:0,y:0}},{id:'b',label:'B',position:{x:300,y:0}}],edges:[]},{jumps:false});
+  const node=host.querySelector<HTMLElement>('[data-node-id=b]')!;
+  canvas.trace('a',{direction:'out',depth:'all'}); canvas.graphState.updateNode('b',{style:{opacity:undefined}}); canvas.clearTrace();
+  expect(node.style.opacity).toBe('');
+  node.style.opacity='0.8'; canvas.trace('a',{direction:'out',depth:'all'}); canvas.graphState.updateNode('b',{style:{opacity:undefined}}); canvas.clearTrace();
+  expect(node.style.opacity).toBe('0.8');
+  canvas.destroy(); host.remove();
+});
+
 it('applies host node export styles to the detached graph wrapper before rasterization', async () => {
   const host=document.createElement('div');document.body.append(host);
   const canvas=createWorkflowCanvas(host,{nodes:[{id:'a',label:'A',position:{x:0,y:0}},{id:'b',label:'B',selected:true,position:{x:300,y:0}}],edges:[]},{jumps:false});

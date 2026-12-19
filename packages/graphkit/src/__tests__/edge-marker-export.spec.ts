@@ -2,6 +2,7 @@
 import { expect, it, vi } from 'vitest';
 import { cloneWorkflowMarkerDefinitions, cloneWorkflowUseDefinitions, parseWorkflowMarkerReference } from '../edge-marker-export.js';
 import { resolveWorkflowMarker } from '../edge-marker.js';
+import { browserComputedStyle } from './computed-style-overrides.js';
 const ns = 'http://www.w3.org/2000/svg';
 function fixture() {
   const source = document.createElementNS(ns, 'svg'); const original = document.createElementNS(ns, 'marker'); original.id = 'space #"%漢';
@@ -18,7 +19,7 @@ it('parses quoted/unquoted local and percent-encoded marker references', () => {
 it('copies static marker defs into a detached clone without touching live DOM or using style attributes', () => {
   const { source, original, defs } = fixture(); cloneWorkflowMarkerDefinitions(source, defs, [original.id, original.id]);
   expect(defs.querySelectorAll('marker')).toHaveLength(1); expect(original.querySelector('path')!.hasAttribute('style')).toBe(true);
-  const clone = defs.querySelector('path')!; expect(clone.hasAttribute('style')).toBe(false); expect(clone.getAttribute('fill')).toBe('red'); expect(clone.getAttribute('stroke-width')).toBe('2');
+  const clone = defs.querySelector('path')!; expect(clone.hasAttribute('style')).toBe(false); expect(clone.getAttribute('fill')).toBe('rgb(255, 0, 0)'); expect(clone.getAttribute('stroke-width')).toBe('2');
   expect(original.parentNode).toBe(source); source.remove();
 });
 it('rejects missing, duplicate, unsafe and external definitions atomically', () => {
@@ -43,14 +44,19 @@ it('copies local gradient dependency chains and rejects missing or cyclic refere
 it('copies use, nested IDs, pattern, mask, clip and filter dependencies with paint fallbacks', () => {
   const { source, original, defs } = fixture(); original.replaceChildren();
   const shape = document.createElementNS(ns, 'path'); shape.id = 'nested shape'; shape.setAttribute('d', 'M0 0L10 5L0 10Z'); shape.setAttribute('fill', 'url("#pattern") red'); original.append(shape);
-  const use = document.createElementNS(ns, 'use'); use.setAttribute('href', '#nested%20shape'); use.setAttribute('filter', 'url(#filter)'); use.setAttribute('mask', 'url(#mask)'); use.setAttribute('clip-path', 'url(#clip)'); original.append(use);
+  const use = document.createElementNS(ns, 'use'); use.setAttribute('href', '#nested%20shape'); use.setAttribute('filter', 'url(#filter)'); use.setAttribute('mask', 'url(#mask)'); use.setAttribute('clip-path', 'url(#clip)');
+  // The use instance supplies inherited paint; it matches the definition so the copied shape keeps its own paint.
+  use.setAttribute('fill', 'url("#pattern") red'); original.append(use);
   const pattern = document.createElementNS(ns, 'pattern'); pattern.id = 'pattern'; pattern.setAttribute('width','10'); pattern.setAttribute('height','10'); const tile = document.createElementNS(ns,'rect'); tile.setAttribute('width','10'); tile.setAttribute('height','10'); tile.setAttribute('fill','red'); pattern.append(tile);
   const filter = document.createElementNS(ns, 'filter'); filter.id = 'filter'; const blur = document.createElementNS(ns, 'feGaussianBlur'); blur.setAttribute('stdDeviation', '1'); filter.append(blur);
   const mask = document.createElementNS(ns, 'mask'); mask.id = 'mask'; const rect = document.createElementNS(ns, 'rect'); rect.setAttribute('fill', 'white'); mask.append(rect);
   const clip = document.createElementNS(ns, 'clipPath'); clip.id = 'clip'; const circle = document.createElementNS(ns, 'circle'); circle.setAttribute('r', '5'); clip.append(circle);
-  source.append(pattern, filter, mask, clip); cloneWorkflowMarkerDefinitions(source, defs, [original.id]);
+  source.append(pattern, filter, mask, clip);
+  // A browser computes the presentation attribute as the paint server with a resolved fallback colour.
+  const paint = { fill: 'url("#pattern") rgb(255, 0, 0)' }; const computed = browserComputedStyle(new Map<Element, typeof paint>([[shape, paint], [use, paint]]));
+  try { cloneWorkflowMarkerDefinitions(source, defs, [original.id]); } finally { computed.mockRestore(); }
   expect([...defs.querySelectorAll('[id]')].map(element => element.id).sort()).toEqual([original.id, 'nested shape', 'pattern', 'filter', 'mask', 'clip'].sort());
-  expect(defs.querySelector('path')?.getAttribute('fill')).toBe('url("#pattern") red'); expect(defs.querySelector('use')?.getAttribute('href')).toBe('#nested%20shape');
+  expect(defs.querySelector('path')?.getAttribute('fill')).toBe('url("#pattern") rgb(255, 0, 0)'); expect(defs.querySelector('use')?.getAttribute('href')).toBe('#nested%20shape'); expect(defs.querySelector('use')?.getAttribute('fill')).toBe('url("#pattern") rgb(255, 0, 0)');
   expect(original.querySelector('use')?.getAttribute('filter')).toBe('url(#filter)'); source.remove();
 });
 it('rejects external hrefs, unsupported active SVG, and nested ID collisions without modifying target', () => {
@@ -61,7 +67,9 @@ it('rejects external hrefs, unsupported active SVG, and nested ID collisions wit
 });
 it('preserves a paint fallback when its local resource is absent, but fails if another reference requires it', () => {
   const { source, original, defs } = fixture(); const path = original.querySelector('path')!; path.removeAttribute('style'); path.setAttribute('fill', 'url(#missing) red');
-  cloneWorkflowMarkerDefinitions(source, defs, [original.id]); expect(defs.querySelector('path')?.getAttribute('fill')).toBe('url("#missing") red');
+  const computed = browserComputedStyle(new Map([[path, { fill: 'url("#missing") rgb(255, 0, 0)' }]]));
+  try { cloneWorkflowMarkerDefinitions(source, defs, [original.id]); } finally { computed.mockRestore(); }
+  expect(defs.querySelector('path')?.getAttribute('fill')).toBe('url("#missing") rgb(255, 0, 0)');
   defs.replaceChildren(); const use = document.createElementNS(ns, 'use'); use.setAttribute('href', '#missing'); original.append(use);
   expect(() => cloneWorkflowMarkerDefinitions(source, defs, [original.id])).toThrow(/Missing/); expect(defs.children).toHaveLength(0); source.remove();
 });
@@ -91,7 +99,9 @@ it('copies a use symbol and its local dependencies while rejecting cycles and co
   const source = document.createElementNS(ns, 'svg'); source.innerHTML = '<defs><symbol id="icon" viewBox="0 0 20 20"><use href="#shape"/></symbol><g id="shape"><rect width="20" height="20" fill="red"/></g></defs>'; document.body.append(source);
   const svg = document.createElementNS(ns, 'svg'); const defs = document.createElementNS(ns, 'defs'); svg.append(defs);
   try {
-    cloneWorkflowUseDefinitions(document, defs, ['icon']); expect(defs.querySelector('symbol')?.getAttribute('viewBox')).toBe('0 0 20 20'); expect(defs.querySelector('#shape rect')?.getAttribute('fill')).toBe('red');
+    const computed = browserComputedStyle(new Map([[source.querySelector('#shape rect')!, { fill: 'rgb(255, 0, 0)' }]]));
+    try { cloneWorkflowUseDefinitions(document, defs, ['icon']); } finally { computed.mockRestore(); }
+    expect(defs.querySelector('symbol')?.getAttribute('viewBox')).toBe('0 0 20 20'); expect(defs.querySelector('#shape rect')?.getAttribute('fill')).toBe('rgb(255, 0, 0)');
     defs.replaceChildren(); source.querySelector('#shape')!.innerHTML = '<use href="#icon"/>'; expect(() => cloneWorkflowUseDefinitions(document, defs, ['icon'])).toThrow(/cyclic/i);
     source.querySelector('#shape')!.innerHTML = '<rect fill="red"/>'; const collision = document.createElementNS(ns, 'rect'); collision.id = 'shape'; svg.append(collision); expect(() => cloneWorkflowUseDefinitions(document, defs, ['icon'])).toThrow(/collision/i);
   } finally { source.remove(); }
