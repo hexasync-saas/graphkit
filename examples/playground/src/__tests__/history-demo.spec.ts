@@ -72,7 +72,16 @@ it('does not repeat keyboard deletion or intercept a text field',async()=>{
  const input=document.createElement('input');node.append(input);input.focus();const event=new KeyboardEvent('keydown',{key:'Delete',code:'Delete',bubbles:true,cancelable:true});input.dispatchEvent(event);await Promise.resolve();expect(event.defaultPrevented).toBe(false);expect(document.querySelector('[data-node-id="fetch"]')).not.toBeNull();
 });
 it('deletes a selected edge by keyboard and restores it on undo',async()=>{
+ // Give nodes and handles a layout so the edge resolves and renders: a hidden (display: none) hit path cannot take focus.
+ const rect=(x:number,y:number,width:number,height:number)=>({x,y,left:x,top:y,right:x+width,bottom:y+height,width,height,toJSON(){}});
+ const layout=vi.spyOn(HTMLElement.prototype,'getBoundingClientRect').mockImplementation(function(this:HTMLElement){
+  const node=this.closest<HTMLElement>('[data-node-id]'); if(!node) return rect(0,0,800,500);
+  const x=Number.parseFloat(node.style.left)||0, y=Number.parseFloat(node.style.top)||0;
+  return this.dataset.handleKind ? rect(x+(this.dataset.handleKind==='source'?100:0),y+15,10,10) : rect(x,y,100,40);
+ });
+ try {
  const {click,wait}=await setup();click('[data-edge-hit="fetch-process"]');const edge=document.querySelector<HTMLElement>('[data-edge-hit="fetch-process"]')!;edge.focus();edge.dispatchEvent(new KeyboardEvent('keydown',{key:'Delete',code:'Delete',bubbles:true,cancelable:true}));await wait('Delete: committed');expect(document.querySelector('[data-edge-hit="fetch-process"]')).toBeNull();click('#undo');expect(document.querySelector('[data-edge-hit="fetch-process"]')).not.toBeNull();
+ } finally { layout.mockRestore(); }
 });
 it('undoes and redoes an insertion with keyboard shortcuts inside the canvas',async()=>{
  const {click,status}=await setup();click('#insert');expect(document.querySelector('[data-node-id^="added-"]')).not.toBeNull();const root=document.querySelector<HTMLElement>('.graphkit-canvas')!;root.focus();

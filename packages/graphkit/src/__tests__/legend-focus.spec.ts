@@ -57,7 +57,7 @@ it('uses Beehexa roles for the close button and its keyboard focus', () => {
     const button=host.querySelector<HTMLButtonElement>('button')!;
     expect(button.style.width).toBe('var(--bh-size-target-touch)');expect(button.style.color).toBe('var(--graphkit-chrome-fg, var(--bh-color-icon))');
     button.dispatchEvent(new MouseEvent('mouseenter'));expect(button.style.background).toBe('var(--graphkit-chrome-hover, var(--bh-color-surface-overlay-hover))');
-    button.dispatchEvent(new MouseEvent('mouseleave'));expect(button.style.background).toBe('transparent');
+    button.dispatchEvent(new MouseEvent('mouseleave'));expect(button.style.backgroundColor).toBe('transparent');expect(button.style.backgroundImage).toBe('none');
     vi.spyOn(button, 'matches').mockReturnValue(true);button.focus();
     expect(button.style.outline).toContain('--bh-color-border-focus');expect(button.style.outlineOffset).toBe('var(--graphkit-focus-outline-offset, var(--bh-state-focus-offset))');
     legend.setTexts({close:'Đóng'});expect(document.activeElement?.getAttribute('aria-label')).toBe('Đóng');
@@ -78,7 +78,7 @@ it('restores the inline shadow after focus and preserves a host update during fo
   const legend=createWorkflowLegend(host,{nodes:[],edges:[]},{open:true});const close=host.querySelector<HTMLButtonElement>('button')!;
   try {
     vi.spyOn(close,'matches').mockReturnValue(true);close.style.setProperty('box-shadow','0 0 2px red');close.focus();
-    expect(close.style.boxShadow).toBe('var(--graphkit-focus-ring, revert-layer)');close.dispatchEvent(new FocusEvent('focus'));other.focus();expect(close.style.getPropertyValue('box-shadow')).toBe('0 0 2px red');expect(close.style.getPropertyPriority('box-shadow')).toBe('');
-    close.focus();close.style.boxShadow='0 0 3px blue';other.focus();expect(close.style.boxShadow).toBe('0 0 3px blue');
+    expect(close.style.boxShadow).toBe('var(--graphkit-focus-ring, revert-layer)');close.dispatchEvent(new FocusEvent('focus'));other.focus();expect(close.style.getPropertyValue('box-shadow')).toBe('red 0px 0px 2px');expect(close.style.getPropertyPriority('box-shadow')).toBe('');
+    close.focus();close.style.boxShadow='0 0 3px blue';other.focus();expect(close.style.boxShadow).toBe('blue 0px 0px 3px');
   } finally {legend.destroy();host.remove();other.remove();}
 });

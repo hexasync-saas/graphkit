@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
 import { expect, it, vi } from 'vitest';
+import { mutableComputedStyleOf } from './mutable-computed-style.js';
 import { clippedPseudoFilterSafe, clippedPseudoInsetWithinBorderBox, clippedPseudoPolygonWithinBorderBox, clippedPseudoRoundShapeWithinBorderBox, collectWorkflowPseudoClipBounds, collectWorkflowPseudoClipBoundsEach } from '../scene-pseudo-clip.js';
 
 it('preserves each clipping proof when another pseudo has no bounded ancestor', () => {
   const root = document.createElement('div'); const clip = document.createElement('div'); const clipped = document.createElement('div'); const free = document.createElement('div'); root.append(clip, free); clip.append(clipped); document.body.append(root);
-  const original = window.getComputedStyle.bind(window);
+  const original = mutableComputedStyleOf(window.getComputedStyle.bind(window));
   const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation(element => { const style = original(element); if (element === clip) { style.display = 'block'; style.overflowX = 'hidden'; style.overflowY = 'hidden'; } return style; });
   const rect = { left: 0, top: 0, right: 60, bottom: 40, width: 60, height: 40, x: 0, y: 0, toJSON: () => ({}) } as DOMRect;
   vi.spyOn(clip, 'getBoundingClientRect').mockReturnValue(rect);
@@ -34,7 +35,7 @@ it('accepts only nonnegative insets whose border box contains the clip', () => {
 
 it('returns the enclosing clip rect and rejects paths with unsafe geometry', () => {
   const root = document.createElement('div'); const clip = document.createElement('div'); const owner = document.createElement('div'); root.append(clip); clip.append(owner); document.body.append(root);
-  const original = window.getComputedStyle.bind(window); let mode: 'safe' | 'transform' | 'absolute' | 'scroll' | 'none' | 'paint' | 'margin' | 'zoom' = 'safe';
+  const original = mutableComputedStyleOf(window.getComputedStyle.bind(window)); let mode: 'safe' | 'transform' | 'absolute' | 'scroll' | 'none' | 'paint' | 'margin' | 'zoom' = 'safe';
   const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation(element => {
     const style = original(element); style.position = element === clip ? 'absolute' : element === owner && mode === 'absolute' ? 'absolute' : 'static';
     if (element === clip) { style.display = 'block'; style.overflowX = mode === 'none' || mode === 'paint' ? 'visible' : 'hidden'; style.overflowY = mode === 'none' || mode === 'paint' ? 'visible' : 'hidden'; style.setProperty('contain', mode === 'paint' ? 'paint' : 'none'); style.setProperty('overflow-clip-margin', mode === 'margin' ? '4px' : '0px'); style.setProperty('zoom', mode === 'zoom' ? '2' : '1'); }
@@ -60,7 +61,7 @@ it('returns the enclosing clip rect and rejects paths with unsafe geometry', () 
 it('accepts an absolute pseudo only when its containing block is inside the clip', () => {
   const root = document.createElement('div'); const clip = document.createElement('div'); const owner = document.createElement('div');
   root.append(clip); clip.append(owner); document.body.append(root);
-  const original = window.getComputedStyle.bind(window); let positioned: Element = clip; let paintContained = false; let ancestorBlur = false; let ancestorShadow = false; let clipPath = '';
+  const original = mutableComputedStyleOf(window.getComputedStyle.bind(window)); let positioned: Element = clip; let paintContained = false; let ancestorBlur = false; let ancestorShadow = false; let clipPath = '';
   const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation(element => {
     const style = original(element); style.position = element === positioned ? 'relative' : 'static';
     if (element === clip) { style.display = 'block'; style.overflowX = clipPath ? 'visible' : 'hidden'; style.overflowY = clipPath ? 'visible' : 'hidden'; for (const side of ['top', 'right', 'bottom', 'left']) { style.setProperty(`border-${side}-width`, '5px'); style.setProperty(`padding-${side}`, '4px'); } if (clipPath) style.setProperty('clip-path', clipPath); if (paintContained) style.setProperty('contain', 'paint'); if (ancestorBlur) style.filter = 'blur(8px)'; if (ancestorShadow) style.boxShadow = '0 0 10px red'; }

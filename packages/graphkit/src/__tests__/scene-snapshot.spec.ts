@@ -2,6 +2,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { captureWorkflowScene, captureWorkflowSceneWithScaleFactory, hasUnresolvedGeneratedContent } from '../scene-snapshot.js';
 import { createBrowserPngRasterizer } from '../export-png.js';
+import { mutableComputedStyleOf } from './mutable-computed-style.js';
+import { browserComputedStyle, browserComputedStyleInFrames } from './computed-style-overrides.js';
 
 describe('captureWorkflowScene', () => {
   it('requires measurement for an open shadow renderer and rejects unsupported slotted SVG', async () => {
@@ -31,7 +33,7 @@ describe('captureWorkflowScene', () => {
 
   it('embeds and verifies a list marker raster image, propagating resolver and decode failures', async () => {
     const scene = document.createElement('div'); const item = document.createElement('div'); scene.append(item); document.body.append(scene);
-    const original = window.getComputedStyle.bind(window); let decodeFails = false;
+    const original = mutableComputedStyleOf(window.getComputedStyle.bind(window)); let decodeFails = false;
     let listImage = 'url("https://example.test/marker.png")';
     vi.stubGlobal('CSS', { supports: () => true });
     vi.stubGlobal('Image', class {
@@ -110,7 +112,7 @@ describe('captureWorkflowScene', () => {
     let markerContent = 'normal';
     let firefoxCounters = false;
     vi.stubGlobal('CSS', { supports: () => true });
-    const original = window.getComputedStyle.bind(window);
+    const original = mutableComputedStyleOf(window.getComputedStyle.bind(window));
     const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
       if (!pseudo) {
         const style = original(element);
@@ -173,7 +175,7 @@ describe('captureWorkflowScene', () => {
   });
   it('automatically resolves a simple counter while respecting an explicit host resolver', async () => {
     const scene = document.createElement('div'); document.body.append(scene); vi.stubGlobal('CSS', { supports: () => true });
-    const original = window.getComputedStyle.bind(window);
+    const original = mutableComputedStyleOf(window.getComputedStyle.bind(window));
     const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
       if (!pseudo) { const style = original(element); if (element === scene) style.setProperty('counter-reset', 'item 7'); return style; }
       const style = document.createElement('span').style; style.setProperty('display', 'inline'); style.setProperty('visibility', 'visible');
@@ -189,7 +191,7 @@ describe('captureWorkflowScene', () => {
   it('captures later pseudo styles before an asynchronous generated-text resolver changes them', async () => {
     const scene = document.createElement('div'); const first = document.createElement('div'); const second = document.createElement('div'); scene.append(first, second); document.body.append(scene);
     let changed = false; vi.stubGlobal('CSS', { supports: () => true });
-    const original = window.getComputedStyle.bind(window);
+    const original = mutableComputedStyleOf(window.getComputedStyle.bind(window));
     const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
       if (!pseudo) return original(element);
       const style = document.createElement('span').style; style.setProperty('display', 'inline'); style.setProperty('visibility', 'visible');
@@ -205,7 +207,7 @@ describe('captureWorkflowScene', () => {
     const scene = document.createElement('div'); const first = document.createElement('div'); const input = document.createElement('input'); const canvas = document.createElement('canvas');
     input.value = 'Before'; canvas.width = 10; canvas.height = 10; let pixels = 'data:image/png;base64,T0xE';
     vi.spyOn(canvas, 'toDataURL').mockImplementation(() => pixels); scene.append(first, input, canvas); document.body.append(scene); vi.stubGlobal('CSS', { supports: () => true });
-    const original = window.getComputedStyle.bind(window);
+    const original = mutableComputedStyleOf(window.getComputedStyle.bind(window));
     const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
       if (!pseudo) return original(element);
       const style = document.createElement('span').style; style.setProperty('display', 'inline'); style.setProperty('visibility', 'visible'); style.setProperty('content', element === first && pseudo === '::before' ? 'counter(item)' : 'none'); return style;
@@ -218,7 +220,7 @@ describe('captureWorkflowScene', () => {
   });
   it('uses host-resolved generated text without changing the live element and propagates resolver failures', async () => {
     const scene = document.createElement('div'); const node = document.createElement('div'); scene.append(node); document.body.append(scene);
-    const original = window.getComputedStyle.bind(window); vi.stubGlobal('CSS', { supports: () => true });
+    const original = mutableComputedStyleOf(window.getComputedStyle.bind(window)); vi.stubGlobal('CSS', { supports: () => true });
     const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
       if (!pseudo) return original(element);
       const style = document.createElement('span').style; style.setProperty('display', 'inline'); style.setProperty('visibility', 'visible'); style.setProperty('content', 'none');
@@ -239,7 +241,7 @@ describe('captureWorkflowScene', () => {
   });
   it('retains literal generated text while rejecting real unresolved CSS functions', async () => {
     const scene = document.createElement('div'); const node = document.createElement('div'); scene.append(node); document.body.append(scene);
-    const original = window.getComputedStyle.bind(window); let content = '"counter(item) attr(name) counters(a)"'; let pseudoTarget = '::before';
+    const original = mutableComputedStyleOf(window.getComputedStyle.bind(window)); let content = '"counter(item) attr(name) counters(a)"'; let pseudoTarget = '::before';
     vi.stubGlobal('CSS', { supports: () => true });
     const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
       if (!pseudo) return original(element);
@@ -255,7 +257,8 @@ describe('captureWorkflowScene', () => {
       content = String.raw`"escaped \"attr(name)\" counter(item)"`;
       await expect(captureWorkflowScene(scene, { bounds })).resolves.toBeDefined();
       content = '"literal attr(name)" counter(item)';
-      expect((await captureWorkflowScene(scene, { bounds })).sceneSvg).toContain('\\30 ');
+      // The resolved counter is written as an escaped CSS string; CSSOM serializes it canonically.
+      expect((await captureWorkflowScene(scene, { bounds })).sceneSvg).toContain('content: "literal attr(name)0";');
       // jsdom drops escaped CSS function names when copying the declaration.
       // Exercise the raw-token detector separately before using canonical CSSOM text.
       expect(hasUnresolvedGeneratedContent(String.raw`\61 ttr(data-label)`)).toBe(true);
@@ -326,7 +329,7 @@ describe('captureWorkflowScene', () => {
     const scene = document.createElement('div'); const node = document.createElement('div'); scene.append(node); document.body.append(scene);
     vi.stubGlobal('CSS', { supports: () => true });
     let writingMode = '';
-    const original = window.getComputedStyle.bind(window);
+    const original = mutableComputedStyleOf(window.getComputedStyle.bind(window));
     const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
       if (!pseudo) return original(element);
       const style = document.createElement('span').style;
@@ -366,7 +369,7 @@ describe('captureWorkflowScene', () => {
   it('uses host-provided pseudo bounds after clone projection and rejects stale or invalid resolutions', async () => {
     const scene = document.createElement('div'); const node = document.createElement('div'); scene.append(node); document.body.append(scene);
     vi.stubGlobal('CSS', { supports: () => true });
-    const original = window.getComputedStyle.bind(window);
+    const original = mutableComputedStyleOf(window.getComputedStyle.bind(window)); const frames = browserComputedStyleInFrames();
     const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
       if (!pseudo) return original(element);
       const style = document.createElement('span').style; style.display = 'inline'; style.visibility = 'visible'; style.writingMode = 'vertical-rl';
@@ -404,7 +407,7 @@ describe('captureWorkflowScene', () => {
       }, resolvePseudoBounds: notCalled })).rejects.toThrow('owner cancelled');
       expect(notCalled).not.toHaveBeenCalled();
       expect(document.querySelector('iframe')).toBeNull();
-    } finally { computed.mockRestore(); vi.unstubAllGlobals(); scene.remove(); }
+    } finally { frames.mockRestore(); computed.mockRestore(); vi.unstubAllGlobals(); scene.remove(); }
   });
 
   it('keeps a single native select blank when its selectedIndex is -1', async () => {
@@ -456,7 +459,7 @@ describe('captureWorkflowScene', () => {
 
   it('rejects invalid or mutating pseudo transform resolvers and honors cancellation', async () => {
     const scene = document.createElement('div'); const node = document.createElement('div'); scene.append(node); document.body.append(scene);
-    vi.stubGlobal('CSS', { supports: () => true }); const original = window.getComputedStyle.bind(window);
+    vi.stubGlobal('CSS', { supports: () => true }); const original = mutableComputedStyleOf(window.getComputedStyle.bind(window));
     const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
       if (!pseudo) return original(element);
       const style = document.createElement('span').style; style.display = 'block'; style.visibility = 'visible';
@@ -476,7 +479,7 @@ describe('captureWorkflowScene', () => {
 
   it('rejects a horizontal mixed pseudo whose absolute containing block lies outside the scene', async () => {
     const scene = document.createElement('div'); const node = document.createElement('div'); scene.append(node); document.body.append(scene);
-    vi.stubGlobal('CSS', { supports: () => true }); const original = window.getComputedStyle.bind(window); let position = 'absolute';
+    vi.stubGlobal('CSS', { supports: () => true }); const original = mutableComputedStyleOf(window.getComputedStyle.bind(window)); let position = 'absolute';
     const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
       if (!pseudo) return original(element);
       const style = document.createElement('span').style; style.display = 'inline'; style.visibility = 'visible';
@@ -493,7 +496,7 @@ describe('captureWorkflowScene', () => {
   it('measures an absolutely positioned mixed pseudo that clips its own ink', async () => {
     const scene = document.createElement('div'); const node = document.createElement('div'); scene.append(node); document.body.append(scene);
     vi.stubGlobal('CSS', { supports: () => true });
-    const original = window.getComputedStyle.bind(window); let shadow = false;
+    const original = mutableComputedStyleOf(window.getComputedStyle.bind(window)); const frames = browserComputedStyleInFrames(); let shadow = false;
     const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
       if (!pseudo) return original(element);
       const style = document.createElement('span').style; style.display = 'block'; style.visibility = 'visible'; style.writingMode = 'vertical-rl';
@@ -564,7 +567,7 @@ describe('captureWorkflowScene', () => {
       expect(repeatedFilterReads).toBe(0); expect(colorResolver).not.toHaveBeenCalled();
       shadow = true; await expect(captureWorkflowScene(scene, base)).rejects.toThrow(/writing mode/i);
       expect(document.querySelector('iframe')).toBeNull();
-    } finally { computed.mockRestore(); vi.unstubAllGlobals(); scene.remove(); }
+    } finally { frames.mockRestore(); computed.mockRestore(); vi.unstubAllGlobals(); scene.remove(); }
   });
 
   it('embeds string image-set URLs in cloned scene styles without mutating the live scene', async () => {
@@ -714,7 +717,7 @@ it('rejects host image data with a non-image MIME without mutating the live imag
 
 it('captures explicit list counters and requires host resolution when prepareClone may alter their context', async () => {
   const scene = document.createElement('ol'); const control = document.createElement('span'); control.id = 'irrelevant-control'; const node = document.createElement('li'); scene.append(control, node); document.body.append(scene);
-  vi.stubGlobal('CSS', { supports: () => true }); const original = window.getComputedStyle.bind(window);
+  vi.stubGlobal('CSS', { supports: () => true }); const original = mutableComputedStyleOf(window.getComputedStyle.bind(window));
   let lateImage = false;
   const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
     if (!pseudo) { const style = original(element); if (element === scene) style.setProperty('counter-reset', 'list-item 3'); if (element === node) { style.display = 'list-item'; style.listStyleType = 'none'; style.setProperty('counter-increment', 'list-item 1'); if (lateImage) style.backgroundImage = 'url(https://example.test/image.png)'; } return style; }
@@ -743,7 +746,7 @@ it('captures explicit list counters and requires host resolution when prepareClo
 it('verifies list counter context inside an isolated stage and leaves it unchanged', async () => {
   const stage = document.createElement('iframe'); document.body.append(stage); const doc = stage.contentDocument!; const view = stage.contentWindow!;
   const scene = doc.createElement('ol'); const item = doc.createElement('li'); scene.append(item); doc.body.append(scene); const before = scene.outerHTML;
-  Object.defineProperty(view, 'CSS', { configurable: true, value: { supports: () => true } }); const original = view.getComputedStyle.bind(view);
+  Object.defineProperty(view, 'CSS', { configurable: true, value: { supports: () => true } }); const original = mutableComputedStyleOf(view.getComputedStyle.bind(view));
   const computed = vi.spyOn(view, 'getComputedStyle').mockImplementation((element, pseudo) => {
     if (!pseudo) { const style = original(element); if (element === scene) style.setProperty('counter-reset', 'list-item 3'); if (element === item) { style.display = 'list-item'; style.listStyleType = 'none'; style.setProperty('counter-increment', 'list-item 1'); } return style; }
     const style = doc.createElement('span').style; style.display = 'inline'; style.visibility = 'visible'; style.content = element === item && pseudo === '::before' ? 'counter(list-item)' : 'none'; return style;
@@ -832,8 +835,10 @@ it('rejects SVG use or definition changes made by a retained clone during async 
 
 it('embeds managed SVG image and CSS background inside shared use targets without accepting later tampering', async () => {
   const scene = document.createElement('div'); scene.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg"><defs><g id="image-target"><image href="https://example.test/red.png" width="20" height="20"/></g></defs><use href="#image-target"/><use href="#image-target" x="20"/></svg>'; document.body.append(scene); const before = scene.innerHTML;
-  const original = window.getComputedStyle.bind(window); const image = scene.querySelector('image')!; let includeBackground = false;
-  const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => { const style = original(element, pseudo); if (!pseudo && element === image && includeBackground) style.setProperty('background-image', 'url("https://example.test/bg.png")'); return style; });
+  const original = mutableComputedStyleOf(window.getComputedStyle.bind(window)); const image = scene.querySelector('image')!; let includeBackground = false;
+  // jsdom serializes an inline block that holds every longhand as an invalid `all:` declaration, which the
+  // integrity check would read as tampering. Leave out accent-color, which does not apply to an SVG image.
+  const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => { const style = original(element, pseudo); if (!pseudo && element === image) style.removeProperty('accent-color'); if (!pseudo && element === image && includeBackground) style.setProperty('background-image', 'url("https://example.test/bg.png")'); return style; });
   try {
     const bounds = { x: 0, y: 0, width: 60, height: 40 }; const resolver = vi.fn(async () => 'data:image/png;base64,AQ=='); includeBackground = true;
     const capture = await captureWorkflowScene(scene, { bounds, resolveImage: resolver }); const xml = new DOMParser().parseFromString(capture.sceneSvg, 'image/svg+xml');
@@ -849,7 +854,7 @@ it('captures shared external SVG paint once and rejects asynchronous reference o
   const source = document.createElement('div');
   source.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="shared-paint"><stop stop-color="red"/></linearGradient></defs></svg><div id="paint-scene"><svg xmlns="http://www.w3.org/2000/svg"><rect fill="url(#shared-paint)"/><circle fill="url(#shared-paint)"/></svg><img src="https://example.test/image.png"/></div>';
   document.body.append(source); const scene = source.querySelector<HTMLElement>('#paint-scene')!; const before = scene.outerHTML;
-  const bounds = { x: 0, y: 0, width: 40, height: 40 };
+  const bounds = { x: 0, y: 0, width: 40, height: 40 }; const computed = browserComputedStyle(new Map(), window, { presentationAttributes: true });
   try {
     const capture = await captureWorkflowScene(scene, { bounds, resolveImage: async () => 'data:image/png;base64,AQ==' });
     const parsed = new DOMParser().parseFromString(capture.sceneSvg, 'image/svg+xml'); expect(parsed.querySelectorAll('#shared-paint')).toHaveLength(1); expect(scene.outerHTML).toBe(before);
@@ -862,7 +867,7 @@ it('captures shared external SVG paint once and rejects asynchronous reference o
       } })).rejects.toThrow(/SVG|definition/i);
     }
     expect(scene.outerHTML).toBe(before);
-  } finally { source.remove(); }
+  } finally { computed.mockRestore(); source.remove(); }
 });
 
 it('shares SVG definitions with use references and preserves missing paint fallback', async () => {
@@ -873,18 +878,20 @@ it('shares SVG definitions with use references and preserves missing paint fallb
 
 it('rejects a changed transitive SVG gradient definition during asynchronous capture', async () => {
   const source = document.createElement('div'); source.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="base-gradient"><stop stop-color="red"/></linearGradient><linearGradient id="derived-gradient" href="#base-gradient"/></defs></svg><div id="gradient-scene"><svg xmlns="http://www.w3.org/2000/svg"><rect fill="url(#derived-gradient)"/></svg><img src="https://example.test/a.png"/></div>'; document.body.append(source); let clone: HTMLElement | undefined;
+  const computed = browserComputedStyle(new Map(), window, { presentationAttributes: true });
   try { await expect(captureWorkflowScene(source.querySelector<HTMLElement>('#gradient-scene')!, { bounds: { x: 0, y: 0, width: 40, height: 40 }, prepareClone: value => { clone = value; }, resolveImage: async () => { await Promise.resolve(); clone!.querySelector('#base-gradient stop')!.setAttribute('stop-color', 'blue'); return 'data:image/png;base64,AQ=='; } })).rejects.toThrow(/SVG/i); }
-  finally { source.remove(); }
+  finally { computed.mockRestore(); source.remove(); }
 });
 
 it('accepts explicit clone-provided SVG paint while rejecting duplicate IDs and later mutation', async () => {
   const source = document.createElement('div'); source.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="host-paint"><stop stop-color="red"/></linearGradient></defs></svg><div id="host-paint-scene"><svg xmlns="http://www.w3.org/2000/svg"><defs/><rect width="40" height="40" fill="url(#host-paint)"/></svg><img src="https://example.test/a.png"/></div>'; document.body.append(source);
   const scene = source.querySelector<HTMLElement>('#host-paint-scene')!; const before = scene.outerHTML; const bounds = { x: 0, y: 0, width: 40, height: 40 }; let clone: HTMLElement | undefined;
   const prepareClone = (value: HTMLElement) => { clone = value; const gradient = value.ownerDocument.createElementNS('http://www.w3.org/2000/svg', 'linearGradient'); gradient.id = 'host-paint'; const stop = value.ownerDocument.createElementNS('http://www.w3.org/2000/svg', 'stop'); stop.setAttribute('stop-color', 'blue'); gradient.append(stop); value.querySelector('defs')!.append(gradient); };
+  const computed = browserComputedStyle(new Map(), window, { presentationAttributes: true });
   try {
     const capture = await captureWorkflowScene(scene, { bounds, prepareClone, resolveImage: async () => 'data:image/png;base64,AQ==' }); expect(capture.sceneSvg).toMatch(/stop-color="blue"/); expect(scene.outerHTML).toBe(before);
     await expect(captureWorkflowScene(scene, { bounds, prepareClone: value => { prepareClone(value); const duplicate = value.querySelector('#host-paint')!.cloneNode(true); value.querySelector('defs')!.append(duplicate); } })).rejects.toThrow(/ambiguous/i);
     await expect(captureWorkflowScene(scene, { bounds, prepareClone, resolveImage: async () => { await Promise.resolve(); clone!.querySelector('#host-paint stop')!.setAttribute('stop-color', 'green'); return 'data:image/png;base64,AQ=='; } })).rejects.toThrow(/SVG/i);
     expect(scene.outerHTML).toBe(before);
-  } finally { source.remove(); }
+  } finally { computed.mockRestore(); source.remove(); }
 });

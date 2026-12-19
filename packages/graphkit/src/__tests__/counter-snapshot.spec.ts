@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 import { expect, it, vi } from 'vitest';
+import { mutableComputedStyleOf } from './mutable-computed-style.js';
 import { snapshotWorkflowCounters } from '../counter-snapshot.js';
 
 it('captures nested counters, siblings and hidden generated increments in order', () => {
   const parent = document.createElement('div'); const prior = document.createElement('div'); const hidden = document.createElement('div'); const scene = document.createElement('section');
   const row = document.createElement('div'); const nested = document.createElement('span'); const after = document.createElement('div'); row.append(nested); scene.append(row, after); parent.append(prior, hidden, scene); document.body.append(parent);
-  const original = window.getComputedStyle.bind(window);
+  const original = mutableComputedStyleOf(window.getComputedStyle.bind(window));
   const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
     if (!pseudo) {
       const style = original(element);
@@ -46,7 +47,7 @@ it('rejects unsupported generated syntax and shadow context rather than producin
 
 it('uses roman only when stylesheet inspection proves it has not been overridden', () => {
   const scene = document.createElement('div'); document.body.append(scene);
-  const original = window.getComputedStyle.bind(window);
+  const original = mutableComputedStyleOf(window.getComputedStyle.bind(window));
   const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
     if (!pseudo) { const style = original(element); if (element === scene) style.setProperty('counter-reset', 'n 6'); return style; }
     const style = document.createElement('span').style; style.display = 'inline'; style.content = element === scene && pseudo === '::before' ? 'counter(n, upper-roman)' : 'none'; return style;
@@ -73,7 +74,7 @@ it('uses roman only when stylesheet inspection proves it has not been overridden
 
 it.each(['hidden', 'auto'])('does not infer counters through content-visibility:%s', mode => {
   const scene = document.createElement('div'); const skipped = document.createElement('div'); scene.append(skipped); document.body.append(scene);
-  const original = window.getComputedStyle.bind(window);
+  const original = mutableComputedStyleOf(window.getComputedStyle.bind(window));
   const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
     if (!pseudo) { const style = original(element); if (element === skipped) style.setProperty('content-visibility', mode); return style; }
     const style = document.createElement('span').style; style.display = 'inline'; style.content = 'none'; return style;
@@ -85,7 +86,7 @@ it.each(['hidden', 'auto'])('does not infer counters through content-visibility:
 it('resolves only scene-reset decimal counters in a shadow tree', () => {
   const host = document.createElement('div'); document.body.append(host); const shadow = host.attachShadow({ mode: 'open' });
   const scene = document.createElement('section'); const hidden = document.createElement('div'); const row = document.createElement('div'); const nested = document.createElement('span'); row.append(nested); scene.append(hidden, row); shadow.append(scene);
-  const original = window.getComputedStyle.bind(window); let useCounters = false; let external = false;
+  const original = mutableComputedStyleOf(window.getComputedStyle.bind(window)); let useCounters = false; let external = false;
   const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
     if (!pseudo) { const style = original(element); if (element === host && external) style.setProperty('counter-reset', 'n 100'); if (element === scene) style.setProperty('counter-reset', 'n 5'); if (element === nested) style.setProperty('counter-reset', 'n 2'); return style; }
     const style = document.createElement('span').style; style.display = 'inline'; style.visibility = 'visible'; style.content = 'none';
@@ -104,7 +105,7 @@ it('resolves only scene-reset decimal counters in a shadow tree', () => {
 
 it('resolves explicitly reset and incremented list-item scopes without guessing browser implicit numbering', () => {
   const scene = document.createElement('ol'); const first = document.createElement('li'); const second = document.createElement('li'); const third = document.createElement('li'); scene.append(first, second, third); document.body.append(scene);
-  const original = window.getComputedStyle.bind(window); let implicit = false;
+  const original = mutableComputedStyleOf(window.getComputedStyle.bind(window)); let implicit = false;
   const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
     if (!pseudo) {
       const style = original(element);
@@ -125,7 +126,7 @@ it('resolves explicitly reset and incremented list-item scopes without guessing 
 
 it('rejects counters(list-item) when an outer scope used an implicit increment', () => {
   const outer = document.createElement('ol'); const item = document.createElement('li'); const inner = document.createElement('ol'); const nested = document.createElement('li'); inner.append(nested); item.append(inner); outer.append(item); document.body.append(outer);
-  const original = window.getComputedStyle.bind(window); let useAll = true;
+  const original = mutableComputedStyleOf(window.getComputedStyle.bind(window)); let useAll = true;
   const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
     if (!pseudo) {
       const style = original(element);
