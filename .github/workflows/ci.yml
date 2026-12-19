@@ -86,7 +86,7 @@ jobs:
           node scripts/check-package-payloads.mjs "${args[@]}"
 
       - name: Keep the verified tarballs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: graphkit-tarballs
           path: ${{ runner.temp }}/graphkit-tarballs
