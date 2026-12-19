@@ -25,6 +25,11 @@ function mount(options: Parameters<typeof createWorkflowCanvas>[2] = {}) {
   const handle = (node: string, kind: string) => host.querySelector<HTMLElement>(`[data-node-id="${node}"] [data-handle-kind="${kind}"]`)!;
   return { host, canvas, handle };
 }
+// Vitest returns an inherited spy from vi.spyOn(element, ...); give the element its own method so the spy covers only it.
+function spyOnRect(element: HTMLElement) {
+  Object.defineProperty(element, 'getBoundingClientRect', { configurable: true, writable: true, value: function (this: HTMLElement) { return HTMLElement.prototype.getBoundingClientRect.call(this); } });
+  return vi.spyOn(element, 'getBoundingClientRect');
+}
 function pointer(type: string, x: number, y = 10): MouseEvent {
   const event = new MouseEvent(type, { bubbles: true, button: 0, clientX: x, clientY: y });
   Object.defineProperty(event, 'pointerId', { value: 7 });
@@ -60,7 +65,7 @@ describe('canvas connections', () => {
     const dispose = vi.fn(); const events: string[] = [];
     const result = mount(kind === 'custom' ? {connection:{lineRenderer: container => { const path = document.createElementNS('http://www.w3.org/2000/svg','path'); path.dataset.customPreview = ''; container.append(path); return {update(){},dispose}; }}} : {});
     const source = result.handle('a','source'); const box = source.getBoundingClientRect(); let measurable = true;
-    vi.spyOn(source,'getBoundingClientRect').mockImplementation(() => measurable ? box : {...box,width:0,height:0,right:box.left,bottom:box.top,toJSON(){return {};}});
+    spyOnRect(source).mockImplementation(() => measurable ? box : {...box,width:0,height:0,right:box.left,bottom:box.top,toJSON(){return {};}});
     result.canvas.on('connection',event => events.push(event.type)); vi.useFakeTimers();
     try {
       source.click(); result.host.querySelector<HTMLElement>('.graphkit-canvas')!.dispatchEvent(pointer('pointermove',150));
@@ -76,7 +81,7 @@ describe('canvas connections', () => {
     const contexts: number[] = []; const events: string[] = [];
     const result = mount({controlled:{nodes:controlled},connection:{line: context => { contexts.push(context.from.x); return `M${context.from.x} ${context.from.y} L${context.to.x} ${context.to.y}`; }}});
     const source = result.handle('a','source'); const base = source.getBoundingClientRect(); let offset = 0;
-    vi.spyOn(source,'getBoundingClientRect').mockImplementation(() => ({...base,x:base.x+offset,left:base.left+offset,right:base.right+offset,toJSON(){return {};}}));
+    spyOnRect(source).mockImplementation(() => ({...base,x:base.x+offset,left:base.left+offset,right:base.right+offset,toJSON(){return {};}}));
     result.canvas.on('connection',event => events.push(event.type)); vi.useFakeTimers();
     try {
       source.click(); result.host.querySelector<HTMLElement>('.graphkit-canvas')!.dispatchEvent(pointer('pointermove',150));
@@ -132,7 +137,7 @@ describe('canvas connections', () => {
   });
   it('resolves a direct target handle without measuring unrelated handles', () => {
     const result = mount(); const source = result.handle('a', 'source'); const other = result.handle('b', 'target'); const target = result.handle('c', 'target');
-    const sourceRect = vi.spyOn(source, 'getBoundingClientRect'); const otherRect = vi.spyOn(other, 'getBoundingClientRect');
+    const sourceRect = spyOnRect(source); const otherRect = spyOnRect(other);
     result.handle('a', 'source').click(); sourceRect.mockClear(); otherRect.mockClear();
     target.dispatchEvent(pointer('pointermove', 405));
     expect(result.canvas.getConnectionState()?.target?.nodeId).toBe('c');
@@ -171,7 +176,7 @@ describe('canvas connections', () => {
   it.each(['open','closed'] as const)('uses the native retargeted handle within a %s custom shadow', mode => {
     const result = mount(); const target = result.handle('c', 'target'); const shadowHost = document.createElement('span'); target.append(shadowHost);
     const shadow = shadowHost.attachShadow({mode}); const child = document.createElement('span'); shadow.append(child);
-    const otherRect = vi.spyOn(result.handle('b', 'target'), 'getBoundingClientRect');
+    const otherRect = spyOnRect(result.handle('b', 'target'));
     result.handle('a', 'source').click(); otherRect.mockClear();
     child.dispatchEvent(new MouseEvent('pointermove',{bubbles:true,composed:true,clientX:405,clientY:10}));
     expect(result.canvas.getConnectionState()?.target?.nodeId).toBe('c'); expect(otherRect).not.toHaveBeenCalled(); result.canvas.destroy();
@@ -471,7 +476,7 @@ describe('canvas connections', () => {
     canvas.setViewport({ x: 20, y: 30, zoom: 2 });
     expect(canvas.screenToFlowPosition({ x: 220, y: 130 })).toEqual({ x: 100, y: 50 });
     expect(canvas.flowToScreenPosition({ x: 100, y: 50 })).toEqual({ x: 220, y: 130 });
-    vi.spyOn(host.querySelector<HTMLElement>('.graphkit-canvas')!, 'getBoundingClientRect').mockReturnValue({ left: 100, top: 50 } as DOMRect);
+    spyOnRect(host.querySelector<HTMLElement>('.graphkit-canvas')!).mockReturnValue({ left: 100, top: 50 } as DOMRect);
     expect(canvas.screenToFlowPosition({ x: 320, y: 180 })).toEqual({ x: 100, y: 50 });
     expect(canvas.flowToScreenPosition({ x: 100, y: 50 })).toEqual({ x: 320, y: 180 });
     expect(() => canvas.screenToFlowPosition({ x: Infinity, y: 0 })).toThrow();
@@ -480,7 +485,7 @@ describe('canvas connections', () => {
   it('snaps screen coordinates after offset and zoom, with explicit per-call overrides', () => {
     const { canvas, host } = mount({ snapGrid: [10, 20] });
     canvas.setViewport({ x: 20, y: 30, zoom: 2 });
-    vi.spyOn(host.querySelector<HTMLElement>('.graphkit-canvas')!, 'getBoundingClientRect').mockReturnValue({ left: 100, top: 50 } as DOMRect);
+    spyOnRect(host.querySelector<HTMLElement>('.graphkit-canvas')!).mockReturnValue({ left: 100, top: 50 } as DOMRect);
     const point = { x: 174, y: 146 }; // flow (27, 33)
     expect(canvas.screenToFlowPosition(point)).toEqual({ x: 30, y: 40 });
     expect(canvas.screenToFlowPosition(point, { snapToGrid: false })).toEqual({ x: 27, y: 33 });
