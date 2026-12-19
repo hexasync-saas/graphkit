@@ -41,7 +41,7 @@ jobs:
         run: corepack enable
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: yarn
@@ -86,7 +86,7 @@ jobs:
           node scripts/check-package-payloads.mjs "${args[@]}"
 
       - name: Keep the verified tarballs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: graphkit-tarballs
           path: ${{ runner.temp }}/graphkit-tarballs
@@ -119,7 +119,7 @@ jobs:
 
       - name: Set up Node.js
         if: steps.suite.outputs.present == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: yarn
