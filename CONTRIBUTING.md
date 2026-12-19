@@ -16,7 +16,7 @@ into a release.
 
 | Tool | Version |
 | --- | --- |
-| Node.js | 22.13 or later (`.node-version` pins the release version) |
+| Node.js | 22.13 or later to use the packages; 22.22.2 or later, or 24.15 or later, to run the tests (jsdom 31). `.node-version` pins the version CI and releases use |
 | Yarn | 4.18.0 through Corepack (`corepack enable`) |
 
 ```sh

@@ -3797,6 +3797,13 @@ export function createWorkflowCanvas(host: HTMLElement, initialGraph: WorkflowCa
       if (initialStyle.width !== undefined || initialStyle.height !== undefined) initialDimensionStyles.set(node.id, initialStyle); else initialDimensionStyles.delete(node.id);
       const nodeKeys: string[] = [];
       for (const [property, style] of normalizedStyle) { nodeKeys.push(property); applyNodeStyleEntry(element.style, property, style); }
+      // A graph style that writes or removes opacity sets the authored base, which can equal the trace dimming value.
+      // An empty or rejected entry changes nothing, so the trace keeps the base it saved.
+      const graphOpacity = normalizedStyle.get('opacity');
+      if (graphOpacity) {
+        const probe = doc.createElement('span').style; applyNodeStyleEntry(probe, 'opacity', graphOpacity);
+        if (probe.getPropertyValue('opacity') || (graphOpacity.fallback && graphOpacity.declarations.some(declaration => declaration.value === null))) nodeTraceOpacity.delete(element);
+      }
       nodeStyleKeys.set(node.id, nodeKeys);
       const hostShadow = normalizedStyle.get('box-shadow');
       if (((node.id === previewed && !node.selected) || (previewShadowOwned && node.selected)) && (!hostShadow || (!hostShadow.fallback && hostShadow.declarations.at(-1)?.value == null))) {

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-import { afterEach, expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { createWorkflowCanvas } from '../canvas.js';
 
-afterEach(() => document.body.replaceChildren());
+afterEach(() => { vi.restoreAllMocks(); document.body.replaceChildren(); });
 const graph = () => ({ nodes: [
   { id: 'a', label: 'A', position: { x: 0, y: 0 }, handles: [{ id: 'out', kind: 'source' as const, side: 'right' as const }] },
   { id: 'b', label: 'B', position: { x: 300, y: 0 }, handles: [{ id: 'in', kind: 'target' as const, side: 'left' as const }] },
@@ -155,6 +155,13 @@ it('exposes an accessible animation pause control only when needed and preserves
   canvas.setDefaultEdgeOptions({ animated: false }); expect(pause.hidden).toBe(true); canvas.destroy();
 });
 it('keeps styled edge focus and trace visible and returns to the host style afterwards', () => {
+  // Give nodes and handles a layout so the edge resolves and renders: a hidden (display: none) hit path cannot take focus.
+  const rect = (x: number, width: number, height: number) => ({ x, y: 0, left: x, right: x + width, top: 0, bottom: height, width, height, toJSON() {} });
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+    const node = this.closest<HTMLElement>('[data-node-id]'); const x = node?.dataset.nodeId === 'b' ? 300 : 0;
+    if (this.dataset.handleKind) return rect(x + (this.dataset.handleKind === 'source' ? 100 : 0), 10, 10);
+    return node ? rect(x, 100, 40) : rect(0, 800, 600);
+  });
   const { host, canvas } = mount({ defaultEdgeOptions: { style: { stroke: 'red' } } }); const path = host.querySelector<SVGPathElement>('[data-edge-id="one"]')!;
   const hit = host.querySelector<SVGElement>('[data-edge-hit="one"]')!; hit.focus(); expect(host.querySelector('[data-edge-focus="one"]')).not.toBeNull(); expect(path.style.stroke).toBe('red');
   hit.blur(); canvas.trace('a', { direction: 'out', depth: 1 }); expect(path.style.stroke).toBe('var(--graphkit-edge-active, var(--graphkit-accent, var(--bh-diagram-selection-ring)))');

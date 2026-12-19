@@ -1,10 +1,11 @@
 import { JSDOM } from 'jsdom';
 import { expect, it, vi } from 'vitest';
 import { createWorkflowCanvas, type WorkflowCanvasEdge } from '../canvas.js';
+import { mapSvgPresentationAttributes } from './svg-presentation-style.js';
 
 function fixture(edges: WorkflowCanvasEdge[], shadow = false) {
   const dom = new JSDOM('<div id="host"></div>', { pretendToBeVisual: true });
-  const doc = dom.window.document; const host = doc.querySelector<HTMLElement>('#host')!;
+  const doc = dom.window.document; const host = doc.querySelector<HTMLElement>('#host')!; mapSvgPresentationAttributes(dom.window as unknown as Window & typeof globalThis);
   const tree = shadow ? host.attachShadow({ mode: 'open' }) : host; const container = doc.createElement('div'); tree.append(container);
   const request = vi.fn((_drop: { edgeId: string }) => 'cancelled' as const);
   const canvas = createWorkflowCanvas(container, { nodes: [

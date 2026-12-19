@@ -110,7 +110,7 @@ it('applies and replaces host node styles and sends background to source minimap
   Object.defineProperties(host.querySelector('.graphkit-canvas')!, { clientWidth: { value: 600 }, clientHeight: { value: 400 } }); canvas.setViewport({ x: 0, y: 0, zoom: 1 });
   const node = host.querySelector<HTMLElement>('[data-node-id=n]')!; expect(node.style.backgroundColor).toBe('red'); expect(node.style.color).toBe('white');
   node.focus(); node.blur(); expect(node.style.outline).toBe('2px solid red');
-  canvas.setGraph({ nodes: [{ ...canvas.getSnapshot().nodes[0]!, selected: false }], edges: [] }); expect(node.style.boxShadow).toBe('0 0 3px red');
+  canvas.setGraph({ nodes: [{ ...canvas.getSnapshot().nodes[0]!, selected: false }], edges: [] }); expect(node.style.boxShadow).toBe('red 0px 0px 3px');
   expect(host.querySelector('[data-minimap-node=n] path, [data-minimap-node=n] rect')?.getAttribute('fill')).toBe('red');
   canvas.setGraph({ nodes: [{ id: 'n', label: 'Node', selected: true, position: { x: 0, y: 0 }, width: 100, height: 50, style: { backgroundColor: 'blue' } }], edges: [] });
   expect(node.style.backgroundColor).toBe('blue'); expect(node.style.color).toBe(''); expect(node.style.boxShadow).toContain('var(--bh-diagram-selection-ring)'); expect(host.querySelector('[data-minimap-node=n] path, [data-minimap-node=n] rect')?.getAttribute('fill')).toBe('blue');

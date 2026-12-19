@@ -72,7 +72,7 @@ it('keeps jump controls screen-sized across viewport zoom without remounting the
   try {
     const button = host.querySelector<HTMLButtonElement>('[data-jump="ac"]')!; const jumpHost = button.closest<HTMLElement>('[data-workflow-jump-host]')!;
     button.focus(); canvas.setViewport({x:0,y:0,zoom:2});
-    expect(jumpHost.style.transform).toBe('scale(0.5)'); expect(jumpHost.style.transformOrigin).toBe('0 0'); expect(document.activeElement).toBe(button);
+    expect(jumpHost.style.transform).toBe('scale(0.5)'); expect(jumpHost.style.transformOrigin).toBe('0px 0px'); expect(document.activeElement).toBe(button);
     canvas.setViewport({x:0,y:0,zoom:.5}); expect(jumpHost.style.transform).toBe('scale(2)'); expect(document.activeElement).toBe(button);
   } finally { canvas.destroy(); host.remove(); }
 });

@@ -6,6 +6,8 @@ const group: WorkflowControlOccluder = { id:'g',x:0,y:0,width:100,height:80,zInd
 const child: WorkflowControlOccluder = { id:'c',parentId:'g',x:10,y:10,width:80,height:60,zIndex:1 };
 const block: WorkflowControlOccluder = { id:'b',x:20,y:20,width:40,height:40,zIndex:2,hitShape:'diamond' };
 const spec = {ownerId:'g',kind:'group-toggle' as const,bounds:{x:0,y:0,width:100,height:80},zIndex:50};
+// CSSOM serializes path() data canonically ("M 40 20 L 60 40"), as browsers do; compare paths in that form.
+const canonicalPath = (data: string) => { const style = document.createElement('span').style; style.clipPath = `path("${data}")`; return /^path\("(.*)"\)$/.exec(style.clipPath)![1]!; };
 
 it('queries live control bounds after moves, removal and remount without exposing the stored spec', () => {
   const scene = document.createElement('div'); document.body.append(scene);
@@ -30,7 +32,7 @@ it('projects detached control geometry against the captured occluders without mu
   const actualClip = button.closest<HTMLElement>('[data-workflow-occluder]')!;
   const expectedPath = actualClip.style.clipPath;
   expect(captured(spec)).toHaveLength(1);
-  expect(expectedPath).toContain(captured(spec)[0]);
+  expect(expectedPath).toContain(canonicalPath(captured(spec)[0]!));
   manager.setNodes([group, child, { ...block, x: 200 }]);
   expect(captured(spec)).toHaveLength(1);
   expect(manager.snapshotProjection()(spec)).toHaveLength(0);
@@ -45,10 +47,10 @@ it('clips against unrelated painted outlines but not the group descendant, and u
   manager.mount('first',first,spec); manager.mount('second',second,{...spec,bounds:{x:300,y:300,width:10,height:10}});
   const anchor = scene.querySelector<HTMLElement>('[data-workflow-clipped-control=first]')!;
   const clip = anchor.querySelector<HTMLElement>('[data-workflow-occluder=b]')!;
-  expect(anchor.querySelector('[data-workflow-occluder=c]')).toBeNull(); expect(clip.style.clipPath).toContain('L60,40');
+  expect(anchor.querySelector('[data-workflow-occluder=c]')).toBeNull(); expect(clip.style.clipPath).toContain(canonicalPath('M40,20 L60,40 L40,60 L20,40 Z'));
   const secondAnchor = scene.querySelector<HTMLElement>('[data-workflow-clipped-control=second]')!;
   manager.setNodes([group,child,{...block,x:25}]); expect(anchor.querySelector('[data-workflow-occluder=b]')).toBe(clip);
-  expect(second.parentElement).toBe(secondAnchor); expect(clip.style.clipPath).toContain('L65,40');
+  expect(second.parentElement).toBe(secondAnchor); expect(clip.style.clipPath).toContain(canonicalPath('M45,20 L65,40 L45,60 L25,40 Z'));
   manager.setNodes([group,child,{...block,x:200}]); expect(anchor.querySelector('[data-workflow-occluder=b]')).toBeNull();
   expect(first.isConnected).toBe(true); expect(manager.remove('first')).toBe(true); expect(first.isConnected).toBe(false);
   manager.destroy(); expect(scene.children).toHaveLength(0); scene.remove();

@@ -74,7 +74,7 @@ describe('canvas composition', () => {
   });
   it('applies a corner after a centered position without leaving the previous translation', () => {
     const dom = new JSDOM('<div></div>'); const element = dom.window.document.querySelector('div')!;
-    applyWorkflowCanvasPlacement(element, { horizontal: 'center', vertical: 'top', x: 8, y: 8 }); expect(element.style.translate).toBe('-50% 0');
+    applyWorkflowCanvasPlacement(element, { horizontal: 'center', vertical: 'top', x: 8, y: 8 }); expect(element.style.translate).toBe('-50%');
     applyWorkflowCanvasPlacement(element, { horizontal: 'right', vertical: 'bottom', x: 8, y: 8 }); expect(element.style.translate).toBe(''); expect(element.style.right).toBe('8px');
     dom.window.close();
   });

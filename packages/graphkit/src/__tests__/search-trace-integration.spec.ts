@@ -53,6 +53,8 @@ it('offers trace direction and depth controls and clears both trace and selectio
   bar.querySelector<HTMLButtonElement>('[data-trace-clear]')!.click();expect(bar.hidden).toBe(true);expect(canvas.getSelectedNodes()).toEqual([]);canvas.destroy();host.remove();
 });
 
+// The DOM's canonical serialization of an authored shadow; engines differ on whether a zero blur is kept.
+const shadow=(value:string)=>{const style=document.createElement('span').style;style.setProperty('box-shadow',value);return style.getPropertyValue('box-shadow');};
 it('restores authored shadows after preview and respects host changes and selection', () => {
   const host=document.createElement('div');document.body.append(host);
   const canvas=createWorkflowCanvas(host,{nodes:[
@@ -60,14 +62,14 @@ it('restores authored shadows after preview and respects host changes and select
     {id:'b',label:'B',position:{x:200,y:0},style:{boxShadow:'5px 0 0 blue'}},
   ],edges:[]},{jumps:false});
   const a=host.querySelector<HTMLElement>('[data-node-id=a]')!,b=host.querySelector<HTMLElement>('[data-node-id=b]')!;
-  canvas.previewNode('a');canvas.previewNode(null);expect(a.style.boxShadow).toBe('10px 0 0 red');
-  canvas.previewNode('a');canvas.graphState.updateNode('a',{style:{boxShadow:'12px 0 0 green'}});canvas.previewNode('b');expect(a.style.boxShadow).toBe('12px 0 0 green');
-  b.style.removeProperty('box-shadow');b.style.setProperty('box-shadow','2px 0 0 purple','important');canvas.previewNode(null);expect(b.style.boxShadow).toBe('2px 0 0 purple');
-  canvas.graphState.updateNode('a',{selected:true});canvas.previewNode('a');canvas.previewNode(null);expect(a.style.boxShadow).toBe('12px 0 0 green');
+  canvas.previewNode('a');canvas.previewNode(null);expect(a.style.boxShadow).toBe(shadow('10px 0 0 red'));
+  canvas.previewNode('a');canvas.graphState.updateNode('a',{style:{boxShadow:'12px 0 0 green'}});canvas.previewNode('b');expect(a.style.boxShadow).toBe(shadow('12px 0 0 green'));
+  b.style.removeProperty('box-shadow');b.style.setProperty('box-shadow','2px 0 0 purple','important');canvas.previewNode(null);expect(b.style.boxShadow).toBe(shadow('2px 0 0 purple'));
+  canvas.graphState.updateNode('a',{selected:true});canvas.previewNode('a');canvas.previewNode(null);expect(a.style.boxShadow).toBe(shadow('12px 0 0 green'));
   canvas.graphState.updateNode('a',{selected:false});canvas.previewNode('a');canvas.graphState.updateNode('a',{style:{}});canvas.previewNode(null);expect(a.style.boxShadow).toBe('');
-  canvas.graphState.updateNode('b',{style:{}});b.style.boxShadow='2px 0 0 purple';canvas.previewNode('b');canvas.graphState.updateNode('b',{selected:true});canvas.graphState.updateNode('b',{selected:false});canvas.previewNode(null);expect(b.style.boxShadow).toBe('2px 0 0 purple');
-  canvas.previewNode('b');canvas.graphState.updateNode('b',{selected:true});canvas.previewNode(null);canvas.graphState.updateNode('b',{label:'Updated'});canvas.graphState.updateNode('b',{selected:false});expect(b.style.boxShadow).toBe('2px 0 0 purple');
-  canvas.previewNode('b');b.style.boxShadow='3px 0 0 orange';canvas.graphState.updateNode('b',{selected:true});canvas.graphState.updateNode('b',{selected:false});canvas.previewNode(null);expect(b.style.boxShadow).toBe('3px 0 0 orange');
+  canvas.graphState.updateNode('b',{style:{}});b.style.boxShadow='2px 0 0 purple';canvas.previewNode('b');canvas.graphState.updateNode('b',{selected:true});canvas.graphState.updateNode('b',{selected:false});canvas.previewNode(null);expect(b.style.boxShadow).toBe(shadow('2px 0 0 purple'));
+  canvas.previewNode('b');canvas.graphState.updateNode('b',{selected:true});canvas.previewNode(null);canvas.graphState.updateNode('b',{label:'Updated'});canvas.graphState.updateNode('b',{selected:false});expect(b.style.boxShadow).toBe(shadow('2px 0 0 purple'));
+  canvas.previewNode('b');b.style.boxShadow='3px 0 0 orange';canvas.graphState.updateNode('b',{selected:true});canvas.graphState.updateNode('b',{selected:false});canvas.previewNode(null);expect(b.style.boxShadow).toBe(shadow('3px 0 0 orange'));
   canvas.destroy();host.remove();
 });
 

@@ -118,8 +118,9 @@ it('uses workflow label aliases in canvas and exported SVG while retaining host 
     expect(text.style.fill).toBe('red'); expect(bg.style.stroke).toBe('blue');
     let svg = ''; await canvas.exportPng({ rasterize: async value => { svg = value; return new Blob(['png'], { type: 'image/png' }); } });
     const exported = new DOMParser().parseFromString(svg, 'image/svg+xml');
-    expect(exported.querySelector<SVGElement>('[data-edge-label="e"]')?.style.fill).toBe('red');
-    expect(exported.querySelector<SVGElement>('[data-edge-label-background="e"]')?.style.stroke).toBe('blue');
+    // The export copies computed styles, so the host colour arrives in its computed form.
+    expect(exported.querySelector<SVGElement>('[data-edge-label="e"]')?.style.fill).toBe('rgb(255, 0, 0)');
+    expect(exported.querySelector<SVGElement>('[data-edge-label-background="e"]')?.style.stroke).toBe('rgb(0, 0, 255)');
   } finally { canvas.destroy(); }
 });
 

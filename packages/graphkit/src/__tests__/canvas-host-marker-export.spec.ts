@@ -2,6 +2,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { createWorkflowCanvas, type WorkflowCanvasEdge } from '../canvas.js';
 import { parseWorkflowMarkerReference } from '../edge-marker-export.js';
+import { browserComputedStyle } from './computed-style-overrides.js';
 
 afterEach(() => document.body.replaceChildren());
 const ns = 'http://www.w3.org/2000/svg';
@@ -35,7 +36,9 @@ it('preserves a host marker and local gradient in the PNG without changing its l
   const path = host.querySelector('[data-edge-id="e"]')!;
   expect(parseWorkflowMarkerReference(path.getAttribute('marker-end'))).toBe(marker.id);
   const rasterize = vi.fn(async (_svg: string) => new Blob(['png'], { type: 'image/png' }));
-  await canvas.exportPng({ rasterize });
+  // A browser computes the presentation attribute; jsdom ignores it.
+  const computed = browserComputedStyle(new Map([[shape, { fill: 'url("#paint-1")' }]]));
+  try { await canvas.exportPng({ rasterize }); } finally { computed.mockRestore(); }
   const svg = new DOMParser().parseFromString(rasterize.mock.calls[0]![0], 'image/svg+xml');
   expect(svg.getElementById(marker.id)?.querySelector('path')?.getAttribute('fill')).toMatch(/paint-1/);
   expect(svg.getElementById('paint-1')?.localName).toBe('linearGradient');
