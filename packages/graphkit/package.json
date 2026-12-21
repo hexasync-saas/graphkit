@@ -54,7 +54,7 @@
     "lint:package": "yarn run -T publint --pack yarn && yarn run -T attw --pack . --profile esm-only"
   },
   "dependencies": {
-    "@beehexa/design-tokens": "^2612.12.2",
+    "@beehexa/design-tokens": "^2612.17.3",
     "d3-interpolate": "^3.0.1"
   },
   "devDependencies": {

@@ -80,10 +80,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@beehexa/design-tokens@npm:^2612.12.2":
-  version: 2612.12.2
-  resolution: "@beehexa/design-tokens@npm:2612.12.2"
-  checksum: 10c0/2a6ba3b629e10fbbdd1a3df950af4021b05dff6fc571376e7bce598020adb9a25ab0df1cb9b5288a2551e4a7d31d6ea7fe8ed38cec3bd5c03b70424c5e4b6617
+"@beehexa/design-tokens@npm:^2612.17.3":
+  version: 2612.17.3
+  resolution: "@beehexa/design-tokens@npm:2612.17.3"
+  checksum: 10c0/45ee74ca781e32e52cd20613fd5e05b21850d7fc2c8e21812c55d96932014c68fb616e96293839265ed27cabce62d433699a8b4f795a8b948726951bdc1cf4d7
   languageName: node
   linkType: hard
 
@@ -91,7 +91,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@beehexa/graphkit-example-playground@workspace:examples/playground"
   dependencies:
-    "@beehexa/design-tokens": "npm:^2612.12.2"
+    "@beehexa/design-tokens": "npm:^2612.17.3"
     "@beehexa/graphkit": "workspace:*"
     "@types/react": "npm:^19.3.4"
     "@types/react-dom": "npm:^19.0.0"
@@ -170,7 +170,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@beehexa/graphkit@workspace:packages/graphkit"
   dependencies:
-    "@beehexa/design-tokens": "npm:^2612.12.2"
+    "@beehexa/design-tokens": "npm:^2612.17.3"
     "@types/d3-interpolate": "npm:^3.0.4"
     "@types/react": "npm:^19.3.4"
     "@types/react-dom": "npm:^19.0.0"

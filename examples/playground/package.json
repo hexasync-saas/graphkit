@@ -14,7 +14,7 @@
     "test:connection-geometry-browser": "cd ../.. && node examples/playground/test/connection-geometry-browser.mjs"
   },
   "dependencies": {
-    "@beehexa/design-tokens": "^2612.12.2",
+    "@beehexa/design-tokens": "^2612.17.3",
     "@beehexa/graphkit": "workspace:*"
   },
   "devDependencies": {
